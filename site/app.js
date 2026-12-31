@@ -132,7 +132,7 @@
     svg.append(el('circle', { class: 'dot', cx: x(v.exit - 1), cy: y(v.a[v.exit - 1]), r: W < 760 ? 8 : 10 }));
     parts = { rect };
     const br = $('broke');
-    br.textContent = 'Tick ' + v.start + ', the slide begins';
+    br.textContent = 'The slide begins';
     place(br, bx - br.offsetWidth - 8 >= 8 ? bx - br.offsetWidth - 8 : bx + 8, bot + 24);
     shown = -1;
     render();

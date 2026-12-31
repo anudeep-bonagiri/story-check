@@ -35,3 +35,7 @@ docs/TEAM.md
 kit/
 # local match logs
 run*.json
+docs/inspo/
+docs/style.json
+# how the look was chosen, for us only
+DESIGN.md

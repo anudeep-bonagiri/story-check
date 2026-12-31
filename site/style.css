@@ -116,3 +116,5 @@ dt { font-weight: 600; margin-top: 12px; } dd { margin: 0; }
   .fresh .handle i { animation: none; }
   #limb, #pupil, .dot, button, .handle i { transition: none; }
 }
+/* phone: one thing to look at. The order is one scroll down anyway. */
+@media (max-width: 520px) { .meter em, #see { display: none; } .tag.off .px { padding-bottom: 8px; } }

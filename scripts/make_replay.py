@@ -41,7 +41,7 @@ def main():
     calm = [r["seed"] for r in rows if quiet(r["seed"])]
     seed = seed or calm[0]
     from markets import broke_at
-    out = {"label": "Recorded match on a test market we made: MANGOES slides to $90 and stays", "market": "mangoes90", "seed": seed,
+    out = {"label": "Recorded match, test market we made: MANGOES slides to $90 and stays", "market": "mangoes90", "seed": seed,
            "broke_at": broke_at("mangoes90", seed), "source": None,
            "picked": "%d of the %d test matches had no mango headline once the slide began. This is the one where the checks "
                      "helped less." % (len(calm), len(rows))}
