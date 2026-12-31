@@ -41,7 +41,7 @@ CHECKS_ON = True         # False = same rules, trust is still read but never cha
 
 # Two numbers per asset, set on practice markets 1 to 60 (scripts/tune.py). The test markets are others.
 MANGOES_PULL = 0.044     # share of the gap to $100 that closes per tick (measured)
-MANGOES_CROSS = 0.044    # expected dollars per tick above which it pays the spread, not waits
+MANGOES_CROSS = 0.02     # expected dollars per tick above which it pays the spread, not waits
 NOVA_KEEP = 0.62         # how much of the trend reading carries over to the next tick
 NOVA_CROSS = 0.1         # the same as MANGOES_CROSS, for NOVA
 OIL_CAP = 40             # most units of OIL to hold
