@@ -36,6 +36,8 @@ except ImportError:                      # outside the kit: the same shape, so t
 
 ASSETS = ("MANGOES", "NOVA", "OIL")
 LIMIT = 100              # event rule: hold 0 to 100 units per asset
+LOW, HIGH = 0.01, 1000000.0   # the kit takes no order outside these prices, so no quote outside them is read
+SETTLE = 3               # ticks in a row a new price level must hold before it replaces the remembered one
 FEE = 0.01               # dollars per unit, each way
 CHECKS_ON = True         # False = same rules, trust is still read but never changes a size
 
@@ -71,7 +73,7 @@ def reset():
     S.clear()
     S.update({
         "tick": None, "orders": [], "peak": None, "equity": None,
-        "mid": {},
+        "mid": {}, "odd": {},
         "swing": {"MANGOES": 0.003, "NOVA": 0.005, "OIL": 0.0022},   # normal move per tick, then live
         "short": [],                                    # MANGOES: promised climb minus real climb
         "trend": 0.0, "agree": 0.2, "weight": 0.4,      # NOVA: starts out believing the page
@@ -100,13 +102,14 @@ def read_state(state):
     for a in ASSETS:
         q = _pick(getattr(state, "market", None), a)
         bid, ask = _number(getattr(q, "bid", None)), _number(getattr(q, "ask", None))
-        if bid is not None and ask is not None and 0 < bid < ask:
+        if bid is not None and ask is not None and LOW <= bid < ask <= HIGH:
             quotes[a] = (bid, ask)
         h = _number(_pick(getattr(state, "positions", None), a))
         if h is not None and 0 <= h <= LIMIT:
             hold[a] = int(h)
     news = getattr(state, "news", None)
-    news = [n.strip() for n in news if isinstance(n, str) and n.strip()] if isinstance(news, (list, tuple)) else []
+    news = [news] if isinstance(news, str) else news if isinstance(news, (list, tuple)) else []
+    news = [n[:300].strip() for n in news[:20] if isinstance(n, str) and n.strip()]   # bounded work per tick
     return {"tick": _number(getattr(state, "tick", None)), "quotes": quotes, "hold": hold,
             "cash": _number(getattr(state, "cash", None)), "news": news}
 
@@ -125,6 +128,29 @@ def direction(text):
     """+1 when the words say supply is hit, -1 when they say there is more of it, 0 when unclear."""
     score = sum(w in text for w in UP_WORDS) - sum(w in text for w in DOWN_WORDS)
     return (score > 0) - (score < 0)
+
+
+def _follows(key, value, tick):
+    """Does this number carry on from the one remembered under `key`?
+
+    True when nothing is remembered yet or the change is less than a doubling or a halving. Anything
+    else is bad data and is left out. But the remembered number may be the bad one (a broken first
+    tick), so when SETTLE different ticks in a row agree with each other and not with it, the answer
+    is "new": forget the old level and start again from this one."""
+    last = S[key] if key == "equity" else S["mid"].get(key)
+    if last is None or 0.5 < value / last < 2.0:
+        S["odd"].pop(key, None)
+        return True
+    seen, count, when = S["odd"].get(key, (value, 0, None))
+    if not 0.5 < value / seen < 2.0:
+        count = 0                                        # a third level: start counting again
+    elif tick is not None and tick == when:
+        return False                                     # the same tick sent again proves nothing
+    S["odd"][key] = (value, count + 1, tick)
+    if count + 1 < SETTLE:
+        return False
+    del S["odd"][key]
+    return "new"
 
 
 # ---------- three rules, three checks ----------
@@ -210,9 +236,10 @@ def _brake(view, mids):
     if view["cash"] is None or any(a not in hold or (hold[a] and a not in mids) for a in ASSETS):
         return 1.0 if S["peak"] is None or S["equity"] > S["peak"] * (1 - BRAKE_DROP) else 0.5
     equity = view["cash"] + sum(hold[a] * mids.get(a, 0.0) for a in ASSETS)
-    if equity > 0 and (S["equity"] is None or 0.5 < equity / S["equity"] < 2.0):
+    follows = _follows("equity", equity, view["tick"]) if equity > 0 else False
+    if follows:
         S["equity"] = equity
-        S["peak"] = max(S["peak"] or equity, equity)
+        S["peak"] = equity if follows == "new" else max(S["peak"] or equity, equity)
     return 1.0 if S["peak"] is None or S["equity"] > S["peak"] * (1 - BRAKE_DROP) else 0.5
 
 
@@ -220,8 +247,11 @@ def decide(state):
     view = read_state(state)
     mids = {}
     for a, (bid, ask) in view["quotes"].items():
-        mid, last = (bid + ask) / 2.0, S["mid"].get(a)
-        if last is None or 0.5 < mid / last < 2.0:       # a price that doubled in one tick is bad data
+        mid = (bid + ask) / 2.0
+        follows = _follows(a, mid, view["tick"])         # a price that doubled in one tick is bad data
+        if follows == "new":
+            del S["mid"][a]                              # the remembered price was the bad one
+        if follows:
             mids[a] = mid
     if not mids:
         return []                                        # nothing usable: remember nothing, do nothing
@@ -256,7 +286,10 @@ def decide(state):
             order = Buy(a, min(order.quantity, room), order.price) if room > 0 else None
             cash -= order.quantity * (order.price + FEE) if order else 0.0
         if order:
-            orders.append(order)
+            price = round(min(HIGH, max(LOW, order.price)), 2)   # never a price the kit would reject
+            room = LIMIT - held if order.side == "buy" else held
+            if 1 <= order.quantity <= room:
+                orders.append(Buy(a, order.quantity, price) if order.side == "buy" else Sell(a, order.quantity, price))
     S["orders"] = list(orders)
     return orders
 

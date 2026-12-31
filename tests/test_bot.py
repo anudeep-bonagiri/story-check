@@ -138,6 +138,48 @@ class BadInput(unittest.TestCase):
         bot.trade(state(2, mango=1e8, nova=1e8, oil=1e8, cash=1e12))
         self.assertEqual((dict(bot.S["mid"]), bot.S["peak"]), good)
 
+    def test_a_bad_first_price_does_not_kill_the_asset(self):
+        for bad in (1e8, 5000.0, 1.0, 0.02, 1e-6, 0.0):
+            bot.reset()
+            bot.trade(state(1, mango=bad, nova=bad, oil=bad, cash=1e11))
+            traded = set()
+            for t in range(2, 12):
+                orders = bot.trade(state(t, mango=96, nova=50 * 1.004 ** t, held=(50, 0, 0)))
+                traded.update(o.symbol for o in orders)
+            self.assertEqual(sorted(traded), list(bot.ASSETS), bad)
+            self.assertAlmostEqual(bot.S["mid"]["MANGOES"], 96.0)
+            self.assertLess(bot.S["peak"], 1e6, bad)
+
+    def test_bad_prices_between_good_ones_never_take_over(self):
+        bot.trade(state(0))
+        for t in range(1, 40):
+            bot.trade(state(t + 0.5, mango=1e5, nova=1e5, oil=1e5))
+            bot.trade(state(t + 0.5, mango=1e5, nova=1e5, oil=1e5))     # and the same bad tick again
+            bot.trade(state(t))
+            self.assertAlmostEqual(bot.S["mid"]["MANGOES"], 100.0)
+
+    def test_every_order_is_one_the_kit_accepts(self):
+        for price in (0.004, 0.011, 0.02, 0.05, 1.0, 999999.0, 1e6, 1e7):
+            for held in (0, 50, 100):
+                bot.reset()
+                for t in range(1, 8):
+                    q = dict((a, Quote(price, price + 0.001, price, 50, 50)) for a in bot.ASSETS)
+                    for o in bot.trade(State(t, q, dict((a, held) for a in bot.ASSETS), 1e9, ())):
+                        self.assertIs(type(o.quantity), int)
+                        self.assertTrue(1 <= o.quantity <= (100 - held if o.side == "buy" else held), o)
+                        self.assertTrue(0.01 <= o.price <= 1000000, o)
+
+    def test_long_news_is_still_quick(self):
+        import time
+        s = state(1, news=["delay " * 2000000] * 50)
+        t0 = time.time()
+        bot.trade(s)
+        self.assertLess(time.time() - t0, 0.05)
+
+    def test_news_as_one_string_is_read(self):
+        s = state(1)._replace(news="Shipping delays squeeze crude exports")
+        self.assertEqual(bot.read_state(s)["news"], ["Shipping delays squeeze crude exports"])
+
     def test_same_tick_twice_gets_the_same_answer(self):
         first = bot.trade(state(1, mango=97))
         self.assertEqual(bot.trade(state(1, mango=97)), first)
