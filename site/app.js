@@ -37,14 +37,45 @@
     return e;
   }
 
+  const NAMES = { hold: "The kit's own market", mangoes90: 'MANGOES slides to $90', nova_flat: 'NOVA stops trending', oil_mute: 'OIL ignores its news' };
+  const isNum = (x) => typeof x === 'number' && isFinite(x);
+
+  // Everything the page will read, checked before anything is drawn. A file with a piece missing
+  // gets the same plain sentence as a file that never came.
+  function need(ok, what) { if (!ok) throw new Error('replay.json: ' + what); }
+  function checkData(d) {
+    need(d && typeof d === 'object', 'not an object');
+    need(typeof d.label === 'string' && typeof d.picked === 'string' && isNum(d.broke_at), 'label, picked or broke_at');
+    for (const side of ['on', 'off']) {
+      const ticks = d[side] && d[side].ticks;
+      need(Array.isArray(ticks) && ticks.length > 1, side + '.ticks');
+      for (const r of ticks) {
+        need(r && isNum(r.t) && isNum(r.equity) && r.mid && isNum(r.mid.MANGOES) && r.hold && isNum(r.hold.MANGOES) &&
+          r.trust && isNum(r.trust.MANGOES) && Array.isArray(r.fills), side + ' tick row');
+      }
+    }
+    need(d.on.ticks.length === d.off.ticks.length, 'on and off are different lengths');
+    need(d.bench && typeof d.bench === 'object', 'bench');
+    for (const k in NAMES) {
+      const b = d.bench[k];
+      need(b && isNum(b.matches) && [b.on, b.off].every((x) => x && isNum(x.mean_profit) && isNum(x.mean_drawdown_pct)), 'bench.' + k);
+    }
+    need(isNum(d.bench.hold.false_veto_rate), 'bench.hold.false_veto_rate');
+  }
+
   function prepare(d) {
+    checkData(d);
     const on = d.on.ticks, off = d.off.ticks, exit = exitTick(on);
     const a = mangoMoney(on), b = mangoMoney(off);
     const all = a.concat(b, [0]);
     const lo = Math.floor(Math.min(...all) / 200) * 200, hi = Math.ceil(Math.max(...all) / 200) * 200;
     const x = (i) => L + (W - L - R) * i / (on.length - 1), y = (v) => T + (H - T - B) * (hi - v) / (hi - lo);
     const order = on.find((r) => r.t === exit - 1);
-    return { d, on, off, exit, a, b, lo, hi, x, y, row: order, sell: order.orders.find((o) => o.asset === 'MANGOES') };
+    const sell = order && Array.isArray(order.orders) && order.orders.find((o) => o.asset === 'MANGOES');
+    const q = order && order.quote && order.quote.MANGOES, read = order && order.read && order.read.MANGOES;
+    need(sell && isNum(sell.qty) && isNum(sell.price) && Array.isArray(q) && isNum(q[0]) && isNum(q[1]) &&
+      read && isNum(read.short) && isNum(read.behind), 'the order that sold the last MANGOES');
+    return { d, on, off, exit, a, b, lo, hi, x, y, row: order, sell };
   }
 
   function drawFrame(v) {
@@ -91,7 +122,7 @@
     $('walk-check').textContent = `${money(read.short)} of the promised climb never came, ${read.behind} normal swings behind. Trust ${Math.round(v.row.trust.MANGOES * 100)}%, so hold none.`;
     $('walk-size').textContent = `${v.sell.qty} units, the last it held`;
     $('walk-limit').textContent = `${money(v.sell.price)}, the buyers' price, to be out now`;
-    const names = { hold: "The kit's own market", mangoes90: 'MANGOES slides to $90', nova_flat: 'NOVA stops trending', oil_mute: 'OIL ignores its news' };
+    const names = NAMES;
     const pct = (x) => x.toFixed(2) + '%';
     const t = $('bench');
     t.replaceChildren();
@@ -108,6 +139,7 @@
   }
 
   function play() {
+    $('wait').hidden = true;
     if (!data) return;
     const v = data, mine = ++run, total = v.on.length;
     $('stage').hidden = false;
@@ -127,11 +159,20 @@
   function failed() {
     $('error').textContent = 'The match data did not load, so there is nothing to show. Reload the page to try again.';
     $('error').hidden = false;
+    $('wait').hidden = true;
     $('stage').hidden = true;
   }
 
-  const ready = fetch('replay.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((d) => { data = prepare(d); });
-  ready.catch(failed);
-  $('main').addEventListener('click', () => ready.then(play, failed));
+  // A download that hangs is stopped after 20 seconds, so the page always ends in a match or a sentence.
+  const stop = new AbortController(), clock = setTimeout(() => stop.abort(), 20000);
+  let settled = false;
+  const ready = fetch('replay.json', { signal: stop.signal })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((d) => { data = prepare(d); })
+    .finally(() => { settled = true; clearTimeout(clock); });
+  ready.catch((e) => { console.error(e); failed(); });
+  $('main').addEventListener('click', () => {
+    if (!settled) $('wait').hidden = false;
+    ready.then(play, failed);
+  });
 })();
