@@ -1,0 +1,157 @@
+"""The bot on its own: each rule, each check, and bad input. Needs no starter kit."""
+import collections
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import bot
+
+Quote = collections.namedtuple("Quote", "bid ask mid_price bid_size ask_size")
+State = collections.namedtuple("State", "tick market positions cash news")
+HALF = {"MANGOES": 0.06, "NOVA": 0.03, "OIL": 0.15}
+
+
+def state(t, mango=100.0, nova=50.0, oil=250.0, held=(0, 0, 0), news=(), cash=100000.0):
+    price = dict(zip(bot.ASSETS, (mango, nova, oil)))
+    return State(t, dict((a, Quote(round(p - HALF[a], 2), round(p + HALF[a], 2), p, 50, 50)) for a, p in price.items()),
+                 dict(zip(bot.ASSETS, held)), cash, tuple(news))
+
+
+def order(orders, asset):
+    return next((o for o in orders if o.symbol == asset), None)
+
+
+class Rules(unittest.TestCase):
+    def setUp(self):
+        bot.reset()
+        bot.CHECKS_ON = True
+
+    def test_mangoes_far_under_100_pays_the_spread(self):
+        o = order(bot.trade(state(1, mango=96)), "MANGOES")
+        self.assertEqual((o.side, o.quantity), ("buy", 100))
+        self.assertGreaterEqual(o.price, 96.06)
+
+    def test_mangoes_just_under_100_waits_inside_the_quote(self):
+        o = order(bot.trade(state(1, mango=99.8)), "MANGOES")
+        self.assertEqual((o.side, o.price), ("buy", 99.75))
+
+    def test_mangoes_above_100_is_sold(self):
+        o = order(bot.trade(state(1, mango=103, held=(100, 0, 0))), "MANGOES")
+        self.assertEqual((o.side, o.quantity), ("sell", 100))
+
+    def test_nova_follows_moves_but_not_a_news_jump(self):
+        for t in range(1, 8):
+            orders = bot.trade(state(t, nova=50 * 1.004 ** t))
+        self.assertEqual(order(orders, "NOVA").side, "buy")
+        bot.reset()
+        bot.trade(state(1))
+        orders = bot.trade(state(2, nova=52.5, news=["NOVA wins a major payments partnership"]))
+        self.assertIsNone(order(orders, "NOVA"))
+
+    def test_oil_earns_the_spread_and_never_chases_news(self):
+        o = order(bot.trade(state(1)), "OIL")
+        self.assertEqual((o.side, o.quantity, o.price), ("buy", bot.OIL_CAP, 249.86))
+        o = order(bot.trade(state(2, oil=264, news=["Shipping delays squeeze crude exports"])), "OIL")
+        self.assertLess(o.price, 264)
+
+    def test_buys_fit_the_cash_on_hand(self):
+        orders = bot.trade(state(1, mango=95, cash=3000.0))
+        spend = sum(o.quantity * (o.price + bot.FEE) for o in orders if o.side == "buy")
+        self.assertLessEqual(spend, 3000.0)
+
+    def test_words(self):
+        self.assertEqual(bot.direction("shipping delays squeeze crude exports"), 1)
+        self.assertEqual(bot.direction("new offshore reserves boost oil supply"), -1)
+        self.assertEqual(bot.direction("oil ministers meet"), 0)
+        self.assertIsNone(bot.about("OIL", ["Record harvest fills mango warehouses"]))
+
+
+class Checks(unittest.TestCase):
+    def setUp(self):
+        bot.reset()
+        bot.CHECKS_ON = True
+
+    def test_mangoes_trust_falls_when_the_climb_never_comes(self):
+        for t in range(1, 60):
+            bot.trade(state(t, mango=100 + (0.3 if t % 2 else -0.3)))
+        self.assertEqual(bot.TRUST["MANGOES"], 1.0)
+        sold = None
+        for t in range(60, 400):
+            orders = bot.trade(state(t, mango=max(90.0, 100 - (t - 60) * 0.05), held=(100, 0, 0)))
+            o = order(orders, "MANGOES")
+            if sold is None and o and o.side == "sell" and o.quantity == 100:
+                sold = t
+        self.assertEqual(bot.TRUST["MANGOES"], 0.0)
+        self.assertIsNotNone(sold)
+
+    def test_checks_off_reads_trust_but_keeps_the_size(self):
+        bot.CHECKS_ON = False
+        for t in range(1, 300):
+            orders = bot.trade(state(t, mango=max(90.0, 100 - t * 0.05), held=(0, 0, 0)))
+        self.assertEqual(bot.TRUST["MANGOES"], 0.0)
+        self.assertEqual(order(orders, "MANGOES").quantity, 100)
+
+    def test_a_news_jump_is_not_a_broken_promise(self):
+        for t in range(1, 60):
+            bot.trade(state(t))
+        bot.trade(state(60, mango=94, news=["Record harvest fills mango warehouses"]))
+        self.assertEqual(bot.TRUST["MANGOES"], 1.0)
+
+    def test_nova_trust_falls_when_moves_stop_carrying_on(self):
+        price = 50.0
+        for t in range(1, 600):
+            price *= 1.005 if t % 2 else 1 / 1.005
+            bot.trade(state(t, nova=price))
+        self.assertLess(bot.TRUST["NOVA"], 1 / 3.0)
+
+    def test_oil_trust_falls_when_headlines_do_nothing(self):
+        bot.trade(state(1))
+        bot.trade(state(2, news=["Shipping delays squeeze crude exports"]))
+        self.assertEqual(bot.TRUST["OIL"], 0.5)
+        o = order(bot.trade(state(3)), "OIL")
+        self.assertEqual(o.quantity, bot.OIL_CAP // 2)
+
+    def test_oil_trust_stays_when_the_jump_matches_the_words(self):
+        bot.trade(state(1))
+        bot.trade(state(2, oil=264, news=["Shipping delays squeeze crude exports"]))
+        self.assertEqual(bot.TRUST["OIL"], 1.0)
+
+    def test_brake_halves_sizes_after_a_fall(self):
+        bot.trade(state(1, cash=100000.0))
+        o = order(bot.trade(state(2, mango=96, cash=97000.0)), "MANGOES")
+        self.assertEqual(o.quantity, 50)
+
+
+class BadInput(unittest.TestCase):
+    def setUp(self):
+        bot.reset()
+
+    def test_junk_returns_an_empty_list(self):
+        for junk in (None, {}, [], "x", 5, State(1, None, None, None, None), State(1, {}, {}, 0, ()),
+                     State(None, {"OIL": None}, {"OIL": "a"}, float("nan"), [None, 3])):
+            self.assertEqual(bot.trade(junk), [])
+
+    def test_one_bad_tick_does_not_poison_the_memory(self):
+        bot.trade(state(1))
+        good = dict(bot.S["mid"]), bot.S["peak"]
+        bot.trade(state(2, mango=1e8, nova=1e8, oil=1e8, cash=1e12))
+        self.assertEqual((dict(bot.S["mid"]), bot.S["peak"]), good)
+
+    def test_same_tick_twice_gets_the_same_answer(self):
+        first = bot.trade(state(1, mango=97))
+        self.assertEqual(bot.trade(state(1, mango=97)), first)
+
+    def test_missing_asset_still_trades_the_others(self):
+        s = state(1, mango=96)
+        del s.market["OIL"], s.positions["OIL"]
+        self.assertEqual(sorted(o.symbol for o in bot.trade(s)), ["MANGOES"])
+
+    def test_unknown_holding_is_never_traded(self):
+        s = state(1, mango=96)
+        s.positions["MANGOES"] = None
+        self.assertIsNone(order(bot.trade(s), "MANGOES"))
+
+
+if __name__ == "__main__":
+    unittest.main()

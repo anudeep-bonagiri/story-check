@@ -1,0 +1,327 @@
+{
+ "command": "python3.9 scripts/tune.py",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60
+ ],
+ "versions_tried": 78,
+ "picked": {
+  "MANGOES_CROSS": 0.02,
+  "NOVA_KEEP": 0.62,
+  "NOVA_CROSS": 0.1,
+  "OIL_CAP": 40,
+  "OIL_STEP": 0.01
+ },
+ "tried": [
+  {
+   "change": {
+    "MANGOES_CROSS": 0.0
+   },
+   "mean_profit": 6270.44,
+   "return_over_std": 0.1358,
+   "worst_drawdown_pct": 1.133,
+   "kit_score": 99.81
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.02
+   },
+   "mean_profit": 6872.25,
+   "return_over_std": 0.1484,
+   "worst_drawdown_pct": 1.156,
+   "kit_score": 99.73
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.044
+   },
+   "mean_profit": 6940.82,
+   "return_over_std": 0.1514,
+   "worst_drawdown_pct": 1.182,
+   "kit_score": 99.85
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.08
+   },
+   "mean_profit": 6991.18,
+   "return_over_std": 0.1526,
+   "worst_drawdown_pct": 1.182,
+   "kit_score": 99.88
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.15
+   },
+   "mean_profit": 7001.62,
+   "return_over_std": 0.1533,
+   "worst_drawdown_pct": 1.182,
+   "kit_score": 99.85
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.02,
+    "NOVA_KEEP": 0.5
+   },
+   "mean_profit": 6798.16,
+   "return_over_std": 0.1463,
+   "worst_drawdown_pct": 1.178,
+   "kit_score": 99.81
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.02,
+    "NOVA_KEEP": 0.62
+   },
+   "mean_profit": 6872.25,
+   "return_over_std": 0.1484,
+   "worst_drawdown_pct": 1.156,
+   "kit_score": 99.73
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.02,
+    "NOVA_KEEP": 0.72
+   },
+   "mean_profit": 6694.66,
+   "return_over_std": 0.147,
+   "worst_drawdown_pct": 1.271,
+   "kit_score": 99.83
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.02,
+    "NOVA_KEEP": 0.8
+   },
+   "mean_profit": 6427.76,
+   "return_over_std": 0.1386,
+   "worst_drawdown_pct": 1.148,
+   "kit_score": 99.75
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.02,
+    "NOVA_KEEP": 0.62,
+    "NOVA_CROSS": 0.0
+   },
+   "mean_profit": 6296.78,
+   "return_over_std": 0.1358,
+   "worst_drawdown_pct": 1.264,
+   "kit_score": 99.79
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.02,
+    "NOVA_KEEP": 0.62,
+    "NOVA_CROSS": 0.03
+   },
+   "mean_profit": 6782.56,
+   "return_over_std": 0.1479,
+   "worst_drawdown_pct": 1.25,
+   "kit_score": 99.71
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.02,
+    "NOVA_KEEP": 0.62,
+    "NOVA_CROSS": 0.06
+   },
+   "mean_profit": 6988.28,
+   "return_over_std": 0.1529,
+   "worst_drawdown_pct": 1.191,
+   "kit_score": 99.75
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.02,
+    "NOVA_KEEP": 0.62,
+    "NOVA_CROSS": 0.1
+   },
+   "mean_profit": 6872.25,
+   "return_over_std": 0.1484,
+   "worst_drawdown_pct": 1.156,
+   "kit_score": 99.73
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.02,
+    "NOVA_KEEP": 0.62,
+    "NOVA_CROSS": 0.15
+   },
+   "mean_profit": 6747.97,
+   "return_over_std": 0.1493,
+   "worst_drawdown_pct": 1.245,
+   "kit_score": 99.9
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.02,
+    "NOVA_KEEP": 0.62,
+    "NOVA_CROSS": 0.1,
+    "OIL_CAP": 20
+   },
+   "mean_profit": 6357.84,
+   "return_over_std": 0.1576,
+   "worst_drawdown_pct": 0.924,
+   "kit_score": 99.88
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.02,
+    "NOVA_KEEP": 0.62,
+    "NOVA_CROSS": 0.1,
+    "OIL_CAP": 40
+   },
+   "mean_profit": 6872.25,
+   "return_over_std": 0.1484,
+   "worst_drawdown_pct": 1.156,
+   "kit_score": 99.73
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.02,
+    "NOVA_KEEP": 0.62,
+    "NOVA_CROSS": 0.1,
+    "OIL_CAP": 60
+   },
+   "mean_profit": 6933.55,
+   "return_over_std": 0.1284,
+   "worst_drawdown_pct": 2.053,
+   "kit_score": 99.27
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.02,
+    "NOVA_KEEP": 0.62,
+    "NOVA_CROSS": 0.1,
+    "OIL_CAP": 80
+   },
+   "mean_profit": 6957.0,
+   "return_over_std": 0.1139,
+   "worst_drawdown_pct": 2.08,
+   "kit_score": 98.75
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.02,
+    "NOVA_KEEP": 0.62,
+    "NOVA_CROSS": 0.1,
+    "OIL_CAP": 100
+   },
+   "mean_profit": 7013.86,
+   "return_over_std": 0.1009,
+   "worst_drawdown_pct": 3.08,
+   "kit_score": 97.81
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.02,
+    "NOVA_KEEP": 0.62,
+    "NOVA_CROSS": 0.1,
+    "OIL_CAP": 40,
+    "OIL_STEP": 0.01
+   },
+   "mean_profit": 6872.25,
+   "return_over_std": 0.1484,
+   "worst_drawdown_pct": 1.156,
+   "kit_score": 99.73
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.02,
+    "NOVA_KEEP": 0.62,
+    "NOVA_CROSS": 0.1,
+    "OIL_CAP": 40,
+    "OIL_STEP": 0.04
+   },
+   "mean_profit": 6471.35,
+   "return_over_std": 0.1397,
+   "worst_drawdown_pct": 1.184,
+   "kit_score": 99.73
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.02,
+    "NOVA_KEEP": 0.62,
+    "NOVA_CROSS": 0.1,
+    "OIL_CAP": 40,
+    "OIL_STEP": 0.08
+   },
+   "mean_profit": 5936.81,
+   "return_over_std": 0.1282,
+   "worst_drawdown_pct": 1.221,
+   "kit_score": 99.67
+  },
+  {
+   "change": {
+    "MANGOES_CROSS": 0.02,
+    "NOVA_KEEP": 0.62,
+    "NOVA_CROSS": 0.1,
+    "OIL_CAP": 40,
+    "OIL_STEP": 0.12
+   },
+   "mean_profit": 5396.42,
+   "return_over_std": 0.1167,
+   "worst_drawdown_pct": 1.307,
+   "kit_score": 99.62
+  }
+ ]
+}

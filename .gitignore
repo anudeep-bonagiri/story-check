@@ -31,3 +31,7 @@ docs/facts.json
 docs/ASKED.md
 docs/FEEDBACK.md
 docs/TEAM.md
+# the event's starter kit. Not ours to publish: scripts/get_kit.py fetches it from the event page
+kit/
+# local match logs
+run*.json
