@@ -95,7 +95,7 @@ def main():
     print("headlines read: %d%s" % (len(heads), ", first at tick %d: %s" % heads[0] if heads else ""))
     print("final value $%.2f (started with $%.0f), worst drop %.2f%%, place %d of %d, kit score %.1f" % (
         kit_row["value"], START, kit_row["worst_drop_pct"], place, len(rows), kit_row["score"]))
-    print("every tick saved in %s" % a.out)
+    print("every tick saved in %s (fill prices are worked out from the cash that moved)" % a.out)
 
 
 if __name__ == "__main__":

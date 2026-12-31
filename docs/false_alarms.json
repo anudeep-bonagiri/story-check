@@ -1,0 +1,17 @@
+{
+ "command": "python3.9 scripts/false_alarms.py",
+ "matches": 2000,
+ "first_seed": 10001,
+ "rate": 0.2055,
+ "plus_minus": 0.0177,
+ "by_asset": {
+  "MANGOES": 0.1065,
+  "NOVA": 0.109,
+  "OIL": 0.0015
+ },
+ "share_of_ticks_cut": {
+  "MANGOES": 0.00055,
+  "NOVA": 0.00253,
+  "OIL": 0.00042
+ }
+}

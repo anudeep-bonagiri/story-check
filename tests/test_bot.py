@@ -184,6 +184,10 @@ class BadInput(unittest.TestCase):
         first = bot.trade(state(1, mango=97))
         self.assertEqual(bot.trade(state(1, mango=97)), first)
 
+    def test_same_tick_with_other_holdings_never_repeats_an_order_that_no_longer_fits(self):
+        self.assertEqual(order(bot.trade(state(1, mango=96)), "MANGOES").quantity, 100)
+        self.assertIsNone(order(bot.trade(state(1, mango=96, held=(100, 0, 0))), "MANGOES"))
+
     def test_missing_asset_still_trades_the_others(self):
         s = state(1, mango=96)
         del s.market["OIL"], s.positions["OIL"]

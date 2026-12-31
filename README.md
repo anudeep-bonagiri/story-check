@@ -42,12 +42,13 @@ The same bot with its checks off and on, on 500 matches never used for tuning. T
 On the kit's own market the kit's example bot makes $499 on the same 200 matches.
 
 - **Where it struggles.** If OIL stops reacting to news, the check halves the OIL size and that costs $476 a match. The OIL rule never needed the headline.
-- **A mark we missed.** We wanted false alarms in at most 15% of normal matches. It was 16.0%.
+- **A mark we missed.** We wanted false alarms in at most 15% of normal matches. The planned 200 matches gave 16.0%, and 2,000 fresh ones gave 20.5%. They are short: a size was cut on 0.06% of MANGOES ticks and 0.25% of NOVA ticks, so they cost nothing we can measure.
 - **It is not instant.** The MANGOES check needs 79 ticks on average after the slide begins, the NOVA check 149.
 - The three test markets are ours. They change one asset inside the kit's exchange (`scripts/markets.py`). Profits come from the kit's 12 demo teams, not from real rivals.
 
 ```sh
 python3.9 scripts/bench.py          # the table above, about 30 seconds
+python3.9 scripts/false_alarms.py   # false alarms over 2,000 normal matches
 python3.9 scripts/tune.py           # the 78 versions tried on practice markets 1 to 60
 python3.9 scripts/make_replay.py    # the data behind the page in site/
 python3.9 -m http.server 8000 --directory site
@@ -56,9 +57,9 @@ python3.9 -m http.server 8000 --directory site
 ## Files
 
 - `bot.py`: the rules, the checks, the brake
-- `scripts/run_kit.py`, `recorder.py`, `ledger.py`: play a match in the kit and log every tick
+- `scripts/run_kit.py`, `recorder.py`, `ledger.py`: play a match in the kit and log every tick. The kit does not tell a bot its fill prices, so the log works them out from the cash that moved
 - `scripts/markets.py`: the three broken test markets
-- `scripts/bench.py`, `tune.py`, `measure_stories.py`: the measurements
+- `scripts/bench.py`, `false_alarms.py`, `tune.py`, `measure_stories.py`: the measurements
 - `site/`: the replay page, plain HTML and JavaScript
 
 Fair play: the bot reads only the current and past quotes, headlines, cash and holdings it is given. It never sees a seed or a future price.

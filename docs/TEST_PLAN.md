@@ -33,5 +33,6 @@ Numbers in the bot were set on seeds 1 to 60 only. None of those is used here.
 |---|---|
 | 1. checks cost at most 2% when the stories hold | **Met.** $6,753 with checks, $6,750 without, over 200 matches |
 | 2. false alarms in at most 15% of matches | **Missed.** 16.0%: NOVA 10.0%, MANGOES 6.5%, OIL 0.5% |
+| 2b. the same rate on 2,000 fresh matches, run afterwards because 200 is a small sample | **20.5%** (+/- 1.8), so the miss is bigger than the planned run showed. MANGOES 10.7%, NOVA 10.9%, OIL 0.1% (`python3.9 scripts/false_alarms.py`) |
 | 3. more profit and a smaller drop when a story breaks | **Met.** MANGOES: $4,665 against $4,156, mean drop 0.71% against 1.02%. NOVA: $3,893 against $3,562, mean drop 0.64% against 0.73% |
 | 4. the OIL check costs money when headlines do nothing | **As expected.** $6,205 with the check, $6,681 without: it costs $476 a match |

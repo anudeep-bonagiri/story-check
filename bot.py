@@ -243,6 +243,14 @@ def _brake(view, mids):
     return 1.0 if S["peak"] is None or S["equity"] > S["peak"] * (1 - BRAKE_DROP) else 0.5
 
 
+def _fits(order, hold):
+    """Would this order still leave the holding between 0 and 100?"""
+    held = hold.get(order.symbol)
+    if held is None:
+        return False
+    return order.quantity <= (LIMIT - held if order.side == "buy" else held)
+
+
 def decide(state):
     view = read_state(state)
     mids = {}
@@ -256,7 +264,7 @@ def decide(state):
     if not mids:
         return []                                        # nothing usable: remember nothing, do nothing
     if view["tick"] is not None and view["tick"] == S["tick"]:
-        return list(S["orders"])                         # the same tick twice gets the same answer
+        return [o for o in S["orders"] if _fits(o, view["hold"])]     # the same tick twice: same answer
     S["tick"] = view["tick"]
     brake = _brake(view, mids)
 

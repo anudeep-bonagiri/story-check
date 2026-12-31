@@ -134,7 +134,7 @@
     }
     const lost = v.d.bench.oil_mute.off.mean_profit - v.d.bench.oil_mute.on.mean_profit;
     $('fine').textContent = `The last three are test markets we made. The OIL check costs ${whole(lost)} a match when headlines go silent. ` +
-      `In the kit's own market a check cut a size by mistake in ${Math.round(v.d.bench.hold.false_veto_rate * 100)}% of matches.`;
+      `Over ${v.d.false_alarms.matches.toLocaleString('en-US')} more normal matches, a check cut a size by mistake in ${(v.d.false_alarms.rate * 100).toFixed(1)}% of them, for a few ticks each.`;
     $('after').hidden = false;
   }
 

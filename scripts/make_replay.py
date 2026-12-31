@@ -41,7 +41,7 @@ def main():
     calm = [r["seed"] for r in rows if quiet(r["seed"])]
     seed = seed or calm[0]
     from markets import broke_at
-    out = {"label": "Test market we made: MANGOES slides to $90 and stays there", "market": "mangoes90", "seed": seed,
+    out = {"label": "Recorded match on a test market we made: MANGOES slides to $90 and stays", "market": "mangoes90", "seed": seed,
            "broke_at": broke_at("mangoes90", seed), "source": None,
            "picked": "%d of the %d test matches had no mango headline once the slide began. This is the one where the checks "
                      "helped less." % (len(calm), len(rows))}
@@ -58,6 +58,8 @@ def main():
                                 "ticks_to_fire": b.get("ticks_to_fire"), "false_veto_rate": b.get("false_veto_rate")})
                         for name, b in results["batches"].items())
     out["starter_bot"] = results["starter_bot"]
+    with open(os.path.join(ROOT, "docs", "false_alarms.json")) as f:
+        out["false_alarms"] = json.load(f)
     os.makedirs(os.path.join(ROOT, "site"), exist_ok=True)
     with open(os.path.join(ROOT, "site", "replay.json"), "w") as f:
         json.dump(out, f, separators=(",", ":"))
