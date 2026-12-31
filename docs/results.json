@@ -1,0 +1,3701 @@
+{
+ "command": "python3.9 scripts/bench.py",
+ "versions_tried": 78,
+ "tuned": {
+  "MANGOES": {
+   "pull": 0.044,
+   "cross": 0.02
+  },
+  "NOVA": {
+   "keep": 0.62,
+   "cross": 0.1
+  },
+  "OIL": {
+   "cap": 40,
+   "step": 0.01
+  }
+ },
+ "check_settings": {
+  "watch": 40,
+  "doubt": 2.5,
+  "broken": 4.5,
+  "nova_memory": 120.0,
+  "nova_full": 0.3,
+  "jump": 5.0,
+  "brake_drop": 0.02
+ },
+ "tuning_seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60
+ ],
+ "starter_bot": {
+  "mean_profit": 499.4663000000002,
+  "mean_drawdown_pct": 0.694,
+  "share_profitable": 0.855,
+  "kit_score": 76.75
+ },
+ "batches": {
+  "hold": {
+   "source": "the starter kit's own market, untouched",
+   "on": {
+    "mean_profit": 6753.0891,
+    "return_over_std": 0.144,
+    "worst_drawdown_pct": 1.302,
+    "mean_drawdown_pct": 0.667,
+    "share_profitable": 1.0,
+    "worst_profit": 2324.56,
+    "kit_score": 99.72
+   },
+   "off": {
+    "mean_profit": 6750.3384499999975,
+    "return_over_std": 0.1439,
+    "worst_drawdown_pct": 1.302,
+    "mean_drawdown_pct": 0.668,
+    "share_profitable": 1.0,
+    "worst_profit": 2324.56,
+    "kit_score": 99.72
+   },
+   "rows": [
+    {
+     "seed": 1001,
+     "on_profit": 6587.29,
+     "off_profit": 6587.29,
+     "on_drawdown": 0.315,
+     "off_drawdown": 0.315
+    },
+    {
+     "seed": 1002,
+     "on_profit": 6526.47,
+     "off_profit": 6526.47,
+     "on_drawdown": 0.903,
+     "off_drawdown": 0.903
+    },
+    {
+     "seed": 1003,
+     "on_profit": 7613.48,
+     "off_profit": 7613.48,
+     "on_drawdown": 0.675,
+     "off_drawdown": 0.675
+    },
+    {
+     "seed": 1004,
+     "on_profit": 3078.7,
+     "off_profit": 3078.7,
+     "on_drawdown": 0.482,
+     "off_drawdown": 0.482
+    },
+    {
+     "seed": 1005,
+     "on_profit": 9151.69,
+     "off_profit": 9151.69,
+     "on_drawdown": 0.643,
+     "off_drawdown": 0.643
+    },
+    {
+     "seed": 1006,
+     "on_profit": 5465.21,
+     "off_profit": 5465.21,
+     "on_drawdown": 0.645,
+     "off_drawdown": 0.645
+    },
+    {
+     "seed": 1007,
+     "on_profit": 8872.62,
+     "off_profit": 8872.62,
+     "on_drawdown": 0.531,
+     "off_drawdown": 0.531
+    },
+    {
+     "seed": 1008,
+     "on_profit": 8009.43,
+     "off_profit": 8009.43,
+     "on_drawdown": 0.682,
+     "off_drawdown": 0.682
+    },
+    {
+     "seed": 1009,
+     "on_profit": 4051.87,
+     "off_profit": 4051.87,
+     "on_drawdown": 0.741,
+     "off_drawdown": 0.741
+    },
+    {
+     "seed": 1010,
+     "on_profit": 5571.9,
+     "off_profit": 5555.69,
+     "on_drawdown": 0.723,
+     "off_drawdown": 0.723
+    },
+    {
+     "seed": 1011,
+     "on_profit": 7777.91,
+     "off_profit": 7777.91,
+     "on_drawdown": 0.872,
+     "off_drawdown": 0.872
+    },
+    {
+     "seed": 1012,
+     "on_profit": 4442.18,
+     "off_profit": 4442.18,
+     "on_drawdown": 0.782,
+     "off_drawdown": 0.782
+    },
+    {
+     "seed": 1013,
+     "on_profit": 7945.43,
+     "off_profit": 7945.43,
+     "on_drawdown": 1.153,
+     "off_drawdown": 1.153
+    },
+    {
+     "seed": 1014,
+     "on_profit": 9938.08,
+     "off_profit": 9938.08,
+     "on_drawdown": 0.318,
+     "off_drawdown": 0.318
+    },
+    {
+     "seed": 1015,
+     "on_profit": 6167.33,
+     "off_profit": 6167.33,
+     "on_drawdown": 0.928,
+     "off_drawdown": 0.928
+    },
+    {
+     "seed": 1016,
+     "on_profit": 5843.04,
+     "off_profit": 5742.89,
+     "on_drawdown": 0.811,
+     "off_drawdown": 0.811
+    },
+    {
+     "seed": 1017,
+     "on_profit": 7763.44,
+     "off_profit": 7763.44,
+     "on_drawdown": 0.625,
+     "off_drawdown": 0.625
+    },
+    {
+     "seed": 1018,
+     "on_profit": 8015.35,
+     "off_profit": 8015.35,
+     "on_drawdown": 0.781,
+     "off_drawdown": 0.781
+    },
+    {
+     "seed": 1019,
+     "on_profit": 5764.98,
+     "off_profit": 5764.98,
+     "on_drawdown": 0.804,
+     "off_drawdown": 0.804
+    },
+    {
+     "seed": 1020,
+     "on_profit": 7689.05,
+     "off_profit": 7689.05,
+     "on_drawdown": 0.733,
+     "off_drawdown": 0.733
+    },
+    {
+     "seed": 1021,
+     "on_profit": 6622.25,
+     "off_profit": 6622.25,
+     "on_drawdown": 0.412,
+     "off_drawdown": 0.412
+    },
+    {
+     "seed": 1022,
+     "on_profit": 7873.27,
+     "off_profit": 7873.27,
+     "on_drawdown": 0.96,
+     "off_drawdown": 0.96
+    },
+    {
+     "seed": 1023,
+     "on_profit": 9492.39,
+     "off_profit": 9492.39,
+     "on_drawdown": 0.854,
+     "off_drawdown": 0.854
+    },
+    {
+     "seed": 1024,
+     "on_profit": 7151.55,
+     "off_profit": 7151.55,
+     "on_drawdown": 0.415,
+     "off_drawdown": 0.415
+    },
+    {
+     "seed": 1025,
+     "on_profit": 6259.69,
+     "off_profit": 6259.69,
+     "on_drawdown": 0.546,
+     "off_drawdown": 0.546
+    },
+    {
+     "seed": 1026,
+     "on_profit": 8539.76,
+     "off_profit": 8539.76,
+     "on_drawdown": 0.74,
+     "off_drawdown": 0.74
+    },
+    {
+     "seed": 1027,
+     "on_profit": 6144.69,
+     "off_profit": 6184.09,
+     "on_drawdown": 0.435,
+     "off_drawdown": 0.448
+    },
+    {
+     "seed": 1028,
+     "on_profit": 8698.97,
+     "off_profit": 8698.97,
+     "on_drawdown": 0.418,
+     "off_drawdown": 0.418
+    },
+    {
+     "seed": 1029,
+     "on_profit": 5898.21,
+     "off_profit": 5898.21,
+     "on_drawdown": 0.868,
+     "off_drawdown": 0.868
+    },
+    {
+     "seed": 1030,
+     "on_profit": 7411.23,
+     "off_profit": 7411.23,
+     "on_drawdown": 0.588,
+     "off_drawdown": 0.588
+    },
+    {
+     "seed": 1031,
+     "on_profit": 6292.5,
+     "off_profit": 6325.75,
+     "on_drawdown": 0.234,
+     "off_drawdown": 0.234
+    },
+    {
+     "seed": 1032,
+     "on_profit": 6014.44,
+     "off_profit": 6014.44,
+     "on_drawdown": 0.665,
+     "off_drawdown": 0.665
+    },
+    {
+     "seed": 1033,
+     "on_profit": 5888.36,
+     "off_profit": 5888.36,
+     "on_drawdown": 0.749,
+     "off_drawdown": 0.749
+    },
+    {
+     "seed": 1034,
+     "on_profit": 6085.14,
+     "off_profit": 6085.14,
+     "on_drawdown": 0.544,
+     "off_drawdown": 0.544
+    },
+    {
+     "seed": 1035,
+     "on_profit": 4945.95,
+     "off_profit": 4945.95,
+     "on_drawdown": 0.472,
+     "off_drawdown": 0.472
+    },
+    {
+     "seed": 1036,
+     "on_profit": 4692.79,
+     "off_profit": 4692.79,
+     "on_drawdown": 0.644,
+     "off_drawdown": 0.644
+    },
+    {
+     "seed": 1037,
+     "on_profit": 8278.37,
+     "off_profit": 8278.37,
+     "on_drawdown": 0.67,
+     "off_drawdown": 0.67
+    },
+    {
+     "seed": 1038,
+     "on_profit": 9283.19,
+     "off_profit": 9283.19,
+     "on_drawdown": 0.582,
+     "off_drawdown": 0.582
+    },
+    {
+     "seed": 1039,
+     "on_profit": 5972.25,
+     "off_profit": 5972.25,
+     "on_drawdown": 0.552,
+     "off_drawdown": 0.552
+    },
+    {
+     "seed": 1040,
+     "on_profit": 6724.26,
+     "off_profit": 6724.26,
+     "on_drawdown": 0.858,
+     "off_drawdown": 0.858
+    },
+    {
+     "seed": 1041,
+     "on_profit": 9646.91,
+     "off_profit": 9646.91,
+     "on_drawdown": 0.683,
+     "off_drawdown": 0.683
+    },
+    {
+     "seed": 1042,
+     "on_profit": 3505.65,
+     "off_profit": 4172.08,
+     "on_drawdown": 0.748,
+     "off_drawdown": 0.748
+    },
+    {
+     "seed": 1043,
+     "on_profit": 6018.67,
+     "off_profit": 6018.67,
+     "on_drawdown": 0.651,
+     "off_drawdown": 0.651
+    },
+    {
+     "seed": 1044,
+     "on_profit": 4126.31,
+     "off_profit": 4126.31,
+     "on_drawdown": 0.735,
+     "off_drawdown": 0.735
+    },
+    {
+     "seed": 1045,
+     "on_profit": 9395.86,
+     "off_profit": 9395.86,
+     "on_drawdown": 0.697,
+     "off_drawdown": 0.697
+    },
+    {
+     "seed": 1046,
+     "on_profit": 7599.23,
+     "off_profit": 7565.69,
+     "on_drawdown": 0.768,
+     "off_drawdown": 0.768
+    },
+    {
+     "seed": 1047,
+     "on_profit": 13466.47,
+     "off_profit": 13466.47,
+     "on_drawdown": 0.541,
+     "off_drawdown": 0.541
+    },
+    {
+     "seed": 1048,
+     "on_profit": 2324.56,
+     "off_profit": 2324.56,
+     "on_drawdown": 0.783,
+     "off_drawdown": 0.783
+    },
+    {
+     "seed": 1049,
+     "on_profit": 9003.17,
+     "off_profit": 9003.17,
+     "on_drawdown": 0.709,
+     "off_drawdown": 0.709
+    },
+    {
+     "seed": 1050,
+     "on_profit": 6635.73,
+     "off_profit": 6870.76,
+     "on_drawdown": 0.689,
+     "off_drawdown": 0.689
+    },
+    {
+     "seed": 1051,
+     "on_profit": 7555.52,
+     "off_profit": 7555.52,
+     "on_drawdown": 0.698,
+     "off_drawdown": 0.698
+    },
+    {
+     "seed": 1052,
+     "on_profit": 7497.94,
+     "off_profit": 7489.82,
+     "on_drawdown": 0.348,
+     "off_drawdown": 0.331
+    },
+    {
+     "seed": 1053,
+     "on_profit": 2827.93,
+     "off_profit": 2827.93,
+     "on_drawdown": 0.777,
+     "off_drawdown": 0.777
+    },
+    {
+     "seed": 1054,
+     "on_profit": 7242.99,
+     "off_profit": 7242.99,
+     "on_drawdown": 0.599,
+     "off_drawdown": 0.599
+    },
+    {
+     "seed": 1055,
+     "on_profit": 6291.43,
+     "off_profit": 6324.76,
+     "on_drawdown": 0.605,
+     "off_drawdown": 0.605
+    },
+    {
+     "seed": 1056,
+     "on_profit": 7088.29,
+     "off_profit": 7088.29,
+     "on_drawdown": 0.753,
+     "off_drawdown": 0.753
+    },
+    {
+     "seed": 1057,
+     "on_profit": 7508.3,
+     "off_profit": 7508.3,
+     "on_drawdown": 0.527,
+     "off_drawdown": 0.527
+    },
+    {
+     "seed": 1058,
+     "on_profit": 6187.35,
+     "off_profit": 6187.35,
+     "on_drawdown": 0.628,
+     "off_drawdown": 0.628
+    },
+    {
+     "seed": 1059,
+     "on_profit": 5262.93,
+     "off_profit": 5262.93,
+     "on_drawdown": 0.745,
+     "off_drawdown": 0.745
+    },
+    {
+     "seed": 1060,
+     "on_profit": 7595.84,
+     "off_profit": 7595.84,
+     "on_drawdown": 0.468,
+     "off_drawdown": 0.468
+    },
+    {
+     "seed": 1061,
+     "on_profit": 4376.37,
+     "off_profit": 4376.37,
+     "on_drawdown": 0.736,
+     "off_drawdown": 0.736
+    },
+    {
+     "seed": 1062,
+     "on_profit": 7127.47,
+     "off_profit": 7127.47,
+     "on_drawdown": 0.705,
+     "off_drawdown": 0.705
+    },
+    {
+     "seed": 1063,
+     "on_profit": 10100.54,
+     "off_profit": 10100.54,
+     "on_drawdown": 0.387,
+     "off_drawdown": 0.387
+    },
+    {
+     "seed": 1064,
+     "on_profit": 5583.37,
+     "off_profit": 5432.27,
+     "on_drawdown": 0.803,
+     "off_drawdown": 0.804
+    },
+    {
+     "seed": 1065,
+     "on_profit": 10238.56,
+     "off_profit": 10238.56,
+     "on_drawdown": 0.891,
+     "off_drawdown": 0.891
+    },
+    {
+     "seed": 1066,
+     "on_profit": 9105.86,
+     "off_profit": 9105.86,
+     "on_drawdown": 0.713,
+     "off_drawdown": 0.713
+    },
+    {
+     "seed": 1067,
+     "on_profit": 6177.38,
+     "off_profit": 6177.38,
+     "on_drawdown": 0.972,
+     "off_drawdown": 0.972
+    },
+    {
+     "seed": 1068,
+     "on_profit": 5226.28,
+     "off_profit": 5257.29,
+     "on_drawdown": 0.563,
+     "off_drawdown": 0.563
+    },
+    {
+     "seed": 1069,
+     "on_profit": 6339.0,
+     "off_profit": 6339.0,
+     "on_drawdown": 0.575,
+     "off_drawdown": 0.575
+    },
+    {
+     "seed": 1070,
+     "on_profit": 7681.33,
+     "off_profit": 7681.33,
+     "on_drawdown": 0.312,
+     "off_drawdown": 0.312
+    },
+    {
+     "seed": 1071,
+     "on_profit": 4718.09,
+     "off_profit": 4718.09,
+     "on_drawdown": 0.699,
+     "off_drawdown": 0.699
+    },
+    {
+     "seed": 1072,
+     "on_profit": 9839.49,
+     "off_profit": 9839.49,
+     "on_drawdown": 0.714,
+     "off_drawdown": 0.714
+    },
+    {
+     "seed": 1073,
+     "on_profit": 6602.47,
+     "off_profit": 6602.47,
+     "on_drawdown": 0.649,
+     "off_drawdown": 0.649
+    },
+    {
+     "seed": 1074,
+     "on_profit": 6283.71,
+     "off_profit": 6283.71,
+     "on_drawdown": 0.713,
+     "off_drawdown": 0.713
+    },
+    {
+     "seed": 1075,
+     "on_profit": 6913.13,
+     "off_profit": 6913.13,
+     "on_drawdown": 0.869,
+     "off_drawdown": 0.869
+    },
+    {
+     "seed": 1076,
+     "on_profit": 4959.31,
+     "off_profit": 4959.31,
+     "on_drawdown": 0.567,
+     "off_drawdown": 0.567
+    },
+    {
+     "seed": 1077,
+     "on_profit": 7344.4,
+     "off_profit": 7344.4,
+     "on_drawdown": 0.516,
+     "off_drawdown": 0.516
+    },
+    {
+     "seed": 1078,
+     "on_profit": 7045.26,
+     "off_profit": 7090.21,
+     "on_drawdown": 0.721,
+     "off_drawdown": 0.721
+    },
+    {
+     "seed": 1079,
+     "on_profit": 3504.27,
+     "off_profit": 3449.21,
+     "on_drawdown": 0.635,
+     "off_drawdown": 0.67
+    },
+    {
+     "seed": 1080,
+     "on_profit": 6976.98,
+     "off_profit": 6175.59,
+     "on_drawdown": 0.865,
+     "off_drawdown": 0.865
+    },
+    {
+     "seed": 1081,
+     "on_profit": 8210.07,
+     "off_profit": 8210.07,
+     "on_drawdown": 0.659,
+     "off_drawdown": 0.659
+    },
+    {
+     "seed": 1082,
+     "on_profit": 5499.21,
+     "off_profit": 4644.09,
+     "on_drawdown": 0.429,
+     "off_drawdown": 0.694
+    },
+    {
+     "seed": 1083,
+     "on_profit": 6829.29,
+     "off_profit": 6829.29,
+     "on_drawdown": 1.175,
+     "off_drawdown": 1.175
+    },
+    {
+     "seed": 1084,
+     "on_profit": 6822.2,
+     "off_profit": 6822.2,
+     "on_drawdown": 0.529,
+     "off_drawdown": 0.529
+    },
+    {
+     "seed": 1085,
+     "on_profit": 8187.91,
+     "off_profit": 8187.91,
+     "on_drawdown": 0.813,
+     "off_drawdown": 0.813
+    },
+    {
+     "seed": 1086,
+     "on_profit": 7704.91,
+     "off_profit": 7704.91,
+     "on_drawdown": 0.61,
+     "off_drawdown": 0.61
+    },
+    {
+     "seed": 1087,
+     "on_profit": 8905.8,
+     "off_profit": 8905.8,
+     "on_drawdown": 0.585,
+     "off_drawdown": 0.585
+    },
+    {
+     "seed": 1088,
+     "on_profit": 5347.64,
+     "off_profit": 5347.64,
+     "on_drawdown": 0.657,
+     "off_drawdown": 0.657
+    },
+    {
+     "seed": 1089,
+     "on_profit": 7982.43,
+     "off_profit": 7982.43,
+     "on_drawdown": 0.644,
+     "off_drawdown": 0.644
+    },
+    {
+     "seed": 1090,
+     "on_profit": 4697.93,
+     "off_profit": 4697.93,
+     "on_drawdown": 0.899,
+     "off_drawdown": 0.899
+    },
+    {
+     "seed": 1091,
+     "on_profit": 6573.08,
+     "off_profit": 6573.08,
+     "on_drawdown": 0.357,
+     "off_drawdown": 0.357
+    },
+    {
+     "seed": 1092,
+     "on_profit": 6425.39,
+     "off_profit": 6425.39,
+     "on_drawdown": 0.662,
+     "off_drawdown": 0.662
+    },
+    {
+     "seed": 1093,
+     "on_profit": 6661.7,
+     "off_profit": 6661.7,
+     "on_drawdown": 0.666,
+     "off_drawdown": 0.666
+    },
+    {
+     "seed": 1094,
+     "on_profit": 3315.23,
+     "off_profit": 3315.23,
+     "on_drawdown": 0.679,
+     "off_drawdown": 0.679
+    },
+    {
+     "seed": 1095,
+     "on_profit": 7935.31,
+     "off_profit": 7935.31,
+     "on_drawdown": 0.712,
+     "off_drawdown": 0.712
+    },
+    {
+     "seed": 1096,
+     "on_profit": 3303.88,
+     "off_profit": 3303.88,
+     "on_drawdown": 0.492,
+     "off_drawdown": 0.492
+    },
+    {
+     "seed": 1097,
+     "on_profit": 5478.55,
+     "off_profit": 5478.55,
+     "on_drawdown": 0.677,
+     "off_drawdown": 0.677
+    },
+    {
+     "seed": 1098,
+     "on_profit": 4416.73,
+     "off_profit": 4416.73,
+     "on_drawdown": 0.613,
+     "off_drawdown": 0.613
+    },
+    {
+     "seed": 1099,
+     "on_profit": 6537.83,
+     "off_profit": 6537.83,
+     "on_drawdown": 0.774,
+     "off_drawdown": 0.774
+    },
+    {
+     "seed": 1100,
+     "on_profit": 10552.24,
+     "off_profit": 10552.24,
+     "on_drawdown": 0.6,
+     "off_drawdown": 0.6
+    },
+    {
+     "seed": 1101,
+     "on_profit": 8486.59,
+     "off_profit": 8486.59,
+     "on_drawdown": 0.461,
+     "off_drawdown": 0.461
+    },
+    {
+     "seed": 1102,
+     "on_profit": 5105.87,
+     "off_profit": 5105.87,
+     "on_drawdown": 0.768,
+     "off_drawdown": 0.768
+    },
+    {
+     "seed": 1103,
+     "on_profit": 7084.18,
+     "off_profit": 7084.18,
+     "on_drawdown": 0.725,
+     "off_drawdown": 0.725
+    },
+    {
+     "seed": 1104,
+     "on_profit": 5662.23,
+     "off_profit": 5662.23,
+     "on_drawdown": 0.982,
+     "off_drawdown": 0.982
+    },
+    {
+     "seed": 1105,
+     "on_profit": 8274.31,
+     "off_profit": 8274.31,
+     "on_drawdown": 0.793,
+     "off_drawdown": 0.793
+    },
+    {
+     "seed": 1106,
+     "on_profit": 6206.93,
+     "off_profit": 6206.93,
+     "on_drawdown": 0.509,
+     "off_drawdown": 0.509
+    },
+    {
+     "seed": 1107,
+     "on_profit": 10515.77,
+     "off_profit": 10515.77,
+     "on_drawdown": 0.744,
+     "off_drawdown": 0.744
+    },
+    {
+     "seed": 1108,
+     "on_profit": 8877.03,
+     "off_profit": 8877.03,
+     "on_drawdown": 0.853,
+     "off_drawdown": 0.853
+    },
+    {
+     "seed": 1109,
+     "on_profit": 6949.1,
+     "off_profit": 6949.1,
+     "on_drawdown": 0.443,
+     "off_drawdown": 0.443
+    },
+    {
+     "seed": 1110,
+     "on_profit": 7122.47,
+     "off_profit": 7122.47,
+     "on_drawdown": 0.638,
+     "off_drawdown": 0.638
+    },
+    {
+     "seed": 1111,
+     "on_profit": 5483.22,
+     "off_profit": 5483.22,
+     "on_drawdown": 0.556,
+     "off_drawdown": 0.556
+    },
+    {
+     "seed": 1112,
+     "on_profit": 7331.88,
+     "off_profit": 7331.88,
+     "on_drawdown": 0.741,
+     "off_drawdown": 0.741
+    },
+    {
+     "seed": 1113,
+     "on_profit": 7262.82,
+     "off_profit": 7262.82,
+     "on_drawdown": 0.45,
+     "off_drawdown": 0.45
+    },
+    {
+     "seed": 1114,
+     "on_profit": 5146.94,
+     "off_profit": 5146.94,
+     "on_drawdown": 0.836,
+     "off_drawdown": 0.836
+    },
+    {
+     "seed": 1115,
+     "on_profit": 6377.03,
+     "off_profit": 6377.03,
+     "on_drawdown": 0.474,
+     "off_drawdown": 0.474
+    },
+    {
+     "seed": 1116,
+     "on_profit": 5586.41,
+     "off_profit": 5586.41,
+     "on_drawdown": 0.753,
+     "off_drawdown": 0.753
+    },
+    {
+     "seed": 1117,
+     "on_profit": 4307.59,
+     "off_profit": 4307.59,
+     "on_drawdown": 0.497,
+     "off_drawdown": 0.497
+    },
+    {
+     "seed": 1118,
+     "on_profit": 5881.17,
+     "off_profit": 5927.71,
+     "on_drawdown": 0.803,
+     "off_drawdown": 0.803
+    },
+    {
+     "seed": 1119,
+     "on_profit": 12282.65,
+     "off_profit": 12282.65,
+     "on_drawdown": 0.449,
+     "off_drawdown": 0.449
+    },
+    {
+     "seed": 1120,
+     "on_profit": 7594.27,
+     "off_profit": 7594.27,
+     "on_drawdown": 0.775,
+     "off_drawdown": 0.775
+    },
+    {
+     "seed": 1121,
+     "on_profit": 7731.41,
+     "off_profit": 7731.41,
+     "on_drawdown": 0.98,
+     "off_drawdown": 0.98
+    },
+    {
+     "seed": 1122,
+     "on_profit": 9343.07,
+     "off_profit": 9343.07,
+     "on_drawdown": 0.225,
+     "off_drawdown": 0.225
+    },
+    {
+     "seed": 1123,
+     "on_profit": 4250.55,
+     "off_profit": 4250.55,
+     "on_drawdown": 0.422,
+     "off_drawdown": 0.422
+    },
+    {
+     "seed": 1124,
+     "on_profit": 5940.56,
+     "off_profit": 5583.83,
+     "on_drawdown": 0.771,
+     "off_drawdown": 0.771
+    },
+    {
+     "seed": 1125,
+     "on_profit": 5001.33,
+     "off_profit": 5001.33,
+     "on_drawdown": 0.713,
+     "off_drawdown": 0.713
+    },
+    {
+     "seed": 1126,
+     "on_profit": 6836.25,
+     "off_profit": 6856.35,
+     "on_drawdown": 0.662,
+     "off_drawdown": 0.662
+    },
+    {
+     "seed": 1127,
+     "on_profit": 4989.27,
+     "off_profit": 4891.8,
+     "on_drawdown": 0.958,
+     "off_drawdown": 0.998
+    },
+    {
+     "seed": 1128,
+     "on_profit": 6079.96,
+     "off_profit": 6079.96,
+     "on_drawdown": 0.558,
+     "off_drawdown": 0.558
+    },
+    {
+     "seed": 1129,
+     "on_profit": 5972.38,
+     "off_profit": 5972.38,
+     "on_drawdown": 0.76,
+     "off_drawdown": 0.76
+    },
+    {
+     "seed": 1130,
+     "on_profit": 10763.67,
+     "off_profit": 10763.67,
+     "on_drawdown": 0.506,
+     "off_drawdown": 0.506
+    },
+    {
+     "seed": 1131,
+     "on_profit": 4909.79,
+     "off_profit": 4943.61,
+     "on_drawdown": 0.815,
+     "off_drawdown": 0.815
+    },
+    {
+     "seed": 1132,
+     "on_profit": 5048.3,
+     "off_profit": 5209.83,
+     "on_drawdown": 0.697,
+     "off_drawdown": 0.696
+    },
+    {
+     "seed": 1133,
+     "on_profit": 12888.35,
+     "off_profit": 12888.35,
+     "on_drawdown": 0.502,
+     "off_drawdown": 0.502
+    },
+    {
+     "seed": 1134,
+     "on_profit": 7063.16,
+     "off_profit": 7118.3,
+     "on_drawdown": 0.664,
+     "off_drawdown": 0.664
+    },
+    {
+     "seed": 1135,
+     "on_profit": 6467.57,
+     "off_profit": 6484.73,
+     "on_drawdown": 0.713,
+     "off_drawdown": 0.712
+    },
+    {
+     "seed": 1136,
+     "on_profit": 7304.07,
+     "off_profit": 7304.07,
+     "on_drawdown": 0.694,
+     "off_drawdown": 0.694
+    },
+    {
+     "seed": 1137,
+     "on_profit": 6300.7,
+     "off_profit": 6300.7,
+     "on_drawdown": 1.039,
+     "off_drawdown": 1.039
+    },
+    {
+     "seed": 1138,
+     "on_profit": 4914.97,
+     "off_profit": 4914.97,
+     "on_drawdown": 0.996,
+     "off_drawdown": 0.996
+    },
+    {
+     "seed": 1139,
+     "on_profit": 7072.23,
+     "off_profit": 7072.23,
+     "on_drawdown": 0.49,
+     "off_drawdown": 0.49
+    },
+    {
+     "seed": 1140,
+     "on_profit": 8855.49,
+     "off_profit": 8855.49,
+     "on_drawdown": 0.319,
+     "off_drawdown": 0.319
+    },
+    {
+     "seed": 1141,
+     "on_profit": 3188.95,
+     "off_profit": 3169.85,
+     "on_drawdown": 0.764,
+     "off_drawdown": 0.764
+    },
+    {
+     "seed": 1142,
+     "on_profit": 5120.82,
+     "off_profit": 5120.82,
+     "on_drawdown": 0.542,
+     "off_drawdown": 0.542
+    },
+    {
+     "seed": 1143,
+     "on_profit": 7806.47,
+     "off_profit": 7806.47,
+     "on_drawdown": 0.836,
+     "off_drawdown": 0.836
+    },
+    {
+     "seed": 1144,
+     "on_profit": 4096.86,
+     "off_profit": 4097.39,
+     "on_drawdown": 0.789,
+     "off_drawdown": 0.789
+    },
+    {
+     "seed": 1145,
+     "on_profit": 7086.93,
+     "off_profit": 7086.93,
+     "on_drawdown": 0.796,
+     "off_drawdown": 0.796
+    },
+    {
+     "seed": 1146,
+     "on_profit": 6123.24,
+     "off_profit": 6123.24,
+     "on_drawdown": 0.503,
+     "off_drawdown": 0.503
+    },
+    {
+     "seed": 1147,
+     "on_profit": 8880.28,
+     "off_profit": 8880.28,
+     "on_drawdown": 0.523,
+     "off_drawdown": 0.523
+    },
+    {
+     "seed": 1148,
+     "on_profit": 5771.87,
+     "off_profit": 5771.87,
+     "on_drawdown": 0.669,
+     "off_drawdown": 0.669
+    },
+    {
+     "seed": 1149,
+     "on_profit": 5582.46,
+     "off_profit": 5614.19,
+     "on_drawdown": 0.488,
+     "off_drawdown": 0.488
+    },
+    {
+     "seed": 1150,
+     "on_profit": 6566.88,
+     "off_profit": 6566.88,
+     "on_drawdown": 0.341,
+     "off_drawdown": 0.341
+    },
+    {
+     "seed": 1151,
+     "on_profit": 5577.14,
+     "off_profit": 5577.14,
+     "on_drawdown": 0.538,
+     "off_drawdown": 0.538
+    },
+    {
+     "seed": 1152,
+     "on_profit": 4537.38,
+     "off_profit": 4537.38,
+     "on_drawdown": 1.302,
+     "off_drawdown": 1.302
+    },
+    {
+     "seed": 1153,
+     "on_profit": 4395.71,
+     "off_profit": 4395.71,
+     "on_drawdown": 0.65,
+     "off_drawdown": 0.65
+    },
+    {
+     "seed": 1154,
+     "on_profit": 7205.23,
+     "off_profit": 7205.23,
+     "on_drawdown": 0.719,
+     "off_drawdown": 0.719
+    },
+    {
+     "seed": 1155,
+     "on_profit": 5719.04,
+     "off_profit": 5719.04,
+     "on_drawdown": 0.704,
+     "off_drawdown": 0.704
+    },
+    {
+     "seed": 1156,
+     "on_profit": 12380.0,
+     "off_profit": 12380.0,
+     "on_drawdown": 0.714,
+     "off_drawdown": 0.714
+    },
+    {
+     "seed": 1157,
+     "on_profit": 4554.94,
+     "off_profit": 4554.94,
+     "on_drawdown": 0.87,
+     "off_drawdown": 0.87
+    },
+    {
+     "seed": 1158,
+     "on_profit": 4502.5,
+     "off_profit": 4502.5,
+     "on_drawdown": 0.644,
+     "off_drawdown": 0.644
+    },
+    {
+     "seed": 1159,
+     "on_profit": 3210.94,
+     "off_profit": 3210.94,
+     "on_drawdown": 0.714,
+     "off_drawdown": 0.714
+    },
+    {
+     "seed": 1160,
+     "on_profit": 4090.33,
+     "off_profit": 4102.54,
+     "on_drawdown": 0.697,
+     "off_drawdown": 0.697
+    },
+    {
+     "seed": 1161,
+     "on_profit": 9238.69,
+     "off_profit": 9238.69,
+     "on_drawdown": 0.501,
+     "off_drawdown": 0.501
+    },
+    {
+     "seed": 1162,
+     "on_profit": 7312.59,
+     "off_profit": 7312.59,
+     "on_drawdown": 0.6,
+     "off_drawdown": 0.6
+    },
+    {
+     "seed": 1163,
+     "on_profit": 6414.28,
+     "off_profit": 6414.28,
+     "on_drawdown": 0.818,
+     "off_drawdown": 0.818
+    },
+    {
+     "seed": 1164,
+     "on_profit": 7435.0,
+     "off_profit": 7596.55,
+     "on_drawdown": 0.637,
+     "off_drawdown": 0.636
+    },
+    {
+     "seed": 1165,
+     "on_profit": 9688.9,
+     "off_profit": 9688.9,
+     "on_drawdown": 0.268,
+     "off_drawdown": 0.268
+    },
+    {
+     "seed": 1166,
+     "on_profit": 7835.16,
+     "off_profit": 7835.16,
+     "on_drawdown": 0.844,
+     "off_drawdown": 0.844
+    },
+    {
+     "seed": 1167,
+     "on_profit": 3936.73,
+     "off_profit": 3936.73,
+     "on_drawdown": 0.786,
+     "off_drawdown": 0.786
+    },
+    {
+     "seed": 1168,
+     "on_profit": 6012.51,
+     "off_profit": 6012.51,
+     "on_drawdown": 0.63,
+     "off_drawdown": 0.63
+    },
+    {
+     "seed": 1169,
+     "on_profit": 8523.71,
+     "off_profit": 8523.71,
+     "on_drawdown": 0.614,
+     "off_drawdown": 0.614
+    },
+    {
+     "seed": 1170,
+     "on_profit": 11752.95,
+     "off_profit": 11752.95,
+     "on_drawdown": 0.857,
+     "off_drawdown": 0.857
+    },
+    {
+     "seed": 1171,
+     "on_profit": 6545.29,
+     "off_profit": 6545.29,
+     "on_drawdown": 0.559,
+     "off_drawdown": 0.559
+    },
+    {
+     "seed": 1172,
+     "on_profit": 5256.8,
+     "off_profit": 5256.8,
+     "on_drawdown": 0.637,
+     "off_drawdown": 0.637
+    },
+    {
+     "seed": 1173,
+     "on_profit": 7125.06,
+     "off_profit": 7387.36,
+     "on_drawdown": 0.846,
+     "off_drawdown": 0.844
+    },
+    {
+     "seed": 1174,
+     "on_profit": 7913.62,
+     "off_profit": 7913.62,
+     "on_drawdown": 0.674,
+     "off_drawdown": 0.674
+    },
+    {
+     "seed": 1175,
+     "on_profit": 7148.39,
+     "off_profit": 7148.39,
+     "on_drawdown": 0.459,
+     "off_drawdown": 0.459
+    },
+    {
+     "seed": 1176,
+     "on_profit": 5226.38,
+     "off_profit": 5226.38,
+     "on_drawdown": 0.671,
+     "off_drawdown": 0.671
+    },
+    {
+     "seed": 1177,
+     "on_profit": 6349.94,
+     "off_profit": 6349.94,
+     "on_drawdown": 0.941,
+     "off_drawdown": 0.941
+    },
+    {
+     "seed": 1178,
+     "on_profit": 8239.56,
+     "off_profit": 8239.56,
+     "on_drawdown": 0.402,
+     "off_drawdown": 0.402
+    },
+    {
+     "seed": 1179,
+     "on_profit": 7281.81,
+     "off_profit": 7281.81,
+     "on_drawdown": 0.344,
+     "off_drawdown": 0.344
+    },
+    {
+     "seed": 1180,
+     "on_profit": 6069.77,
+     "off_profit": 6069.77,
+     "on_drawdown": 0.726,
+     "off_drawdown": 0.726
+    },
+    {
+     "seed": 1181,
+     "on_profit": 7782.1,
+     "off_profit": 7782.1,
+     "on_drawdown": 0.452,
+     "off_drawdown": 0.452
+    },
+    {
+     "seed": 1182,
+     "on_profit": 5165.95,
+     "off_profit": 5165.95,
+     "on_drawdown": 0.817,
+     "off_drawdown": 0.817
+    },
+    {
+     "seed": 1183,
+     "on_profit": 5820.78,
+     "off_profit": 5820.78,
+     "on_drawdown": 0.472,
+     "off_drawdown": 0.472
+    },
+    {
+     "seed": 1184,
+     "on_profit": 7774.92,
+     "off_profit": 7774.92,
+     "on_drawdown": 0.922,
+     "off_drawdown": 0.922
+    },
+    {
+     "seed": 1185,
+     "on_profit": 6011.35,
+     "off_profit": 6011.35,
+     "on_drawdown": 0.553,
+     "off_drawdown": 0.553
+    },
+    {
+     "seed": 1186,
+     "on_profit": 6256.29,
+     "off_profit": 6256.29,
+     "on_drawdown": 0.564,
+     "off_drawdown": 0.564
+    },
+    {
+     "seed": 1187,
+     "on_profit": 4991.26,
+     "off_profit": 4991.26,
+     "on_drawdown": 0.766,
+     "off_drawdown": 0.766
+    },
+    {
+     "seed": 1188,
+     "on_profit": 7086.36,
+     "off_profit": 7086.36,
+     "on_drawdown": 0.615,
+     "off_drawdown": 0.615
+    },
+    {
+     "seed": 1189,
+     "on_profit": 8567.32,
+     "off_profit": 8601.89,
+     "on_drawdown": 0.563,
+     "off_drawdown": 0.563
+    },
+    {
+     "seed": 1190,
+     "on_profit": 6197.81,
+     "off_profit": 6197.81,
+     "on_drawdown": 0.725,
+     "off_drawdown": 0.725
+    },
+    {
+     "seed": 1191,
+     "on_profit": 6480.13,
+     "off_profit": 6480.13,
+     "on_drawdown": 0.686,
+     "off_drawdown": 0.686
+    },
+    {
+     "seed": 1192,
+     "on_profit": 7546.62,
+     "off_profit": 7546.62,
+     "on_drawdown": 0.507,
+     "off_drawdown": 0.507
+    },
+    {
+     "seed": 1193,
+     "on_profit": 6195.75,
+     "off_profit": 6195.75,
+     "on_drawdown": 0.815,
+     "off_drawdown": 0.815
+    },
+    {
+     "seed": 1194,
+     "on_profit": 3289.52,
+     "off_profit": 3289.52,
+     "on_drawdown": 0.875,
+     "off_drawdown": 0.875
+    },
+    {
+     "seed": 1195,
+     "on_profit": 7436.67,
+     "off_profit": 7436.67,
+     "on_drawdown": 0.781,
+     "off_drawdown": 0.781
+    },
+    {
+     "seed": 1196,
+     "on_profit": 5955.23,
+     "off_profit": 5978.51,
+     "on_drawdown": 0.796,
+     "off_drawdown": 0.796
+    },
+    {
+     "seed": 1197,
+     "on_profit": 6919.54,
+     "off_profit": 6919.54,
+     "on_drawdown": 0.722,
+     "off_drawdown": 0.722
+    },
+    {
+     "seed": 1198,
+     "on_profit": 7782.66,
+     "off_profit": 7782.66,
+     "on_drawdown": 0.788,
+     "off_drawdown": 0.788
+    },
+    {
+     "seed": 1199,
+     "on_profit": 5935.28,
+     "off_profit": 5935.28,
+     "on_drawdown": 0.69,
+     "off_drawdown": 0.69
+    },
+    {
+     "seed": 1200,
+     "on_profit": 7589.24,
+     "off_profit": 7589.24,
+     "on_drawdown": 0.558,
+     "off_drawdown": 0.558
+    }
+   ],
+   "false_veto_rate": 0.16,
+   "false_veto_by_asset": {
+    "MANGOES": 0.065,
+    "NOVA": 0.1,
+    "OIL": 0.005
+   }
+  },
+  "mangoes90": {
+   "source": "test market we made: the kit's exchange, but MANGOES slides to $90 and stays",
+   "on": {
+    "mean_profit": 4664.6108,
+    "return_over_std": 0.1165,
+    "worst_drawdown_pct": 1.897,
+    "mean_drawdown_pct": 0.712,
+    "share_profitable": 0.99,
+    "worst_profit": -603.49,
+    "kit_score": 99.67
+   },
+   "off": {
+    "mean_profit": 4156.015800000002,
+    "return_over_std": 0.0788,
+    "worst_drawdown_pct": 2.456,
+    "mean_drawdown_pct": 1.02,
+    "share_profitable": 0.99,
+    "worst_profit": -1483.64,
+    "kit_score": 98.68
+   },
+   "rows": [
+    {
+     "seed": 2001,
+     "on_profit": 7755.58,
+     "off_profit": 7976.7,
+     "on_drawdown": 0.452,
+     "off_drawdown": 0.659
+    },
+    {
+     "seed": 2002,
+     "on_profit": 2438.3,
+     "off_profit": 1905.13,
+     "on_drawdown": 1.073,
+     "off_drawdown": 1.385
+    },
+    {
+     "seed": 2003,
+     "on_profit": 7024.75,
+     "off_profit": 5720.23,
+     "on_drawdown": 0.733,
+     "off_drawdown": 1.358
+    },
+    {
+     "seed": 2004,
+     "on_profit": 6322.52,
+     "off_profit": 5907.97,
+     "on_drawdown": 0.637,
+     "off_drawdown": 0.786
+    },
+    {
+     "seed": 2005,
+     "on_profit": 5842.67,
+     "off_profit": 5143.17,
+     "on_drawdown": 0.705,
+     "off_drawdown": 1.175
+    },
+    {
+     "seed": 2006,
+     "on_profit": 3624.93,
+     "off_profit": 3170.26,
+     "on_drawdown": 0.824,
+     "off_drawdown": 0.824
+    },
+    {
+     "seed": 2007,
+     "on_profit": 2748.63,
+     "off_profit": 2351.97,
+     "on_drawdown": 1.02,
+     "off_drawdown": 1.094
+    },
+    {
+     "seed": 2008,
+     "on_profit": 3570.97,
+     "off_profit": 3049.53,
+     "on_drawdown": 0.641,
+     "off_drawdown": 0.975
+    },
+    {
+     "seed": 2009,
+     "on_profit": 4001.79,
+     "off_profit": 4299.45,
+     "on_drawdown": 0.825,
+     "off_drawdown": 0.854
+    },
+    {
+     "seed": 2010,
+     "on_profit": 2663.99,
+     "off_profit": 2708.63,
+     "on_drawdown": 0.87,
+     "off_drawdown": 1.018
+    },
+    {
+     "seed": 2011,
+     "on_profit": 4197.54,
+     "off_profit": 3659.11,
+     "on_drawdown": 0.408,
+     "off_drawdown": 0.945
+    },
+    {
+     "seed": 2012,
+     "on_profit": 2560.28,
+     "off_profit": 1919.34,
+     "on_drawdown": 0.625,
+     "off_drawdown": 1.188
+    },
+    {
+     "seed": 2013,
+     "on_profit": 5003.36,
+     "off_profit": 4824.5,
+     "on_drawdown": 0.426,
+     "off_drawdown": 0.827
+    },
+    {
+     "seed": 2014,
+     "on_profit": 6050.11,
+     "off_profit": 5558.04,
+     "on_drawdown": 0.474,
+     "off_drawdown": 0.807
+    },
+    {
+     "seed": 2015,
+     "on_profit": 6907.85,
+     "off_profit": 6001.33,
+     "on_drawdown": 0.84,
+     "off_drawdown": 1.209
+    },
+    {
+     "seed": 2016,
+     "on_profit": 1883.75,
+     "off_profit": 1510.13,
+     "on_drawdown": 0.959,
+     "off_drawdown": 1.337
+    },
+    {
+     "seed": 2017,
+     "on_profit": 2306.69,
+     "off_profit": 2080.17,
+     "on_drawdown": 0.57,
+     "off_drawdown": 1.401
+    },
+    {
+     "seed": 2018,
+     "on_profit": 4000.28,
+     "off_profit": 3590.08,
+     "on_drawdown": 0.684,
+     "off_drawdown": 0.684
+    },
+    {
+     "seed": 2019,
+     "on_profit": 3788.92,
+     "off_profit": 3087.12,
+     "on_drawdown": 0.529,
+     "off_drawdown": 1.004
+    },
+    {
+     "seed": 2020,
+     "on_profit": 3415.75,
+     "off_profit": 3282.78,
+     "on_drawdown": 1.306,
+     "off_drawdown": 1.848
+    },
+    {
+     "seed": 2021,
+     "on_profit": 2943.05,
+     "off_profit": 2371.65,
+     "on_drawdown": 0.631,
+     "off_drawdown": 1.265
+    },
+    {
+     "seed": 2022,
+     "on_profit": 8577.62,
+     "off_profit": 7925.52,
+     "on_drawdown": 0.373,
+     "off_drawdown": 0.502
+    },
+    {
+     "seed": 2023,
+     "on_profit": 3937.73,
+     "off_profit": 3445.19,
+     "on_drawdown": 0.441,
+     "off_drawdown": 0.62
+    },
+    {
+     "seed": 2024,
+     "on_profit": 4545.57,
+     "off_profit": 4147.63,
+     "on_drawdown": 0.763,
+     "off_drawdown": 0.763
+    },
+    {
+     "seed": 2025,
+     "on_profit": 6711.78,
+     "off_profit": 6274.86,
+     "on_drawdown": 0.758,
+     "off_drawdown": 0.758
+    },
+    {
+     "seed": 2026,
+     "on_profit": 5542.51,
+     "off_profit": 5347.77,
+     "on_drawdown": 0.336,
+     "off_drawdown": 1.198
+    },
+    {
+     "seed": 2027,
+     "on_profit": 6541.05,
+     "off_profit": 5695.64,
+     "on_drawdown": 0.523,
+     "off_drawdown": 0.805
+    },
+    {
+     "seed": 2028,
+     "on_profit": 3683.78,
+     "off_profit": 3426.12,
+     "on_drawdown": 1.065,
+     "off_drawdown": 1.164
+    },
+    {
+     "seed": 2029,
+     "on_profit": 6162.75,
+     "off_profit": 4971.39,
+     "on_drawdown": 0.612,
+     "off_drawdown": 0.826
+    },
+    {
+     "seed": 2030,
+     "on_profit": 4976.62,
+     "off_profit": 4585.05,
+     "on_drawdown": 0.721,
+     "off_drawdown": 0.971
+    },
+    {
+     "seed": 2031,
+     "on_profit": 4837.63,
+     "off_profit": 3907.07,
+     "on_drawdown": 0.807,
+     "off_drawdown": 1.1
+    },
+    {
+     "seed": 2032,
+     "on_profit": 1178.08,
+     "off_profit": 887.82,
+     "on_drawdown": 0.969,
+     "off_drawdown": 0.969
+    },
+    {
+     "seed": 2033,
+     "on_profit": 4526.8,
+     "off_profit": 3382.85,
+     "on_drawdown": 0.541,
+     "off_drawdown": 1.051
+    },
+    {
+     "seed": 2034,
+     "on_profit": 5014.28,
+     "off_profit": 4616.61,
+     "on_drawdown": 0.95,
+     "off_drawdown": 1.176
+    },
+    {
+     "seed": 2035,
+     "on_profit": 2666.78,
+     "off_profit": 2219.35,
+     "on_drawdown": 0.765,
+     "off_drawdown": 0.944
+    },
+    {
+     "seed": 2036,
+     "on_profit": 2636.32,
+     "off_profit": 2237.19,
+     "on_drawdown": 1.12,
+     "off_drawdown": 1.476
+    },
+    {
+     "seed": 2037,
+     "on_profit": 4201.0,
+     "off_profit": 4029.44,
+     "on_drawdown": 0.724,
+     "off_drawdown": 0.966
+    },
+    {
+     "seed": 2038,
+     "on_profit": 3764.14,
+     "off_profit": 3164.98,
+     "on_drawdown": 0.338,
+     "off_drawdown": 0.791
+    },
+    {
+     "seed": 2039,
+     "on_profit": 3530.44,
+     "off_profit": 3212.44,
+     "on_drawdown": 0.535,
+     "off_drawdown": 1.584
+    },
+    {
+     "seed": 2040,
+     "on_profit": 1903.8,
+     "off_profit": 1612.93,
+     "on_drawdown": 0.767,
+     "off_drawdown": 0.809
+    },
+    {
+     "seed": 2041,
+     "on_profit": 5197.92,
+     "off_profit": 4818.84,
+     "on_drawdown": 0.721,
+     "off_drawdown": 0.788
+    },
+    {
+     "seed": 2042,
+     "on_profit": 6095.02,
+     "off_profit": 5515.85,
+     "on_drawdown": 0.643,
+     "off_drawdown": 1.059
+    },
+    {
+     "seed": 2043,
+     "on_profit": 7298.99,
+     "off_profit": 6491.48,
+     "on_drawdown": 0.438,
+     "off_drawdown": 0.958
+    },
+    {
+     "seed": 2044,
+     "on_profit": 5652.31,
+     "off_profit": 5421.32,
+     "on_drawdown": 0.827,
+     "off_drawdown": 0.592
+    },
+    {
+     "seed": 2045,
+     "on_profit": 6437.44,
+     "off_profit": 5478.89,
+     "on_drawdown": 0.744,
+     "off_drawdown": 1.392
+    },
+    {
+     "seed": 2046,
+     "on_profit": 4182.28,
+     "off_profit": 3695.27,
+     "on_drawdown": 0.994,
+     "off_drawdown": 0.994
+    },
+    {
+     "seed": 2047,
+     "on_profit": 3023.07,
+     "off_profit": 2534.02,
+     "on_drawdown": 0.782,
+     "off_drawdown": 1.127
+    },
+    {
+     "seed": 2048,
+     "on_profit": 3500.49,
+     "off_profit": 2966.38,
+     "on_drawdown": 0.818,
+     "off_drawdown": 1.441
+    },
+    {
+     "seed": 2049,
+     "on_profit": 5596.68,
+     "off_profit": 5071.9,
+     "on_drawdown": 0.451,
+     "off_drawdown": 1.23
+    },
+    {
+     "seed": 2050,
+     "on_profit": 2640.91,
+     "off_profit": 2177.21,
+     "on_drawdown": 0.852,
+     "off_drawdown": 0.892
+    },
+    {
+     "seed": 2051,
+     "on_profit": 5261.29,
+     "off_profit": 4095.63,
+     "on_drawdown": 0.605,
+     "off_drawdown": 1.106
+    },
+    {
+     "seed": 2052,
+     "on_profit": 1440.75,
+     "off_profit": 618.62,
+     "on_drawdown": 0.731,
+     "off_drawdown": 1.267
+    },
+    {
+     "seed": 2053,
+     "on_profit": 5065.81,
+     "off_profit": 4253.34,
+     "on_drawdown": 0.26,
+     "off_drawdown": 0.865
+    },
+    {
+     "seed": 2054,
+     "on_profit": 8877.31,
+     "off_profit": 8377.38,
+     "on_drawdown": 0.75,
+     "off_drawdown": 0.757
+    },
+    {
+     "seed": 2055,
+     "on_profit": 6166.51,
+     "off_profit": 5428.3,
+     "on_drawdown": 0.785,
+     "off_drawdown": 0.785
+    },
+    {
+     "seed": 2056,
+     "on_profit": 4739.83,
+     "off_profit": 5143.22,
+     "on_drawdown": 1.16,
+     "off_drawdown": 0.972
+    },
+    {
+     "seed": 2057,
+     "on_profit": 4478.12,
+     "off_profit": 3338.57,
+     "on_drawdown": 0.582,
+     "off_drawdown": 0.873
+    },
+    {
+     "seed": 2058,
+     "on_profit": 6766.25,
+     "off_profit": 6359.69,
+     "on_drawdown": 0.384,
+     "off_drawdown": 0.896
+    },
+    {
+     "seed": 2059,
+     "on_profit": -603.49,
+     "off_profit": -1483.64,
+     "on_drawdown": 1.897,
+     "off_drawdown": 2.456
+    },
+    {
+     "seed": 2060,
+     "on_profit": 7970.68,
+     "off_profit": 7413.15,
+     "on_drawdown": 0.54,
+     "off_drawdown": 0.793
+    },
+    {
+     "seed": 2061,
+     "on_profit": 2628.62,
+     "off_profit": 2032.2,
+     "on_drawdown": 1.001,
+     "off_drawdown": 1.329
+    },
+    {
+     "seed": 2062,
+     "on_profit": 4911.33,
+     "off_profit": 4427.41,
+     "on_drawdown": 0.529,
+     "off_drawdown": 0.917
+    },
+    {
+     "seed": 2063,
+     "on_profit": 6355.08,
+     "off_profit": 5793.58,
+     "on_drawdown": 0.594,
+     "off_drawdown": 0.642
+    },
+    {
+     "seed": 2064,
+     "on_profit": 6592.23,
+     "off_profit": 6399.45,
+     "on_drawdown": 0.682,
+     "off_drawdown": 0.688
+    },
+    {
+     "seed": 2065,
+     "on_profit": 5903.31,
+     "off_profit": 5424.09,
+     "on_drawdown": 0.601,
+     "off_drawdown": 0.625
+    },
+    {
+     "seed": 2066,
+     "on_profit": 4643.71,
+     "off_profit": 4540.37,
+     "on_drawdown": 0.859,
+     "off_drawdown": 1.213
+    },
+    {
+     "seed": 2067,
+     "on_profit": 6249.92,
+     "off_profit": 6045.23,
+     "on_drawdown": 0.616,
+     "off_drawdown": 1.032
+    },
+    {
+     "seed": 2068,
+     "on_profit": 2963.8,
+     "off_profit": 2462.52,
+     "on_drawdown": 1.167,
+     "off_drawdown": 1.725
+    },
+    {
+     "seed": 2069,
+     "on_profit": 5461.86,
+     "off_profit": 5244.75,
+     "on_drawdown": 0.611,
+     "off_drawdown": 1.175
+    },
+    {
+     "seed": 2070,
+     "on_profit": 5110.73,
+     "off_profit": 4613.83,
+     "on_drawdown": 0.593,
+     "off_drawdown": 1.07
+    },
+    {
+     "seed": 2071,
+     "on_profit": 6761.15,
+     "off_profit": 6553.51,
+     "on_drawdown": 0.693,
+     "off_drawdown": 1.097
+    },
+    {
+     "seed": 2072,
+     "on_profit": 1105.08,
+     "off_profit": 782.72,
+     "on_drawdown": 0.965,
+     "off_drawdown": 1.314
+    },
+    {
+     "seed": 2073,
+     "on_profit": 5876.16,
+     "off_profit": 5600.58,
+     "on_drawdown": 1.084,
+     "off_drawdown": 1.359
+    },
+    {
+     "seed": 2074,
+     "on_profit": 5418.69,
+     "off_profit": 5045.21,
+     "on_drawdown": 0.798,
+     "off_drawdown": 1.399
+    },
+    {
+     "seed": 2075,
+     "on_profit": 6104.52,
+     "off_profit": 5308.95,
+     "on_drawdown": 0.469,
+     "off_drawdown": 0.702
+    },
+    {
+     "seed": 2076,
+     "on_profit": 4320.79,
+     "off_profit": 2843.83,
+     "on_drawdown": 0.571,
+     "off_drawdown": 0.728
+    },
+    {
+     "seed": 2077,
+     "on_profit": 6258.46,
+     "off_profit": 5485.79,
+     "on_drawdown": 0.319,
+     "off_drawdown": 1.148
+    },
+    {
+     "seed": 2078,
+     "on_profit": 6427.06,
+     "off_profit": 6441.01,
+     "on_drawdown": 0.663,
+     "off_drawdown": 1.074
+    },
+    {
+     "seed": 2079,
+     "on_profit": 4386.35,
+     "off_profit": 3797.83,
+     "on_drawdown": 0.652,
+     "off_drawdown": 0.869
+    },
+    {
+     "seed": 2080,
+     "on_profit": 3741.15,
+     "off_profit": 2741.89,
+     "on_drawdown": 0.769,
+     "off_drawdown": 1.293
+    },
+    {
+     "seed": 2081,
+     "on_profit": 5795.09,
+     "off_profit": 5166.21,
+     "on_drawdown": 0.552,
+     "off_drawdown": 0.614
+    },
+    {
+     "seed": 2082,
+     "on_profit": 4551.56,
+     "off_profit": 3937.34,
+     "on_drawdown": 0.532,
+     "off_drawdown": 0.895
+    },
+    {
+     "seed": 2083,
+     "on_profit": 3170.5,
+     "off_profit": 2471.61,
+     "on_drawdown": 0.68,
+     "off_drawdown": 0.824
+    },
+    {
+     "seed": 2084,
+     "on_profit": 6683.31,
+     "off_profit": 6251.39,
+     "on_drawdown": 1.181,
+     "off_drawdown": 1.581
+    },
+    {
+     "seed": 2085,
+     "on_profit": 3338.88,
+     "off_profit": 2036.34,
+     "on_drawdown": 1.005,
+     "off_drawdown": 1.484
+    },
+    {
+     "seed": 2086,
+     "on_profit": 6433.17,
+     "off_profit": 6366.3,
+     "on_drawdown": 0.313,
+     "off_drawdown": 0.5
+    },
+    {
+     "seed": 2087,
+     "on_profit": 4149.23,
+     "off_profit": 3627.75,
+     "on_drawdown": 0.594,
+     "off_drawdown": 1.064
+    },
+    {
+     "seed": 2088,
+     "on_profit": 5147.77,
+     "off_profit": 4894.81,
+     "on_drawdown": 0.706,
+     "off_drawdown": 0.772
+    },
+    {
+     "seed": 2089,
+     "on_profit": 4948.53,
+     "off_profit": 4469.31,
+     "on_drawdown": 0.601,
+     "off_drawdown": 0.936
+    },
+    {
+     "seed": 2090,
+     "on_profit": 3454.56,
+     "off_profit": 3351.46,
+     "on_drawdown": 1.001,
+     "off_drawdown": 1.394
+    },
+    {
+     "seed": 2091,
+     "on_profit": 5981.68,
+     "off_profit": 5525.57,
+     "on_drawdown": 0.219,
+     "off_drawdown": 0.504
+    },
+    {
+     "seed": 2092,
+     "on_profit": 2826.53,
+     "off_profit": 1659.93,
+     "on_drawdown": 0.379,
+     "off_drawdown": 0.893
+    },
+    {
+     "seed": 2093,
+     "on_profit": 2533.97,
+     "off_profit": 2555.68,
+     "on_drawdown": 0.884,
+     "off_drawdown": 0.679
+    },
+    {
+     "seed": 2094,
+     "on_profit": 4717.08,
+     "off_profit": 4161.27,
+     "on_drawdown": 0.829,
+     "off_drawdown": 0.829
+    },
+    {
+     "seed": 2095,
+     "on_profit": 4443.16,
+     "off_profit": 4125.53,
+     "on_drawdown": 0.802,
+     "off_drawdown": 0.842
+    },
+    {
+     "seed": 2096,
+     "on_profit": 4812.59,
+     "off_profit": 4502.11,
+     "on_drawdown": 0.811,
+     "off_drawdown": 0.811
+    },
+    {
+     "seed": 2097,
+     "on_profit": 7309.49,
+     "off_profit": 6454.92,
+     "on_drawdown": 0.582,
+     "off_drawdown": 0.582
+    },
+    {
+     "seed": 2098,
+     "on_profit": 4163.46,
+     "off_profit": 3492.96,
+     "on_drawdown": 0.641,
+     "off_drawdown": 1.053
+    },
+    {
+     "seed": 2099,
+     "on_profit": 2138.14,
+     "off_profit": 1688.62,
+     "on_drawdown": 0.991,
+     "off_drawdown": 1.312
+    },
+    {
+     "seed": 2100,
+     "on_profit": 4863.82,
+     "off_profit": 4355.16,
+     "on_drawdown": 0.33,
+     "off_drawdown": 0.718
+    }
+   ],
+   "fired_in": 1.0,
+   "ticks_to_fire": 79.45
+  },
+  "nova_flat": {
+   "source": "test market we made: the kit's exchange, but NOVA moves do not carry on",
+   "on": {
+    "mean_profit": 3892.7395000000015,
+    "return_over_std": 0.0946,
+    "worst_drawdown_pct": 1.15,
+    "mean_drawdown_pct": 0.643,
+    "share_profitable": 1.0,
+    "worst_profit": 1007.08,
+    "kit_score": 99.91
+   },
+   "off": {
+    "mean_profit": 3561.9267999999993,
+    "return_over_std": 0.0792,
+    "worst_drawdown_pct": 1.57,
+    "mean_drawdown_pct": 0.729,
+    "share_profitable": 0.99,
+    "worst_profit": -380.73,
+    "kit_score": 99.69
+   },
+   "rows": [
+    {
+     "seed": 3001,
+     "on_profit": 1007.08,
+     "off_profit": 1123.39,
+     "on_drawdown": 1.048,
+     "off_drawdown": 0.925
+    },
+    {
+     "seed": 3002,
+     "on_profit": 4111.12,
+     "off_profit": 3082.13,
+     "on_drawdown": 0.654,
+     "off_drawdown": 0.667
+    },
+    {
+     "seed": 3003,
+     "on_profit": 5178.2,
+     "off_profit": 4496.73,
+     "on_drawdown": 0.226,
+     "off_drawdown": 0.409
+    },
+    {
+     "seed": 3004,
+     "on_profit": 3324.28,
+     "off_profit": 3162.85,
+     "on_drawdown": 0.697,
+     "off_drawdown": 0.709
+    },
+    {
+     "seed": 3005,
+     "on_profit": 3412.18,
+     "off_profit": 2700.2,
+     "on_drawdown": 0.595,
+     "off_drawdown": 0.724
+    },
+    {
+     "seed": 3006,
+     "on_profit": 4001.79,
+     "off_profit": 3866.51,
+     "on_drawdown": 0.616,
+     "off_drawdown": 0.932
+    },
+    {
+     "seed": 3007,
+     "on_profit": 6218.32,
+     "off_profit": 6089.51,
+     "on_drawdown": 0.567,
+     "off_drawdown": 0.629
+    },
+    {
+     "seed": 3008,
+     "on_profit": 4914.89,
+     "off_profit": 4928.9,
+     "on_drawdown": 0.769,
+     "off_drawdown": 1.063
+    },
+    {
+     "seed": 3009,
+     "on_profit": 2235.23,
+     "off_profit": 1155.42,
+     "on_drawdown": 0.707,
+     "off_drawdown": 0.765
+    },
+    {
+     "seed": 3010,
+     "on_profit": 3204.85,
+     "off_profit": 4002.22,
+     "on_drawdown": 0.86,
+     "off_drawdown": 0.86
+    },
+    {
+     "seed": 3011,
+     "on_profit": 1828.23,
+     "off_profit": -380.73,
+     "on_drawdown": 1.014,
+     "off_drawdown": 1.098
+    },
+    {
+     "seed": 3012,
+     "on_profit": 4359.57,
+     "off_profit": 4371.17,
+     "on_drawdown": 0.636,
+     "off_drawdown": 0.926
+    },
+    {
+     "seed": 3013,
+     "on_profit": 2484.6,
+     "off_profit": 1940.45,
+     "on_drawdown": 0.626,
+     "off_drawdown": 1.023
+    },
+    {
+     "seed": 3014,
+     "on_profit": 4267.12,
+     "off_profit": 3432.96,
+     "on_drawdown": 0.733,
+     "off_drawdown": 0.733
+    },
+    {
+     "seed": 3015,
+     "on_profit": 3701.38,
+     "off_profit": 3059.33,
+     "on_drawdown": 0.403,
+     "off_drawdown": 0.599
+    },
+    {
+     "seed": 3016,
+     "on_profit": 3969.09,
+     "off_profit": 3408.96,
+     "on_drawdown": 0.554,
+     "off_drawdown": 0.605
+    },
+    {
+     "seed": 3017,
+     "on_profit": 5942.64,
+     "off_profit": 4930.39,
+     "on_drawdown": 0.268,
+     "off_drawdown": 0.396
+    },
+    {
+     "seed": 3018,
+     "on_profit": 2347.97,
+     "off_profit": 1151.38,
+     "on_drawdown": 1.031,
+     "off_drawdown": 1.371
+    },
+    {
+     "seed": 3019,
+     "on_profit": 3165.31,
+     "off_profit": 2996.35,
+     "on_drawdown": 0.422,
+     "off_drawdown": 0.624
+    },
+    {
+     "seed": 3020,
+     "on_profit": 2955.75,
+     "off_profit": 1370.01,
+     "on_drawdown": 0.861,
+     "off_drawdown": 1.5
+    },
+    {
+     "seed": 3021,
+     "on_profit": 4259.62,
+     "off_profit": 3914.13,
+     "on_drawdown": 0.367,
+     "off_drawdown": 0.632
+    },
+    {
+     "seed": 3022,
+     "on_profit": 3540.59,
+     "off_profit": 2890.51,
+     "on_drawdown": 0.432,
+     "off_drawdown": 0.588
+    },
+    {
+     "seed": 3023,
+     "on_profit": 5155.29,
+     "off_profit": 4984.15,
+     "on_drawdown": 0.469,
+     "off_drawdown": 0.489
+    },
+    {
+     "seed": 3024,
+     "on_profit": 5873.19,
+     "off_profit": 5800.72,
+     "on_drawdown": 0.607,
+     "off_drawdown": 0.344
+    },
+    {
+     "seed": 3025,
+     "on_profit": 5001.83,
+     "off_profit": 5771.85,
+     "on_drawdown": 0.672,
+     "off_drawdown": 0.727
+    },
+    {
+     "seed": 3026,
+     "on_profit": 2785.91,
+     "off_profit": 2618.88,
+     "on_drawdown": 0.615,
+     "off_drawdown": 0.924
+    },
+    {
+     "seed": 3027,
+     "on_profit": 4733.17,
+     "off_profit": 4657.37,
+     "on_drawdown": 0.439,
+     "off_drawdown": 0.398
+    },
+    {
+     "seed": 3028,
+     "on_profit": 1338.37,
+     "off_profit": 2330.09,
+     "on_drawdown": 1.031,
+     "off_drawdown": 0.712
+    },
+    {
+     "seed": 3029,
+     "on_profit": 4663.75,
+     "off_profit": 4162.79,
+     "on_drawdown": 0.642,
+     "off_drawdown": 0.594
+    },
+    {
+     "seed": 3030,
+     "on_profit": 3483.89,
+     "off_profit": 3527.27,
+     "on_drawdown": 0.48,
+     "off_drawdown": 0.545
+    },
+    {
+     "seed": 3031,
+     "on_profit": 5035.88,
+     "off_profit": 5895.15,
+     "on_drawdown": 0.801,
+     "off_drawdown": 0.754
+    },
+    {
+     "seed": 3032,
+     "on_profit": 3202.83,
+     "off_profit": 3736.63,
+     "on_drawdown": 1.011,
+     "off_drawdown": 0.996
+    },
+    {
+     "seed": 3033,
+     "on_profit": 3902.91,
+     "off_profit": 2070.2,
+     "on_drawdown": 0.534,
+     "off_drawdown": 0.62
+    },
+    {
+     "seed": 3034,
+     "on_profit": 2973.72,
+     "off_profit": 2336.37,
+     "on_drawdown": 0.616,
+     "off_drawdown": 0.902
+    },
+    {
+     "seed": 3035,
+     "on_profit": 2510.35,
+     "off_profit": 2281.01,
+     "on_drawdown": 0.591,
+     "off_drawdown": 0.928
+    },
+    {
+     "seed": 3036,
+     "on_profit": 7887.96,
+     "off_profit": 6182.24,
+     "on_drawdown": 0.756,
+     "off_drawdown": 0.787
+    },
+    {
+     "seed": 3037,
+     "on_profit": 4418.5,
+     "off_profit": 4021.52,
+     "on_drawdown": 0.672,
+     "off_drawdown": 0.764
+    },
+    {
+     "seed": 3038,
+     "on_profit": 3503.07,
+     "off_profit": 3512.54,
+     "on_drawdown": 0.489,
+     "off_drawdown": 0.497
+    },
+    {
+     "seed": 3039,
+     "on_profit": 2301.39,
+     "off_profit": 2649.14,
+     "on_drawdown": 0.728,
+     "off_drawdown": 0.826
+    },
+    {
+     "seed": 3040,
+     "on_profit": 4529.89,
+     "off_profit": 4839.04,
+     "on_drawdown": 0.41,
+     "off_drawdown": 0.435
+    },
+    {
+     "seed": 3041,
+     "on_profit": 4325.33,
+     "off_profit": 3290.42,
+     "on_drawdown": 0.798,
+     "off_drawdown": 0.939
+    },
+    {
+     "seed": 3042,
+     "on_profit": 4727.37,
+     "off_profit": 4049.79,
+     "on_drawdown": 0.532,
+     "off_drawdown": 0.563
+    },
+    {
+     "seed": 3043,
+     "on_profit": 5748.54,
+     "off_profit": 5453.42,
+     "on_drawdown": 0.343,
+     "off_drawdown": 0.648
+    },
+    {
+     "seed": 3044,
+     "on_profit": 2739.64,
+     "off_profit": 3189.11,
+     "on_drawdown": 0.951,
+     "off_drawdown": 0.788
+    },
+    {
+     "seed": 3045,
+     "on_profit": 5542.92,
+     "off_profit": 5216.46,
+     "on_drawdown": 0.519,
+     "off_drawdown": 0.507
+    },
+    {
+     "seed": 3046,
+     "on_profit": 3314.06,
+     "off_profit": 3402.38,
+     "on_drawdown": 0.65,
+     "off_drawdown": 0.645
+    },
+    {
+     "seed": 3047,
+     "on_profit": 2954.38,
+     "off_profit": 1845.22,
+     "on_drawdown": 0.894,
+     "off_drawdown": 0.94
+    },
+    {
+     "seed": 3048,
+     "on_profit": 5121.57,
+     "off_profit": 5198.56,
+     "on_drawdown": 0.543,
+     "off_drawdown": 0.671
+    },
+    {
+     "seed": 3049,
+     "on_profit": 3240.8,
+     "off_profit": 2772.31,
+     "on_drawdown": 0.529,
+     "off_drawdown": 0.706
+    },
+    {
+     "seed": 3050,
+     "on_profit": 3967.76,
+     "off_profit": 3695.95,
+     "on_drawdown": 0.346,
+     "off_drawdown": 0.504
+    },
+    {
+     "seed": 3051,
+     "on_profit": 4445.23,
+     "off_profit": 4378.33,
+     "on_drawdown": 0.634,
+     "off_drawdown": 0.645
+    },
+    {
+     "seed": 3052,
+     "on_profit": 3626.46,
+     "off_profit": 3553.88,
+     "on_drawdown": 0.854,
+     "off_drawdown": 1.057
+    },
+    {
+     "seed": 3053,
+     "on_profit": 5802.73,
+     "off_profit": 4755.99,
+     "on_drawdown": 0.643,
+     "off_drawdown": 0.701
+    },
+    {
+     "seed": 3054,
+     "on_profit": 5869.04,
+     "off_profit": 6172.63,
+     "on_drawdown": 0.716,
+     "off_drawdown": 0.744
+    },
+    {
+     "seed": 3055,
+     "on_profit": 3824.2,
+     "off_profit": 3040.6,
+     "on_drawdown": 0.753,
+     "off_drawdown": 0.772
+    },
+    {
+     "seed": 3056,
+     "on_profit": 5868.71,
+     "off_profit": 4417.28,
+     "on_drawdown": 0.234,
+     "off_drawdown": 0.511
+    },
+    {
+     "seed": 3057,
+     "on_profit": 3165.59,
+     "off_profit": 4731.78,
+     "on_drawdown": 0.553,
+     "off_drawdown": 0.607
+    },
+    {
+     "seed": 3058,
+     "on_profit": 4038.41,
+     "off_profit": 3647.72,
+     "on_drawdown": 0.688,
+     "off_drawdown": 0.489
+    },
+    {
+     "seed": 3059,
+     "on_profit": 3728.81,
+     "off_profit": 4038.68,
+     "on_drawdown": 0.576,
+     "off_drawdown": 0.761
+    },
+    {
+     "seed": 3060,
+     "on_profit": 2160.88,
+     "off_profit": 1758.6,
+     "on_drawdown": 0.618,
+     "off_drawdown": 0.725
+    },
+    {
+     "seed": 3061,
+     "on_profit": 3823.42,
+     "off_profit": 3481.53,
+     "on_drawdown": 0.505,
+     "off_drawdown": 0.508
+    },
+    {
+     "seed": 3062,
+     "on_profit": 2344.02,
+     "off_profit": 2241.66,
+     "on_drawdown": 0.558,
+     "off_drawdown": 0.598
+    },
+    {
+     "seed": 3063,
+     "on_profit": 3360.56,
+     "off_profit": 2454.38,
+     "on_drawdown": 0.798,
+     "off_drawdown": 1.073
+    },
+    {
+     "seed": 3064,
+     "on_profit": 2461.78,
+     "off_profit": 1943.05,
+     "on_drawdown": 0.733,
+     "off_drawdown": 0.733
+    },
+    {
+     "seed": 3065,
+     "on_profit": 4723.19,
+     "off_profit": 3167.34,
+     "on_drawdown": 0.715,
+     "off_drawdown": 0.753
+    },
+    {
+     "seed": 3066,
+     "on_profit": 2156.25,
+     "off_profit": 2338.42,
+     "on_drawdown": 0.579,
+     "off_drawdown": 0.645
+    },
+    {
+     "seed": 3067,
+     "on_profit": 3576.45,
+     "off_profit": 2918.4,
+     "on_drawdown": 0.725,
+     "off_drawdown": 0.725
+    },
+    {
+     "seed": 3068,
+     "on_profit": 4756.58,
+     "off_profit": 4069.41,
+     "on_drawdown": 0.639,
+     "off_drawdown": 0.688
+    },
+    {
+     "seed": 3069,
+     "on_profit": 5132.02,
+     "off_profit": 4241.04,
+     "on_drawdown": 0.634,
+     "off_drawdown": 0.706
+    },
+    {
+     "seed": 3070,
+     "on_profit": 4336.8,
+     "off_profit": 3933.09,
+     "on_drawdown": 0.651,
+     "off_drawdown": 0.642
+    },
+    {
+     "seed": 3071,
+     "on_profit": 3090.04,
+     "off_profit": 1575.4,
+     "on_drawdown": 0.662,
+     "off_drawdown": 0.857
+    },
+    {
+     "seed": 3072,
+     "on_profit": 6335.21,
+     "off_profit": 6988.65,
+     "on_drawdown": 0.393,
+     "off_drawdown": 0.254
+    },
+    {
+     "seed": 3073,
+     "on_profit": 3313.11,
+     "off_profit": 3651.43,
+     "on_drawdown": 0.905,
+     "off_drawdown": 1.101
+    },
+    {
+     "seed": 3074,
+     "on_profit": 4172.02,
+     "off_profit": 2972.46,
+     "on_drawdown": 0.826,
+     "off_drawdown": 0.857
+    },
+    {
+     "seed": 3075,
+     "on_profit": 4778.23,
+     "off_profit": 4215.77,
+     "on_drawdown": 0.597,
+     "off_drawdown": 0.682
+    },
+    {
+     "seed": 3076,
+     "on_profit": 3254.28,
+     "off_profit": 2494.47,
+     "on_drawdown": 0.934,
+     "off_drawdown": 1.57
+    },
+    {
+     "seed": 3077,
+     "on_profit": 2797.32,
+     "off_profit": 3182.73,
+     "on_drawdown": 0.803,
+     "off_drawdown": 0.803
+    },
+    {
+     "seed": 3078,
+     "on_profit": 5351.21,
+     "off_profit": 4823.22,
+     "on_drawdown": 0.331,
+     "off_drawdown": 0.491
+    },
+    {
+     "seed": 3079,
+     "on_profit": 3470.9,
+     "off_profit": 3709.59,
+     "on_drawdown": 0.944,
+     "off_drawdown": 0.944
+    },
+    {
+     "seed": 3080,
+     "on_profit": 1813.4,
+     "off_profit": 2281.94,
+     "on_drawdown": 0.672,
+     "off_drawdown": 0.591
+    },
+    {
+     "seed": 3081,
+     "on_profit": 6084.41,
+     "off_profit": 5147.44,
+     "on_drawdown": 0.799,
+     "off_drawdown": 0.825
+    },
+    {
+     "seed": 3082,
+     "on_profit": 3670.92,
+     "off_profit": 3256.32,
+     "on_drawdown": 0.571,
+     "off_drawdown": 0.598
+    },
+    {
+     "seed": 3083,
+     "on_profit": 2581.58,
+     "off_profit": 2469.94,
+     "on_drawdown": 0.763,
+     "off_drawdown": 0.802
+    },
+    {
+     "seed": 3084,
+     "on_profit": 3819.79,
+     "off_profit": 3481.55,
+     "on_drawdown": 0.436,
+     "off_drawdown": 0.482
+    },
+    {
+     "seed": 3085,
+     "on_profit": 5193.84,
+     "off_profit": 4224.19,
+     "on_drawdown": 0.52,
+     "off_drawdown": 0.546
+    },
+    {
+     "seed": 3086,
+     "on_profit": 5688.46,
+     "off_profit": 5637.38,
+     "on_drawdown": 0.545,
+     "off_drawdown": 0.545
+    },
+    {
+     "seed": 3087,
+     "on_profit": 4209.75,
+     "off_profit": 4033.61,
+     "on_drawdown": 0.567,
+     "off_drawdown": 0.578
+    },
+    {
+     "seed": 3088,
+     "on_profit": 6297.45,
+     "off_profit": 5217.23,
+     "on_drawdown": 0.721,
+     "off_drawdown": 0.719
+    },
+    {
+     "seed": 3089,
+     "on_profit": 1804.54,
+     "off_profit": 1950.67,
+     "on_drawdown": 0.622,
+     "off_drawdown": 0.622
+    },
+    {
+     "seed": 3090,
+     "on_profit": 3173.77,
+     "off_profit": 3788.56,
+     "on_drawdown": 0.696,
+     "off_drawdown": 0.587
+    },
+    {
+     "seed": 3091,
+     "on_profit": 1359.91,
+     "off_profit": 1148.29,
+     "on_drawdown": 0.415,
+     "off_drawdown": 0.459
+    },
+    {
+     "seed": 3092,
+     "on_profit": 3690.82,
+     "off_profit": 4967.12,
+     "on_drawdown": 0.47,
+     "off_drawdown": 0.412
+    },
+    {
+     "seed": 3093,
+     "on_profit": 5411.73,
+     "off_profit": 5468.36,
+     "on_drawdown": 0.353,
+     "off_drawdown": 0.615
+    },
+    {
+     "seed": 3094,
+     "on_profit": 2279.15,
+     "off_profit": 2603.16,
+     "on_drawdown": 0.775,
+     "off_drawdown": 0.8
+    },
+    {
+     "seed": 3095,
+     "on_profit": 2889.07,
+     "off_profit": 3207.0,
+     "on_drawdown": 0.326,
+     "off_drawdown": 0.407
+    },
+    {
+     "seed": 3096,
+     "on_profit": 2629.71,
+     "off_profit": 2280.78,
+     "on_drawdown": 1.15,
+     "off_drawdown": 1.197
+    },
+    {
+     "seed": 3097,
+     "on_profit": 3850.93,
+     "off_profit": 2967.69,
+     "on_drawdown": 0.559,
+     "off_drawdown": 0.982
+    },
+    {
+     "seed": 3098,
+     "on_profit": 3563.61,
+     "off_profit": 3442.21,
+     "on_drawdown": 1.007,
+     "off_drawdown": 1.26
+    },
+    {
+     "seed": 3099,
+     "on_profit": 4754.29,
+     "off_profit": 3102.04,
+     "on_drawdown": 0.73,
+     "off_drawdown": 0.73
+    },
+    {
+     "seed": 3100,
+     "on_profit": 3329.29,
+     "off_profit": 3436.32,
+     "on_drawdown": 0.615,
+     "off_drawdown": 0.6
+    }
+   ],
+   "fired_in": 1.0,
+   "ticks_to_fire": 149.39
+  },
+  "oil_mute": {
+   "source": "test market we made: the kit's exchange, but OIL does not react to its headlines",
+   "on": {
+    "mean_profit": 6204.673599999997,
+    "return_over_std": 0.157,
+    "worst_drawdown_pct": 0.969,
+    "mean_drawdown_pct": 0.556,
+    "share_profitable": 1.0,
+    "worst_profit": 2644.6,
+    "kit_score": 99.61
+   },
+   "off": {
+    "mean_profit": 6680.892699999998,
+    "return_over_std": 0.1628,
+    "worst_drawdown_pct": 0.969,
+    "mean_drawdown_pct": 0.565,
+    "share_profitable": 1.0,
+    "worst_profit": 2950.16,
+    "kit_score": 99.58
+   },
+   "rows": [
+    {
+     "seed": 4001,
+     "on_profit": 6424.51,
+     "off_profit": 7200.63,
+     "on_drawdown": 0.814,
+     "off_drawdown": 0.814
+    },
+    {
+     "seed": 4002,
+     "on_profit": 7698.21,
+     "off_profit": 8343.41,
+     "on_drawdown": 0.279,
+     "off_drawdown": 0.277
+    },
+    {
+     "seed": 4003,
+     "on_profit": 6099.06,
+     "off_profit": 6202.52,
+     "on_drawdown": 0.421,
+     "off_drawdown": 0.421
+    },
+    {
+     "seed": 4004,
+     "on_profit": 4676.3,
+     "off_profit": 4859.39,
+     "on_drawdown": 0.491,
+     "off_drawdown": 0.491
+    },
+    {
+     "seed": 4005,
+     "on_profit": 6272.23,
+     "off_profit": 7182.77,
+     "on_drawdown": 0.654,
+     "off_drawdown": 0.641
+    },
+    {
+     "seed": 4006,
+     "on_profit": 5478.23,
+     "off_profit": 5537.14,
+     "on_drawdown": 0.472,
+     "off_drawdown": 0.472
+    },
+    {
+     "seed": 4007,
+     "on_profit": 6127.58,
+     "off_profit": 6705.93,
+     "on_drawdown": 0.789,
+     "off_drawdown": 0.803
+    },
+    {
+     "seed": 4008,
+     "on_profit": 8551.72,
+     "off_profit": 8817.01,
+     "on_drawdown": 0.84,
+     "off_drawdown": 0.84
+    },
+    {
+     "seed": 4009,
+     "on_profit": 4738.32,
+     "off_profit": 5436.74,
+     "on_drawdown": 0.541,
+     "off_drawdown": 0.57
+    },
+    {
+     "seed": 4010,
+     "on_profit": 9412.19,
+     "off_profit": 9695.29,
+     "on_drawdown": 0.527,
+     "off_drawdown": 0.511
+    },
+    {
+     "seed": 4011,
+     "on_profit": 7436.07,
+     "off_profit": 8046.24,
+     "on_drawdown": 0.768,
+     "off_drawdown": 0.723
+    },
+    {
+     "seed": 4012,
+     "on_profit": 4990.61,
+     "off_profit": 5668.44,
+     "on_drawdown": 0.386,
+     "off_drawdown": 0.378
+    },
+    {
+     "seed": 4013,
+     "on_profit": 5279.63,
+     "off_profit": 6576.33,
+     "on_drawdown": 0.752,
+     "off_drawdown": 0.784
+    },
+    {
+     "seed": 4014,
+     "on_profit": 5282.4,
+     "off_profit": 5385.0,
+     "on_drawdown": 0.715,
+     "off_drawdown": 0.713
+    },
+    {
+     "seed": 4015,
+     "on_profit": 3937.21,
+     "off_profit": 4047.44,
+     "on_drawdown": 0.457,
+     "off_drawdown": 0.457
+    },
+    {
+     "seed": 4016,
+     "on_profit": 8072.01,
+     "off_profit": 8310.12,
+     "on_drawdown": 0.289,
+     "off_drawdown": 0.298
+    },
+    {
+     "seed": 4017,
+     "on_profit": 3683.4,
+     "off_profit": 4365.95,
+     "on_drawdown": 0.502,
+     "off_drawdown": 0.506
+    },
+    {
+     "seed": 4018,
+     "on_profit": 4728.29,
+     "off_profit": 5512.05,
+     "on_drawdown": 0.855,
+     "off_drawdown": 0.873
+    },
+    {
+     "seed": 4019,
+     "on_profit": 4804.67,
+     "off_profit": 4626.2,
+     "on_drawdown": 0.593,
+     "off_drawdown": 0.593
+    },
+    {
+     "seed": 4020,
+     "on_profit": 4073.84,
+     "off_profit": 5047.45,
+     "on_drawdown": 0.583,
+     "off_drawdown": 0.587
+    },
+    {
+     "seed": 4021,
+     "on_profit": 3725.16,
+     "off_profit": 4030.9,
+     "on_drawdown": 0.336,
+     "off_drawdown": 0.355
+    },
+    {
+     "seed": 4022,
+     "on_profit": 6070.36,
+     "off_profit": 6909.37,
+     "on_drawdown": 0.466,
+     "off_drawdown": 0.481
+    },
+    {
+     "seed": 4023,
+     "on_profit": 9297.75,
+     "off_profit": 10237.16,
+     "on_drawdown": 0.453,
+     "off_drawdown": 0.453
+    },
+    {
+     "seed": 4024,
+     "on_profit": 6442.98,
+     "off_profit": 6953.14,
+     "on_drawdown": 0.302,
+     "off_drawdown": 0.33
+    },
+    {
+     "seed": 4025,
+     "on_profit": 7268.86,
+     "off_profit": 7659.9,
+     "on_drawdown": 0.559,
+     "off_drawdown": 0.559
+    },
+    {
+     "seed": 4026,
+     "on_profit": 4599.85,
+     "off_profit": 4688.45,
+     "on_drawdown": 0.722,
+     "off_drawdown": 0.722
+    },
+    {
+     "seed": 4027,
+     "on_profit": 4108.46,
+     "off_profit": 4293.77,
+     "on_drawdown": 0.437,
+     "off_drawdown": 0.437
+    },
+    {
+     "seed": 4028,
+     "on_profit": 6087.85,
+     "off_profit": 7159.16,
+     "on_drawdown": 0.297,
+     "off_drawdown": 0.315
+    },
+    {
+     "seed": 4029,
+     "on_profit": 7287.56,
+     "off_profit": 8204.21,
+     "on_drawdown": 0.417,
+     "off_drawdown": 0.551
+    },
+    {
+     "seed": 4030,
+     "on_profit": 2907.13,
+     "off_profit": 2961.35,
+     "on_drawdown": 0.34,
+     "off_drawdown": 0.34
+    },
+    {
+     "seed": 4031,
+     "on_profit": 6304.48,
+     "off_profit": 6543.74,
+     "on_drawdown": 0.297,
+     "off_drawdown": 0.297
+    },
+    {
+     "seed": 4032,
+     "on_profit": 6562.92,
+     "off_profit": 6519.37,
+     "on_drawdown": 0.653,
+     "off_drawdown": 0.653
+    },
+    {
+     "seed": 4033,
+     "on_profit": 6743.11,
+     "off_profit": 7039.09,
+     "on_drawdown": 0.386,
+     "off_drawdown": 0.408
+    },
+    {
+     "seed": 4034,
+     "on_profit": 3857.91,
+     "off_profit": 4273.02,
+     "on_drawdown": 0.509,
+     "off_drawdown": 0.511
+    },
+    {
+     "seed": 4035,
+     "on_profit": 6975.63,
+     "off_profit": 7527.57,
+     "on_drawdown": 0.494,
+     "off_drawdown": 0.494
+    },
+    {
+     "seed": 4036,
+     "on_profit": 7170.0,
+     "off_profit": 7382.06,
+     "on_drawdown": 0.589,
+     "off_drawdown": 0.601
+    },
+    {
+     "seed": 4037,
+     "on_profit": 5145.03,
+     "off_profit": 6078.42,
+     "on_drawdown": 0.441,
+     "off_drawdown": 0.444
+    },
+    {
+     "seed": 4038,
+     "on_profit": 6623.43,
+     "off_profit": 7499.64,
+     "on_drawdown": 0.449,
+     "off_drawdown": 0.436
+    },
+    {
+     "seed": 4039,
+     "on_profit": 4440.13,
+     "off_profit": 4984.87,
+     "on_drawdown": 0.387,
+     "off_drawdown": 0.385
+    },
+    {
+     "seed": 4040,
+     "on_profit": 5567.88,
+     "off_profit": 5827.47,
+     "on_drawdown": 0.698,
+     "off_drawdown": 0.7
+    },
+    {
+     "seed": 4041,
+     "on_profit": 8193.18,
+     "off_profit": 8726.83,
+     "on_drawdown": 0.762,
+     "off_drawdown": 0.762
+    },
+    {
+     "seed": 4042,
+     "on_profit": 7771.43,
+     "off_profit": 8181.92,
+     "on_drawdown": 0.303,
+     "off_drawdown": 0.431
+    },
+    {
+     "seed": 4043,
+     "on_profit": 5945.38,
+     "off_profit": 6848.54,
+     "on_drawdown": 0.765,
+     "off_drawdown": 0.777
+    },
+    {
+     "seed": 4044,
+     "on_profit": 7115.1,
+     "off_profit": 7770.85,
+     "on_drawdown": 0.768,
+     "off_drawdown": 0.743
+    },
+    {
+     "seed": 4045,
+     "on_profit": 3041.94,
+     "off_profit": 3416.57,
+     "on_drawdown": 0.769,
+     "off_drawdown": 0.718
+    },
+    {
+     "seed": 4046,
+     "on_profit": 6144.11,
+     "off_profit": 6664.23,
+     "on_drawdown": 0.744,
+     "off_drawdown": 0.744
+    },
+    {
+     "seed": 4047,
+     "on_profit": 6534.03,
+     "off_profit": 6640.13,
+     "on_drawdown": 0.599,
+     "off_drawdown": 0.599
+    },
+    {
+     "seed": 4048,
+     "on_profit": 7482.78,
+     "off_profit": 8107.63,
+     "on_drawdown": 0.759,
+     "off_drawdown": 0.731
+    },
+    {
+     "seed": 4049,
+     "on_profit": 7495.39,
+     "off_profit": 8151.6,
+     "on_drawdown": 0.269,
+     "off_drawdown": 0.288
+    },
+    {
+     "seed": 4050,
+     "on_profit": 3481.32,
+     "off_profit": 3754.59,
+     "on_drawdown": 0.356,
+     "off_drawdown": 0.356
+    },
+    {
+     "seed": 4051,
+     "on_profit": 6213.32,
+     "off_profit": 6605.59,
+     "on_drawdown": 0.58,
+     "off_drawdown": 0.591
+    },
+    {
+     "seed": 4052,
+     "on_profit": 10524.82,
+     "off_profit": 10997.39,
+     "on_drawdown": 0.683,
+     "off_drawdown": 0.669
+    },
+    {
+     "seed": 4053,
+     "on_profit": 4184.03,
+     "off_profit": 4681.27,
+     "on_drawdown": 0.475,
+     "off_drawdown": 0.508
+    },
+    {
+     "seed": 4054,
+     "on_profit": 5722.46,
+     "off_profit": 5804.57,
+     "on_drawdown": 0.649,
+     "off_drawdown": 0.649
+    },
+    {
+     "seed": 4055,
+     "on_profit": 2644.6,
+     "off_profit": 2950.16,
+     "on_drawdown": 0.645,
+     "off_drawdown": 0.631
+    },
+    {
+     "seed": 4056,
+     "on_profit": 6004.31,
+     "off_profit": 6746.18,
+     "on_drawdown": 0.538,
+     "off_drawdown": 0.526
+    },
+    {
+     "seed": 4057,
+     "on_profit": 6078.6,
+     "off_profit": 6724.26,
+     "on_drawdown": 0.472,
+     "off_drawdown": 0.472
+    },
+    {
+     "seed": 4058,
+     "on_profit": 6749.62,
+     "off_profit": 7019.11,
+     "on_drawdown": 0.395,
+     "off_drawdown": 0.395
+    },
+    {
+     "seed": 4059,
+     "on_profit": 5985.93,
+     "off_profit": 6325.56,
+     "on_drawdown": 0.659,
+     "off_drawdown": 0.658
+    },
+    {
+     "seed": 4060,
+     "on_profit": 7020.75,
+     "off_profit": 7374.44,
+     "on_drawdown": 0.615,
+     "off_drawdown": 0.661
+    },
+    {
+     "seed": 4061,
+     "on_profit": 6087.71,
+     "off_profit": 6587.15,
+     "on_drawdown": 0.257,
+     "off_drawdown": 0.261
+    },
+    {
+     "seed": 4062,
+     "on_profit": 11248.09,
+     "off_profit": 12032.49,
+     "on_drawdown": 0.72,
+     "off_drawdown": 0.724
+    },
+    {
+     "seed": 4063,
+     "on_profit": 6247.29,
+     "off_profit": 6587.83,
+     "on_drawdown": 0.566,
+     "off_drawdown": 0.563
+    },
+    {
+     "seed": 4064,
+     "on_profit": 6660.07,
+     "off_profit": 7402.76,
+     "on_drawdown": 0.286,
+     "off_drawdown": 0.398
+    },
+    {
+     "seed": 4065,
+     "on_profit": 7053.3,
+     "off_profit": 7435.49,
+     "on_drawdown": 0.728,
+     "off_drawdown": 0.672
+    },
+    {
+     "seed": 4066,
+     "on_profit": 5264.66,
+     "off_profit": 5672.49,
+     "on_drawdown": 0.748,
+     "off_drawdown": 0.758
+    },
+    {
+     "seed": 4067,
+     "on_profit": 7710.27,
+     "off_profit": 8000.75,
+     "on_drawdown": 0.556,
+     "off_drawdown": 0.556
+    },
+    {
+     "seed": 4068,
+     "on_profit": 6372.73,
+     "off_profit": 7259.76,
+     "on_drawdown": 0.737,
+     "off_drawdown": 0.723
+    },
+    {
+     "seed": 4069,
+     "on_profit": 8948.72,
+     "off_profit": 8894.85,
+     "on_drawdown": 0.57,
+     "off_drawdown": 0.527
+    },
+    {
+     "seed": 4070,
+     "on_profit": 4579.23,
+     "off_profit": 5346.96,
+     "on_drawdown": 0.591,
+     "off_drawdown": 0.701
+    },
+    {
+     "seed": 4071,
+     "on_profit": 8967.12,
+     "off_profit": 9716.23,
+     "on_drawdown": 0.504,
+     "off_drawdown": 0.52
+    },
+    {
+     "seed": 4072,
+     "on_profit": 7740.85,
+     "off_profit": 7990.09,
+     "on_drawdown": 0.475,
+     "off_drawdown": 0.475
+    },
+    {
+     "seed": 4073,
+     "on_profit": 11357.47,
+     "off_profit": 12078.89,
+     "on_drawdown": 0.318,
+     "off_drawdown": 0.284
+    },
+    {
+     "seed": 4074,
+     "on_profit": 3750.78,
+     "off_profit": 4551.8,
+     "on_drawdown": 0.688,
+     "off_drawdown": 0.689
+    },
+    {
+     "seed": 4075,
+     "on_profit": 7546.7,
+     "off_profit": 7803.9,
+     "on_drawdown": 0.843,
+     "off_drawdown": 0.93
+    },
+    {
+     "seed": 4076,
+     "on_profit": 4303.9,
+     "off_profit": 5521.89,
+     "on_drawdown": 0.701,
+     "off_drawdown": 0.624
+    },
+    {
+     "seed": 4077,
+     "on_profit": 5837.57,
+     "off_profit": 6546.76,
+     "on_drawdown": 0.789,
+     "off_drawdown": 0.789
+    },
+    {
+     "seed": 4078,
+     "on_profit": 4592.58,
+     "off_profit": 4827.19,
+     "on_drawdown": 0.33,
+     "off_drawdown": 0.348
+    },
+    {
+     "seed": 4079,
+     "on_profit": 5827.62,
+     "off_profit": 6290.94,
+     "on_drawdown": 0.555,
+     "off_drawdown": 0.58
+    },
+    {
+     "seed": 4080,
+     "on_profit": 7674.12,
+     "off_profit": 8135.67,
+     "on_drawdown": 0.545,
+     "off_drawdown": 0.545
+    },
+    {
+     "seed": 4081,
+     "on_profit": 4841.86,
+     "off_profit": 5211.5,
+     "on_drawdown": 0.605,
+     "off_drawdown": 0.607
+    },
+    {
+     "seed": 4082,
+     "on_profit": 4735.0,
+     "off_profit": 5497.99,
+     "on_drawdown": 0.726,
+     "off_drawdown": 0.792
+    },
+    {
+     "seed": 4083,
+     "on_profit": 5965.7,
+     "off_profit": 5941.54,
+     "on_drawdown": 0.969,
+     "off_drawdown": 0.969
+    },
+    {
+     "seed": 4084,
+     "on_profit": 7323.74,
+     "off_profit": 7595.33,
+     "on_drawdown": 0.313,
+     "off_drawdown": 0.401
+    },
+    {
+     "seed": 4085,
+     "on_profit": 7618.74,
+     "off_profit": 8041.09,
+     "on_drawdown": 0.751,
+     "off_drawdown": 0.738
+    },
+    {
+     "seed": 4086,
+     "on_profit": 5107.14,
+     "off_profit": 5778.6,
+     "on_drawdown": 0.593,
+     "off_drawdown": 0.582
+    },
+    {
+     "seed": 4087,
+     "on_profit": 7199.34,
+     "off_profit": 7526.07,
+     "on_drawdown": 0.497,
+     "off_drawdown": 0.483
+    },
+    {
+     "seed": 4088,
+     "on_profit": 7354.14,
+     "off_profit": 8086.99,
+     "on_drawdown": 0.342,
+     "off_drawdown": 0.407
+    },
+    {
+     "seed": 4089,
+     "on_profit": 7367.46,
+     "off_profit": 7920.97,
+     "on_drawdown": 0.411,
+     "off_drawdown": 0.426
+    },
+    {
+     "seed": 4090,
+     "on_profit": 5606.55,
+     "off_profit": 5912.32,
+     "on_drawdown": 0.735,
+     "off_drawdown": 0.735
+    },
+    {
+     "seed": 4091,
+     "on_profit": 7030.45,
+     "off_profit": 7152.7,
+     "on_drawdown": 0.474,
+     "off_drawdown": 0.502
+    },
+    {
+     "seed": 4092,
+     "on_profit": 6969.44,
+     "off_profit": 7369.1,
+     "on_drawdown": 0.341,
+     "off_drawdown": 0.369
+    },
+    {
+     "seed": 4093,
+     "on_profit": 3731.0,
+     "off_profit": 4045.21,
+     "on_drawdown": 0.442,
+     "off_drawdown": 0.48
+    },
+    {
+     "seed": 4094,
+     "on_profit": 5449.07,
+     "off_profit": 5856.82,
+     "on_drawdown": 0.553,
+     "off_drawdown": 0.55
+    },
+    {
+     "seed": 4095,
+     "on_profit": 7193.22,
+     "off_profit": 7716.76,
+     "on_drawdown": 0.803,
+     "off_drawdown": 0.829
+    },
+    {
+     "seed": 4096,
+     "on_profit": 5328.86,
+     "off_profit": 5899.36,
+     "on_drawdown": 0.391,
+     "off_drawdown": 0.425
+    },
+    {
+     "seed": 4097,
+     "on_profit": 5524.09,
+     "off_profit": 5991.45,
+     "on_drawdown": 0.282,
+     "off_drawdown": 0.307
+    },
+    {
+     "seed": 4098,
+     "on_profit": 4284.98,
+     "off_profit": 4818.79,
+     "on_drawdown": 0.901,
+     "off_drawdown": 0.898
+    },
+    {
+     "seed": 4099,
+     "on_profit": 4396.35,
+     "off_profit": 4716.78,
+     "on_drawdown": 0.524,
+     "off_drawdown": 0.524
+    },
+    {
+     "seed": 4100,
+     "on_profit": 10383.39,
+     "off_profit": 10495.88,
+     "on_drawdown": 0.648,
+     "off_drawdown": 0.648
+    }
+   ],
+   "fired_in": 1.0,
+   "ticks_to_fire": 201.31
+  }
+ }
+}

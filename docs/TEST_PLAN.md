@@ -24,3 +24,14 @@ Numbers in the bot were set on seeds 1 to 60 only. None of those is used here.
 4. oil_mute: we expect the check to cost money here. The OIL rule never bets on the headline, so a silent headline does not hurt it. The cost gets reported, whatever it is.
 
 **One run.** If a mark is missed, the miss is reported with the number. The bot is not changed and rerun on the same seeds.
+
+## What came out (one run, 2026-12-31)
+
+`python3.9 scripts/bench.py`, saved in `docs/results.json`.
+
+| Mark | Result |
+|---|---|
+| 1. checks cost at most 2% when the stories hold | **Met.** $6,753 with checks, $6,750 without, over 200 matches |
+| 2. false alarms in at most 15% of matches | **Missed.** 16.0%: NOVA 10.0%, MANGOES 6.5%, OIL 0.5% |
+| 3. more profit and a smaller drop when a story breaks | **Met.** MANGOES: $4,665 against $4,156, mean drop 0.71% against 1.02%. NOVA: $3,893 against $3,562, mean drop 0.64% against 0.73% |
+| 4. the OIL check costs money when headlines do nothing | **As expected.** $6,205 with the check, $6,681 without: it costs $476 a match |
