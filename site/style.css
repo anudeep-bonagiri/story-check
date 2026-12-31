@@ -25,3 +25,4 @@ table { border-collapse: collapse; width: 100%; font-size: 15px; }
 th, td { text-align: left; padding: 8px 10px 8px 0; border-top: 1px solid var(--rule); vertical-align: top; }
 .small { color: var(--soft); font-size: 15px; }
 dt { font-weight: 700; margin-top: 12px; } dd { margin: 0; }
+.top { min-height: calc(100svh - 24px); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
