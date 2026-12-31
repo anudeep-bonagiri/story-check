@@ -157,7 +157,7 @@
     if (split) place(tagOn, fit(tagOn, gx + G.g * 0.5), gy - tagOn.offsetHeight - 12);
     else place(tagOn, fit(tagOn, gx + G.g * 0.44), gy - G.g * 0.66);
     const tagOff = $('tag-off'), room = hx + 26 + tagOff.offsetWidth + 8 <= G.W;
-    place(tagOff, room ? hx + 26 : G.W - tagOff.offsetWidth - 8, room ? offY - (split ? 14 : 6) : offY + 22);
+    place(tagOff, room ? hx + 26 : G.W - tagOff.offsetWidth - 8, room && !(split && offY - gy < 70) ? offY - (split ? 14 : 6) : offY + 22);
     if (t === shown) return;
     shown = t;
     const trust = row.trust.MANGOES, past = t > v.start;
@@ -198,7 +198,7 @@
     const t = $('bench');
     t.replaceChildren();
     const add = (cells, tag) => { const r = t.insertRow(); for (const c of cells) { const e = document.createElement(tag); e.textContent = c; r.append(e); } };
-    add(['Market', 'Matches', 'Mean profit, checks off', 'Checks on', 'Mean drop, off', 'On'], 'th');
+    add(['Market', 'Matches', 'Profit, off', 'Profit, on', 'Drop, off', 'Drop, on'], 'th');
     for (const k in NAMES) {
       const b = d.bench[k];
       add([NAMES[k], b.matches, whole(b.off.mean_profit), whole(b.on.mean_profit), pct(b.off.mean_drawdown_pct), pct(b.on.mean_drawdown_pct)], 'td');
@@ -206,7 +206,7 @@
     const lost = d.bench.oil_mute.off.mean_profit - d.bench.oil_mute.on.mean_profit;
     $('fine').textContent = `The last three are test markets we made. The OIL check costs ${whole(lost)} a match when headlines go silent. ` +
       `Over ${d.false_alarms.matches.toLocaleString('en-US')} more normal matches, a check cut a size by mistake in ${(d.false_alarms.rate * 100).toFixed(1)}% of them, for a few ticks each.`;
-    $('source').textContent = typeof d.source === 'string' ? 'The match above: ' + d.label + '. Played in ' + d.source + '.' : '';
+    $('source').textContent = typeof d.source === 'string' ? 'Source of the match above: ' + d.source + '.' : '';
     const h = $('handle');
     h.setAttribute('aria-valuemin', v.start);
     h.setAttribute('aria-valuemax', v.n);
@@ -228,7 +228,7 @@
   // weight. The button, or letting go at the bottom, plays the rest of the match at a steady pace.
 
   let raf = 0, lastNow = 0, introFrom = 0, wantAuto = false;
-  const INTRO = 1500, PLAY = 5200;
+  const INTRO = 1200, PLAY = 5200;
   function kick() { if (!raf) { lastNow = performance.now(); raf = requestAnimationFrame(frame); } }
   function frame(now) {
     raf = 0;
