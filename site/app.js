@@ -78,14 +78,13 @@
     // How far the checks-off line has fallen by each tick after the slide begins. The handle's height
     // is looked up in this, so pulling down always moves forward and letting up moves back.
     const start = d.broke_at, env = new Array(n);
-    let low = Infinity, lowAt = start, bottom = null, ninety = null;
+    let low = Infinity, lowAt = start, bottom = null;
     for (let t = start; t <= n; t++) {
       if (b[t - 1] < low) { low = b[t - 1]; lowAt = t; }
       env[t] = low;
       if (bottom === null && off[t - 1].mid.MANGOES <= 90.5) bottom = t;
-      if (ninety === null && off[t - 1].mid.MANGOES <= 90) ninety = t;
     }
-    return { d, on, off, n, exit, a, b, start, env, lowAt, bottom: bottom === null ? lowAt : Math.min(bottom, lowAt), row: order, sell, ninety,
+    return { d, on, off, n, exit, a, b, start, env, lowAt, bottom: bottom === null ? lowAt : Math.min(bottom, lowAt), row: order, sell,
       lo: Math.min(...a, ...b, 0), hi: Math.max(...a, ...b, 0) };
   }
 
@@ -108,7 +107,16 @@
     const clip = el('clipPath', { id: 'seen' }), rect = el('rect', { x: -10, y: 0, width: 0, height: H });
     clip.append(rect);
     svg.append(clip);
-    svg.append(el('line', { class: 'grid', x1: 0, x2: W, y1: y(0), y2: y(0) }));
+    // A money axis: $0 and two or three round amounts, so the lines read as money made, not as a price.
+    const span = v.hi - v.lo, pow = Math.pow(10, Math.floor(Math.log10(span / 3)));
+    const step = [1, 2, 2.5, 4, 5, 10].map((k) => k * pow).find((k) => Math.floor(v.hi / k) - Math.ceil(v.lo / k) + 1 <= 3);
+    const pad = W < 760 ? 6 : 40, labels = [];
+    for (let m = Math.ceil(v.lo / step) * step; m <= v.hi; m += step) {
+      svg.append(el('line', { class: m === 0 ? 'grid zero' : 'grid', x1: 0, x2: W, y1: y(m), y2: y(m) }));
+      const lab = el('text', { class: 'tick', x: pad, y: y(m) - 5 });
+      lab.textContent = m === 0 ? '$0' : made(m);
+      labels.push(lab);
+    }
     const bx = x(v.start - 1);
     svg.append(el('line', { class: 'breakline', x1: bx, x2: bx, y1: top - 6, y2: bot + 40 }));
     const group = el('g', { 'clip-path': 'url(#seen)' });
@@ -116,20 +124,13 @@
     let wedge = path(v.a, v.exit - 1, v.n - 1);
     for (let i = v.n - 1; i >= v.exit - 1; i--) wedge += 'L' + x(i).toFixed(1) + ' ' + y(v.b[i]).toFixed(1);
     group.append(el('path', { class: 'kept', d: wedge + 'Z' }));
-    group.append(el('path', { class: 'l off', 'data-testid': 'line-off', d: path(v.b, 0, v.n - 1), transform: `translate(0 ${W < 760 ? 2.5 : 3.5})` }));
-    group.append(el('path', { class: 'l on', 'data-testid': 'line-on', d: path(v.a, 0, v.n - 1), transform: `translate(0 ${W < 760 ? -2.5 : -3.5})` }));
+    // Until the check fires the two bots are the same bot, so the thin checks-off line runs inside the green one.
+    group.append(el('path', { class: 'l on', 'data-testid': 'line-on', d: path(v.a, 0, v.n - 1) }));
+    group.append(el('path', { class: 'l off', 'data-testid': 'line-off', d: path(v.b, 0, v.n - 1) }));
     svg.append(group);
-    svg.append(el('circle', { class: 'dot', cx: x(v.exit - 1), cy: y(v.a[v.exit - 1]) - 2.5, r: W < 760 ? 8 : 10 }));
+    svg.append(...labels);
+    svg.append(el('circle', { class: 'dot', cx: x(v.exit - 1), cy: y(v.a[v.exit - 1]), r: W < 760 ? 8 : 10 }));
     parts = { rect };
-    place($('zero'), W - $('zero').offsetWidth - (W < 760 ? 20 : 40), y(0) + 5);
-    // Where the checks-off line stood when the recorded price first reached $90: the place to pull to.
-    const aim = $('aim');
-    aim.hidden = v.ninety === null;
-    if (v.ninety !== null) {
-      const ay = y(v.b[v.ninety - 1]);
-      svg.append(el('line', { class: 'aimline', x1: bx, x2: W, y1: ay, y2: ay }));
-      place(aim, W - aim.offsetWidth - (W < 760 ? 20 : 40), ay - aim.offsetHeight - 4);
-    }
     const br = $('broke');
     br.textContent = 'Tick ' + v.start + ', the slide begins';
     place(br, bx - br.offsetWidth - 8 >= 8 ? bx - br.offsetWidth - 8 : bx + 8, bot + 24);
@@ -144,12 +145,12 @@
   function render() {
     if (!G) return;
     const c = Math.min(v.n, Math.max(1, cur));
-    const hx = G.x(c - 1), offY = G.y(at(v.b, c)) + 2.5;
+    const hx = G.x(c - 1), offY = G.y(at(v.b, c));
     parts.rect.setAttribute('width', (hx + 10).toFixed(1));
     place($('handle'), hx, offY);
     const t = Math.round(c), row = v.on[t - 1], other = v.off[t - 1], split = t >= v.exit;
     // The goat walks the head of the Story Check line and stops where the bot sold out.
-    const gc = split ? v.exit : c, gx = G.x(gc - 1), gy = G.y(at(v.a, gc)) - 2.5;
+    const gc = split ? v.exit : c, gx = G.x(gc - 1), gy = G.y(at(v.a, gc));
     place($('goat'), gx - G.g * 0.575, gy - G.g * 0.808 - 2);
     const tagOn = $('tag-on');
     // Labels sit to the right of the line's head, where nothing is drawn yet, until the edge is in the way.
@@ -164,8 +165,9 @@
     $('trust').textContent = Math.round(trust * 100) + '%';
     $('trustbar').style.transform = `scaleX(${trust})`;
     $('price').textContent = money(row.mid.MANGOES);
-    $('made-on').textContent = past ? made(v.a[t - 1]) : '';
-    $('made-off').textContent = past ? made(v.b[t - 1]) : '';
+    $('made-on').textContent = made(v.a[t - 1]);
+    $('made-off').textContent = made(v.b[t - 1]);
+    if (still) $('main').textContent = t >= v.n ? 'Back to the start' : 'Show the end';
     $('said').textContent = 'holds ' + row.hold.MANGOES;
     $('offheld').textContent = 'holds ' + other.hold.MANGOES;
     $('exit-tick').textContent = split ? 'Sold out by tick ' + v.exit : '';
@@ -227,8 +229,9 @@
   // cur is the tick on screen, target the tick asked for. A drag sets target and cur follows with some
   // weight. The button, or letting go at the bottom, plays the rest of the match at a steady pace.
 
-  let raf = 0, lastNow = 0, introFrom = 0, wantAuto = false;
-  const INTRO = 1200, PLAY = 5200;
+  // The match plays by itself once on load, so the first thing seen is one line falling and one going flat.
+  let raf = 0, lastNow = 0, introFrom = 0, wantAuto = true;
+  const INTRO = 350, PLAY = 5200;
   function kick() { if (!raf) { lastNow = performance.now(); raf = requestAnimationFrame(frame); } }
   function frame(now) {
     raf = 0;
@@ -238,10 +241,10 @@
     if (mode === 'intro') {
       const p = Math.min(1, (now - introFrom) / INTRO), e = 1 - Math.pow(1 - p, 3);
       cur = 1 + (v.start - 1) * e;
-      if (p >= 1) { mode = 'rest'; target = cur = v.start; scene.classList.add('fresh'); more = false; if (wantAuto) auto(); }
+      if (p >= 1) { mode = 'rest'; target = cur = v.start; more = false; if (wantAuto) auto(); }
     } else if (mode === 'auto') {
       cur = Math.min(v.n, cur + (v.n - v.start) * dt / PLAY);
-      if (cur >= v.n) { mode = 'rest'; target = cur; more = false; }
+      if (cur >= v.n) { mode = 'rest'; target = cur; more = false; scene.classList.add('fresh'); }
     } else {
       cur += (target - cur) * (1 - Math.exp(-dt / (mode === 'drag' ? 85 : 130)));
       if (Math.abs(target - cur) < 0.05) { cur = target; more = mode === 'drag'; }
@@ -254,8 +257,8 @@
   function auto() {
     wantAuto = false;
     touched();
+    if (still) { mode = 'rest'; target = cur = cur >= v.n ? v.start : v.n; render(); return; }
     if (cur >= v.n) cur = v.start;
-    if (still) { mode = 'rest'; target = cur = v.n; render(); return; }
     mode = 'auto';
     kick();
   }
@@ -314,7 +317,7 @@
   function begin() {
     fill();
     layout();
-    if (still) { mode = 'rest'; target = cur = v.start; scene.classList.add('fresh'); render(); if (wantAuto) auto(); return; }
+    if (still) { mode = 'rest'; target = cur = v.n; wantAuto = false; render(); return; }
     mode = 'intro';
     introFrom = performance.now();
     kick();

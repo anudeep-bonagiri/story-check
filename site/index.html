@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#EFE2C4">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFE2C4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1712" media="(prefers-color-scheme: dark)">
 <title>Story Check: a trading bot that stops when the story stops being true</title>
 <meta name="description" content="Watch one bot sell its mangoes when the pull back to $100 stops coming, while the same bot without its checks holds all the way down to $90.">
 <link rel="icon" href="ledge.svg" type="image/svg+xml">
@@ -18,19 +20,18 @@
     <div class="words" id="words">
       <p class="name"><span>Story Check</span><a href="#results">Results</a></p>
       <h1>One line keeps falling. Ours goes flat.</h1>
-      <p class="line">Drag the mango price down to $90 and leave it there.</p>
+      <p class="line">Story Check is a trading bot that sells when its reason to hold stops being true.</p>
       <p class="label" data-testid="market-label" id="market-label"></p>
+      <p class="label unit">Money made on mangoes</p>
       <p id="wait" class="wait" role="status" hidden>Loading the match.</p>
       <p id="error" data-testid="error" class="error" role="alert" hidden></p>
     </div>
 
     <div class="live" id="live" hidden>
-      <p class="mark" id="zero">$0 made on mangoes</p>
       <p class="mark" id="broke"></p>
-      <p class="mark" id="aim">$90</p>
 
       <div class="goat" id="goat" aria-hidden="true">
-        <svg viewBox="0 0 240 240"><path d="M60 116 Q46 106 50 94 Q62 100 68 110 Z" fill="#2A2118"/><rect x="70" y="150" width="11" height="44" rx="4" fill="#2A2118"/><rect x="90" y="150" width="11" height="44" rx="4" fill="#2A2118"/><rect x="128" y="150" width="11" height="44" rx="4" fill="#2A2118"/><rect x="70" y="186" width="11" height="8" rx="2" fill="#8A7A60"/><rect x="90" y="186" width="11" height="8" rx="2" fill="#8A7A60"/><rect x="128" y="186" width="11" height="8" rx="2" fill="#8A7A60"/><g id="limb"><path d="M150 148 L172 158 L176 182" fill="none" stroke="#2A2118" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><rect x="170" y="180" width="12" height="9" rx="3" fill="#8A7A60"/></g><rect x="58" y="104" width="100" height="54" rx="26" fill="#2A2118"/><polygon points="132,118 150,76 178,84 160,132" fill="#2A2118"/><path d="M160 62 Q150 34 128 32 Q146 44 150 64 Z" fill="#8A7A60"/><path d="M176 60 Q170 34 150 28 Q164 42 164 62 Z" fill="#8A7A60"/><rect x="148" y="58" width="58" height="40" rx="16" fill="#2A2118"/><ellipse cx="150" cy="74" rx="12" ry="6" fill="#8A7A60" transform="rotate(-20 150 74)"/><path d="M184 97 L192 118 L198 97 Z" fill="#2A2118"/><g id="eyes"><circle cx="182" cy="74" r="9" fill="#FBF5E6"/><rect id="pupil" x="177" y="72" width="10" height="4" rx="2" fill="#2A2118"/></g><g id="mouth"><path d="M192 90 Q199 93 204 88" fill="none" stroke="#FBF5E6" stroke-width="3" stroke-linecap="round"/></g></svg>
+        <svg viewBox="0 0 240 240"><path d="M60 116 Q46 106 50 94 Q62 100 68 110 Z" class="gi"/><rect x="70" y="150" width="11" height="44" rx="4" class="gi"/><rect x="90" y="150" width="11" height="44" rx="4" class="gi"/><rect x="128" y="150" width="11" height="44" rx="4" class="gi"/><rect x="70" y="186" width="11" height="8" rx="2" fill="#8A7A60"/><rect x="90" y="186" width="11" height="8" rx="2" fill="#8A7A60"/><rect x="128" y="186" width="11" height="8" rx="2" fill="#8A7A60"/><g id="limb"><path d="M150 148 L172 158 L176 182" fill="none" class="gs" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><rect x="170" y="180" width="12" height="9" rx="3" fill="#8A7A60"/></g><rect x="58" y="104" width="100" height="54" rx="26" class="gi"/><polygon points="132,118 150,76 178,84 160,132" class="gi"/><path d="M160 62 Q150 34 128 32 Q146 44 150 64 Z" fill="#8A7A60"/><path d="M176 60 Q170 34 150 28 Q164 42 164 62 Z" fill="#8A7A60"/><rect x="148" y="58" width="58" height="40" rx="16" class="gi"/><ellipse cx="150" cy="74" rx="12" ry="6" fill="#8A7A60" transform="rotate(-20 150 74)"/><path d="M184 97 L192 118 L198 97 Z" class="gi"/><g id="eyes"><circle cx="182" cy="74" r="9" class="ge"/><rect id="pupil" x="177" y="72" width="10" height="4" rx="2" class="gp"/></g><g id="mouth"><path d="M192 90 Q199 93 204 88" fill="none" class="gm" stroke-width="3" stroke-linecap="round"/></g></svg>
       </div>
 
       <div class="tag on" id="tag-on">
@@ -39,17 +40,17 @@
         <p class="out"><a href="#walk" id="see" hidden>See the order</a></p>
       </div>
 
-      <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Mango price. Pull it down to $90." aria-orientation="vertical"><i></i></div>
+      <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Place in the match. Drag down to go forward, up to go back." aria-orientation="vertical"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.5 L12 4.5 L17 9.5 M7 14.5 L12 19.5 L17 14.5"/></svg></i></div>
       <div class="tag off" id="tag-off">
-        <p><b id="price"></b></p>
         <p><span>Checks off</span> <b id="made-off"></b></p>
+        <p class="px">Mangoes <b id="price"></b></p>
       </div>
       <p class="hold" id="hold"><span id="said"></span><span id="offheld"></span></p>
     </div>
 
     <div class="bar" id="bar">
-      <button data-testid="main" id="main" type="button">Pull price down</button>
-      <div class="meter" id="meter" hidden><span>Mango trust <b data-testid="trust-mangoes" id="trust">100%</b></span><i><u id="trustbar"></u></i></div>
+      <button data-testid="main" id="main" type="button">Replay</button>
+      <div class="meter" id="meter" hidden><span>Trust in the mango story <b data-testid="trust-mangoes" id="trust">100%</b></span><i><u id="trustbar"></u></i><em>Under 33%, it sells</em></div>
     </div>
   </section>
 

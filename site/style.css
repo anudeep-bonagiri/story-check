@@ -1,5 +1,9 @@
 @font-face { font-family: Switzer; src: url(fonts/Switzer-Variable.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
-:root { --paper: #EFE2C4; --ink: #2A2118; --on: #0B6B43; --soft: #5E5140; --rule: #D9CBA8; --g: 76px; --pad: 20px; }
+:root { --paper: #EFE2C4; --ink: #2A2118; --on: #0B6B43; --soft: #5E5140; --rule: #D9CBA8; --mid: #8A7A60; --eye: #FBF5E6; --g: 76px; --pad: 20px; }
+/* Night paper: the same chart on near-black brown, with a lighter green and a cream goat. */
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #1C1712; --ink: #EFE2C4; --on: #3FBF8A; --soft: #B9AB8D; --rule: #3B3126; --mid: #9A8A6E; --eye: #1C1712; }
+}
 * { box-sizing: border-box; }
 html { background: var(--paper); }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.5 Switzer, system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-text-size-adjust: 100%; }
@@ -28,6 +32,7 @@ h1 { font-weight: 500; font-size: clamp(33px, 8.7vw, 68px); line-height: 1.04; l
 
 .goat { width: var(--g); height: var(--g); }
 .goat svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.gi, .gp { fill: var(--ink); } .gs { stroke: var(--ink); } .ge { fill: var(--eye); } .gm { stroke: var(--eye); }
 #limb { transform-origin: 150px 148px; transition: transform .16s ease-out; }
 #pupil { transition: transform .2s ease-out; }
 .split #pupil { transform: translate(1px, 4px); }
@@ -39,15 +44,16 @@ h1 { font-weight: 500; font-size: clamp(33px, 8.7vw, 68px); line-height: 1.04; l
 .tag.on { color: var(--on); }
 .tag.on .out { color: var(--ink); }
 .tag.on a { pointer-events: auto; font-weight: 600; display: inline-block; padding: 8px 0; margin: -8px 0; }
-.tag.off p:first-child b { font-size: 22px; letter-spacing: -0.01em; }
+.tag .px { color: var(--soft); font-size: 13px; }
 .hold { font-size: 13px; color: var(--soft); display: none; }
 
 .handle { width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; pointer-events: auto; touch-action: none; cursor: grab; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
-.handle i { width: 30px; height: 30px; border-radius: 50%; background: var(--paper); border: 9px solid var(--ink); transition: transform .16s ease-out; }
+.handle i { width: 36px; height: 36px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--paper); display: grid; place-items: center; transition: transform .16s ease-out; }
+.handle svg { width: 22px; height: 22px; fill: none; stroke: var(--paper); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .handle:active, .dragging .handle { cursor: grabbing; }
 .dragging .handle i { transform: scale(1.18); }
 .fresh .handle i { animation: nudge 2.6s cubic-bezier(.3, 0, .2, 1) 1.2s infinite; }
-@keyframes nudge { 0%, 62%, 100% { transform: translateY(0); } 76% { transform: translateY(12px); } 88% { transform: translateY(-2px); } }
+@keyframes nudge { 0%, 62%, 100% { transform: translateY(0); } 76% { transform: translateY(-10px); } 88% { transform: translateY(2px); } }
 
 .bar { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: max(22px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 18px; }
 button { font: inherit; font-weight: 600; min-height: 54px; padding: 0 24px; border: 0; border-radius: 10px; background: var(--ink); color: var(--paper); cursor: pointer; white-space: nowrap; transition: transform .12s ease-out; }
@@ -57,16 +63,20 @@ button:active { transform: scale(.97); }
 .meter b { font-weight: 600; }
 .meter i { display: block; height: 6px; background: var(--rule); border-radius: 3px; margin-top: 6px; overflow: hidden; }
 .meter u { display: block; height: 100%; background: var(--on); transform-origin: left; }
+.meter em { display: block; font-style: normal; font-size: 13px; color: var(--soft); margin-top: 5px; white-space: nowrap; }
 
 /* The chart's own strokes */
-.grid { stroke: var(--rule); stroke-width: 1.5; }
-.breakline { stroke: #8A7A60; stroke-width: 1.5; stroke-dasharray: 5 6; opacity: 0; transition: opacity .25s ease-out; }
+.grid { stroke: var(--rule); stroke-width: 1; }
+.grid.zero { stroke: var(--mid); stroke-width: 1.5; }
+.tick { font-size: 12px; fill: var(--soft); stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; }
+.label.unit { margin-top: 2px; }
+.breakline { stroke: var(--mid); stroke-width: 1.5; stroke-dasharray: 5 6; opacity: 0; transition: opacity .25s ease-out; }
 .touched .breakline { opacity: 1; }
-.l { fill: none; stroke-linejoin: round; stroke-linecap: round; stroke-width: 3; }
-.aimline { stroke: #8A7A60; stroke-width: 1.5; stroke-dasharray: 2 6; }
+.l { fill: none; stroke-linejoin: round; stroke-linecap: round; stroke-width: 4; }
+.l.off { stroke-width: 1.75; }
 .l.off { stroke: var(--ink); }
 .l.on { stroke: var(--on); }
-.kept { fill: var(--on); opacity: .14; }
+.kept { fill: var(--on); opacity: .16; }
 .dot { fill: var(--on); transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .22s cubic-bezier(.2, 1.4, .4, 1); }
 .split .dot { transform: scale(1); }
 
@@ -95,9 +105,10 @@ dt { font-weight: 600; margin-top: 12px; } dd { margin: 0; }
 @media (min-width: 760px) {
   :root { --g: 112px; --pad: 40px; }
   .words { padding-top: 28px; }
-  .l { stroke-width: 5.5; }
+  .l { stroke-width: 6; }
+  .l.off { stroke-width: 2.25; }
   .tag { font-size: 16px; }
-  .tag.off p:first-child b { font-size: 28px; }
+  .tag .px, .tick { font-size: 14px; }
   .mark { font-size: 14px; }
   .bar { bottom: 34px; }
 }
