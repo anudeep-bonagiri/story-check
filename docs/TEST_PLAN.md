@@ -36,3 +36,24 @@ Numbers in the bot were set on seeds 1 to 60 only. None of those is used here.
 | 2b. the same rate on 2,000 fresh matches, run afterwards because 200 is a small sample | **20.5%** (+/- 1.8), so the miss is bigger than the planned run showed. MANGOES 10.7%, NOVA 10.9%, OIL 0.1% (`python3.9 scripts/false_alarms.py`) |
 | 3. more profit and a smaller drop when a story breaks | **Met.** MANGOES: $4,665 against $4,156, mean drop 0.71% against 1.02%. NOVA: $3,893 against $3,562, mean drop 0.64% against 0.73% |
 | 4. the OIL check costs money when headlines do nothing | **As expected.** $6,205 with the check, $6,681 without: it costs $476 a match |
+
+# Rivals in the same match
+
+Written and committed before the change to the bot was written or run.
+
+**Why.** The event page says a bot "competes against other teams", and the kit's README says "Teams compete for fills and can improve quotes." Every number above comes from matches against the kit's 12 demo teams. None of them does that to us. A reader who did not build this bot put a copy of it in the same match with one number changed: OIL quoted two cents inside instead of one. On 120 matches the copy made $6,234 and we made $5,621, and we finished ahead in 20% of them. Our OIL order is always one cent inside, so whoever offers one cent more is served first.
+
+**The change to test.** The OIL step stops being a fixed number. The bot reads from its own fills whether its order is still first in line, and moves the step when it is not.
+
+**Rivals.** Four, each alone with us and the 12 demo teams in one match: our own earlier bot (commit 3797f7e) with its OIL step set to 2, 3 and 4 cents, and `scripts/rival_bot.py`, a different bot, at 3 cents.
+
+**Markets.** The kit's own, untouched, 1,000 ticks. Seeds 61001 to 61400 for the four rivals, 62001 to 62200 for the bot without a rival, 63001 to 63100 for six strong bots in one match. The change is worked out on practice seeds 1 to 60 only.
+
+**Pass marks.** All three, or the earlier bot stays.
+1. Against each of the four rivals: we make more on average, and we finish ahead in at least 50% of the 400 matches.
+2. Without a rival: at most $200 a match less than the earlier bot, and a mean drop at most 0.05 points larger.
+3. The live checks still do their job. Marks 1 and 3 of the first plan hold again on new seeds: 5001 to 5200 (hold), 6001 to 6100 (mangoes90), 7001 to 7100 (nova_flat), 8001 to 8100 (oil_mute).
+
+Reported with no mark: six strong bots in one match with no demo teams, the earlier bot against the same rivals, and what the OIL check costs.
+
+**One run** of `python3.9 scripts/rivals.py` and `python3.9 scripts/bench.py`. A miss is reported with its number, and the bot is not changed and rerun on these seeds.
