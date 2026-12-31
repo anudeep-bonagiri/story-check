@@ -60,7 +60,7 @@
       const b = d.bench[k];
       need(b && isNum(b.matches) && [b.on, b.off].every((x) => x && isNum(x.mean_profit) && isNum(x.mean_drawdown_pct)), 'bench.' + k);
     }
-    need(isNum(d.bench.hold.false_veto_rate), 'bench.hold.false_veto_rate');
+    need(d.false_alarms && isNum(d.false_alarms.rate) && isNum(d.false_alarms.matches), 'false_alarms');
   }
 
   function prepare(d) {
