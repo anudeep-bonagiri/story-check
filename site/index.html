@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Check: a trading bot that stops when the story stops being true</title>
+<meta name="description" content="Watch one bot sell its mangoes when the pull back to $100 stops coming, while the same bot without its checks holds all the way down to $90.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="top">
+    <p class="name">Story Check</p>
+    <h1>It stops buying mango dips that never bounce.</h1>
+    <p class="line">One bot, played twice. Only one of them checks if the story is still true.</p>
+    <button data-testid="main" id="main" type="button">Break the mango story</button>
+    <p id="error" data-testid="error" class="error" hidden></p>
+  </section>
+
+  <section id="stage" class="stage" hidden>
+    <p class="label" data-testid="market-label" id="market-label"></p>
+    <div class="chart">
+      <svg id="chart" viewBox="0 0 800 380" role="img" aria-label="Money made on mangoes by the two bots over the match"></svg>
+    </div>
+    <div class="read">
+      <div class="meter"><span>Trust in the mango story</span><b data-testid="trust-mangoes" id="trust">100%</b><i><u id="bar"></u></i></div>
+      <div><span>Mango price</span><b id="price"></b></div>
+      <div><span>With checks</span><b id="said"></b><em data-testid="exit-tick" id="exit-tick"></em></div>
+      <div><span>Without checks</span><b id="offheld"></b></div>
+    </div>
+    <div id="after" hidden>
+      <div class="ends">
+        <div><span>Whole account, checks on</span><b data-testid="final-on" id="final-on"></b></div>
+        <div><span>Whole account, checks off</span><b data-testid="final-off" id="final-off"></b></div>
+      </div>
+      <p class="small" id="picked"></p>
+      <h2>The order that got it out</h2>
+      <ol class="walk">
+        <li><span>Tick</span><b data-testid="walk-tick" id="walk-tick"></b></li>
+        <li><span>Quote</span><b data-testid="walk-quote" id="walk-quote"></b></li>
+        <li><span>Check</span><b data-testid="walk-check" id="walk-check"></b></li>
+        <li><span>Size</span><b data-testid="walk-size" id="walk-size"></b></li>
+        <li><span>Limit price</span><b data-testid="walk-limit" id="walk-limit"></b></li>
+      </ol>
+      <h2>500 matches it had never seen</h2>
+      <div class="table"><table id="bench"></table></div>
+      <p class="small" id="fine"></p>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>Three stories, three checks</h2>
+    <dl>
+      <dt>MANGOES</dt><dd>Story: it drifts back to $100. Check: did the promised climb arrive over the last 40 ticks?</dd>
+      <dt>NOVA</dt><dd>Story: moves carry on. Check: does the next move still agree with the forecast?</dd>
+      <dt>OIL</dt><dd>Story: news moves it at once. Check: do big moves and headlines still come together?</dd>
+    </dl>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
