@@ -1,11 +1,14 @@
-// Plays site/replay.json: one test market, the same bot twice. Every number on the page comes from that file.
+// Plays site/replay.json: one recorded test market, the same bot twice. Every number on the page comes
+// from that file. The handle does not invent a price: pulling it down moves forward through the recording.
 (function () {
   const $ = (id) => document.getElementById(id);
   const money = (x) => (x < 0 ? '-$' : '$') + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const whole = (x) => (x < 0 ? '-$' : '$') + Math.round(Math.abs(x)).toLocaleString('en-US');
+  const made = (x) => (Math.round(x) < 0 ? '\u2212$' : '+$') + Math.round(Math.abs(x)).toLocaleString('en-US');
   const NS = 'http://www.w3.org/2000/svg';
-  const W = 800, H = 380, L = 62, R = 14, T = 16, B = 34;
-  let data = null, run = 0;
+  const scene = $('scene');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let v = null;
 
   // Money made on mangoes alone: cash out, cash in, and what is still held at today's price.
   function mangoMoney(ticks) {
@@ -30,10 +33,9 @@
     return exit;
   }
 
-  function el(name, attrs, text) {
+  function el(name, attrs) {
     const e = document.createElementNS(NS, name);
     for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (text !== undefined) e.textContent = text;
     return e;
   }
 
@@ -65,102 +67,265 @@
 
   function prepare(d) {
     checkData(d);
-    const on = d.on.ticks, off = d.off.ticks, exit = exitTick(on);
+    const on = d.on.ticks, off = d.off.ticks, n = on.length, exit = exitTick(on);
     const a = mangoMoney(on), b = mangoMoney(off);
-    const all = a.concat(b, [0]);
-    const lo = Math.floor(Math.min(...all) / 200) * 200, hi = Math.ceil(Math.max(...all) / 200) * 200;
-    const x = (i) => L + (W - L - R) * i / (on.length - 1), y = (v) => T + (H - T - B) * (hi - v) / (hi - lo);
+    need(exit !== null && d.broke_at >= 1 && d.broke_at < exit && exit < n, 'a sell-out after the slide begins');
     const order = on.find((r) => r.t === exit - 1);
     const sell = order && Array.isArray(order.orders) && order.orders.find((o) => o.asset === 'MANGOES');
     const q = order && order.quote && order.quote.MANGOES, read = order && order.read && order.read.MANGOES;
     need(sell && isNum(sell.qty) && isNum(sell.price) && Array.isArray(q) && isNum(q[0]) && isNum(q[1]) &&
       read && isNum(read.short) && isNum(read.behind), 'the order that sold the last MANGOES');
-    return { d, on, off, exit, a, b, lo, hi, x, y, row: order, sell };
-  }
-
-  function drawFrame(v) {
-    const svg = $('chart');
-    svg.replaceChildren();
-    for (let m = v.lo; m <= v.hi; m += 200) {
-      svg.append(el('line', { x1: L, x2: W - R, y1: v.y(m), y2: v.y(m), stroke: 'currentColor', 'stroke-opacity': m === 0 ? 0.5 : 0.12 }));
-      svg.append(el('text', { x: L - 8, y: v.y(m) + 5, 'text-anchor': 'end', 'font-size': 14, fill: 'currentColor' }, whole(m)));
+    // How far the checks-off line has fallen by each tick after the slide begins. The handle's height
+    // is looked up in this, so pulling down always moves forward and letting up moves back.
+    const start = d.broke_at, env = new Array(n);
+    let low = Infinity, lowAt = start, bottom = null, ninety = null;
+    for (let t = start; t <= n; t++) {
+      if (b[t - 1] < low) { low = b[t - 1]; lowAt = t; }
+      env[t] = low;
+      if (bottom === null && off[t - 1].mid.MANGOES <= 90.5) bottom = t;
+      if (ninety === null && off[t - 1].mid.MANGOES <= 90) ninety = t;
     }
-    svg.append(el('text', { x: L, y: H - 8, 'font-size': 14, fill: 'currentColor' }, 'Money made on mangoes, tick 1 to 1,000'));
-    const bx = v.x(v.d.broke_at - 1);
-    svg.append(el('line', { x1: bx, x2: bx, y1: T, y2: H - B, stroke: 'currentColor', 'stroke-dasharray': '4 5', 'stroke-opacity': 0.6 }));
-    svg.append(el('text', { x: bx - 8, y: T + 14, 'text-anchor': 'end', 'font-size': 14, fill: 'currentColor' }, 'the story breaks'));
-    const line = (id, color) => {
-      const p = el('path', { 'data-testid': id, fill: 'none', stroke: color, 'stroke-width': 3, 'stroke-linejoin': 'round' });
-      svg.append(p);
-      return p;
-    };
-    return { off: line('line-off', 'var(--off)'), on: line('line-on', 'var(--on)') };
+    return { d, on, off, n, exit, a, b, start, env, lowAt, bottom: bottom === null ? lowAt : Math.min(bottom, lowAt), row: order, sell, ninety,
+      lo: Math.min(...a, ...b, 0), hi: Math.max(...a, ...b, 0) };
   }
 
-  const path = (v, s, n) => s.slice(0, n).map((m, i) => (i ? 'L' : 'M') + v.x(i).toFixed(1) + ' ' + v.y(m).toFixed(1)).join('');
+  // ---- drawing -------------------------------------------------------------------------------
 
-  function show(v, lines, n) {
-    const row = v.on[n - 1], other = v.off[n - 1], trust = row.trust.MANGOES;
-    lines.on.setAttribute('d', path(v, v.a, n));
-    lines.off.setAttribute('d', path(v, v.b, n));
+  let G = null, parts = null;
+  function layout() {
+    if (!v) return;
+    const s = scene.getBoundingClientRect(), W = s.width, H = s.height;
+    const g = $('goat').offsetWidth || 76;
+    const top = $('words').getBoundingClientRect().bottom - s.top + g * 0.72;
+    const bot = Math.max(top + 140, $('bar').getBoundingClientRect().top - s.top - 76);
+    const right = W < 760 ? 30 : 72;
+    const x = (i) => (W - right) * i / (v.n - 1), y = (m) => top + (bot - top) * (v.hi - m) / (v.hi - v.lo);
+    G = { W, H, top, bot, x, y, g, per: (v.hi - v.lo) / (bot - top) };
+    const svg = $('chart');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.replaceChildren();
+    const path = (s2, from, to) => { let p = ''; for (let i = from; i <= to; i++) p += (i === from ? 'M' : 'L') + x(i).toFixed(1) + ' ' + y(s2[i]).toFixed(1); return p; };
+    const clip = el('clipPath', { id: 'seen' }), rect = el('rect', { x: -10, y: 0, width: 0, height: H });
+    clip.append(rect);
+    svg.append(clip);
+    svg.append(el('line', { class: 'grid', x1: 0, x2: W, y1: y(0), y2: y(0) }));
+    const bx = x(v.start - 1);
+    svg.append(el('line', { class: 'breakline', x1: bx, x2: bx, y1: top - 6, y2: bot + 40 }));
+    const group = el('g', { 'clip-path': 'url(#seen)' });
+    // The money the checks kept: the gap between the two lines once they part.
+    let wedge = path(v.a, v.exit - 1, v.n - 1);
+    for (let i = v.n - 1; i >= v.exit - 1; i--) wedge += 'L' + x(i).toFixed(1) + ' ' + y(v.b[i]).toFixed(1);
+    group.append(el('path', { class: 'kept', d: wedge + 'Z' }));
+    group.append(el('path', { class: 'l off', 'data-testid': 'line-off', d: path(v.b, 0, v.n - 1), transform: `translate(0 ${W < 760 ? 2.5 : 3.5})` }));
+    group.append(el('path', { class: 'l on', 'data-testid': 'line-on', d: path(v.a, 0, v.n - 1), transform: `translate(0 ${W < 760 ? -2.5 : -3.5})` }));
+    svg.append(group);
+    svg.append(el('circle', { class: 'dot', cx: x(v.exit - 1), cy: y(v.a[v.exit - 1]) - 2.5, r: W < 760 ? 8 : 10 }));
+    parts = { rect };
+    place($('zero'), W - $('zero').offsetWidth - (W < 760 ? 20 : 40), y(0) + 5);
+    // Where the checks-off line stood when the recorded price first reached $90: the place to pull to.
+    const aim = $('aim');
+    aim.hidden = v.ninety === null;
+    if (v.ninety !== null) {
+      const ay = y(v.b[v.ninety - 1]);
+      svg.append(el('line', { class: 'aimline', x1: bx, x2: W, y1: ay, y2: ay }));
+      place(aim, W - aim.offsetWidth - (W < 760 ? 20 : 40), ay - aim.offsetHeight - 4);
+    }
+    const br = $('broke');
+    br.textContent = 'Tick ' + v.start + ', the slide begins';
+    place(br, bx - br.offsetWidth - 8 >= 8 ? bx - br.offsetWidth - 8 : bx + 8, bot + 24);
+    shown = -1;
+    render();
+  }
+  const place = (e, x, y) => { e.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; };
+  const at = (s, c) => { const i = Math.min(v.n - 1, Math.max(0, Math.floor(c - 1))), j = Math.min(v.n - 1, i + 1), f = Math.min(1, Math.max(0, c - 1 - i)); return s[i] + (s[j] - s[i]) * f; };
+
+  let cur = 1, target = 1, mode = 'load', shown = -1, wasSplit = false;
+
+  function render() {
+    if (!G) return;
+    const c = Math.min(v.n, Math.max(1, cur));
+    const hx = G.x(c - 1), offY = G.y(at(v.b, c)) + 2.5;
+    parts.rect.setAttribute('width', (hx + 10).toFixed(1));
+    place($('handle'), hx, offY);
+    const t = Math.round(c), row = v.on[t - 1], other = v.off[t - 1], split = t >= v.exit;
+    // The goat walks the head of the Story Check line and stops where the bot sold out.
+    const gc = split ? v.exit : c, gx = G.x(gc - 1), gy = G.y(at(v.a, gc)) - 2.5;
+    place($('goat'), gx - G.g * 0.575, gy - G.g * 0.808 - 2);
+    const tagOn = $('tag-on');
+    // Labels sit to the right of the line's head, where nothing is drawn yet, until the edge is in the way.
+    const fit = (e, x0) => Math.max(8, Math.min(G.W - e.offsetWidth - 8, x0));
+    if (split) place(tagOn, fit(tagOn, gx + G.g * 0.5), gy - tagOn.offsetHeight - 12);
+    else place(tagOn, fit(tagOn, gx + G.g * 0.44), gy - G.g * 0.66);
+    const tagOff = $('tag-off'), room = hx + 26 + tagOff.offsetWidth + 8 <= G.W;
+    place(tagOff, room ? hx + 26 : G.W - tagOff.offsetWidth - 8, room ? offY - (split ? 14 : 6) : offY + 22);
+    if (t === shown) return;
+    shown = t;
+    const trust = row.trust.MANGOES, past = t > v.start;
     $('trust').textContent = Math.round(trust * 100) + '%';
-    $('bar').style.width = trust * 100 + '%';
+    $('trustbar').style.transform = `scaleX(${trust})`;
     $('price').textContent = money(row.mid.MANGOES);
+    $('made-on').textContent = past ? made(v.a[t - 1]) : '';
+    $('made-off').textContent = past ? made(v.b[t - 1]) : '';
     $('said').textContent = 'holds ' + row.hold.MANGOES;
     $('offheld').textContent = 'holds ' + other.hold.MANGOES;
-    $('exit-tick').textContent = row.t >= v.exit ? 'Sold out by tick ' + v.exit : '';
+    $('exit-tick').textContent = split ? 'Sold out by tick ' + v.exit : '';
+    // Ledge's front hoof: it taps along while the story holds, lifts as trust falls, and is set down once out.
+    const lift = split ? 12 : trust < 1 ? -34 * (1 - trust) : (t % 6 < 3 ? -5 : 4);
+    $('limb').style.transform = `rotate(${lift}deg)`;
+    scene.classList.toggle('touched', past);
+    scene.classList.toggle('split', split);
+    if (split && !wasSplit) {
+      $('walk').hidden = false;
+      $('see').hidden = false;
+      if (mode === 'drag' && navigator.vibrate) navigator.vibrate(12);
+    }
+    wasSplit = split;
+    const h = $('handle');
+    h.setAttribute('aria-valuenow', t);
+    h.setAttribute('aria-valuetext', `Mango price ${money(row.mid.MANGOES)} at tick ${t}. Checks on holds ${row.hold.MANGOES}, checks off holds ${other.hold.MANGOES}.`);
+    if (t >= v.n) finish(); else $('after').hidden = true;
   }
 
-  function finish(v) {
-    const last = (t) => t[t.length - 1];
-    $('final-on').textContent = money(last(v.on).equity);
-    $('final-off').textContent = money(last(v.off).equity);
-    $('picked').textContent = v.d.picked + ' Both accounts also trade NOVA and OIL, which is why both end above $100,000.';
-    const [bid, ask] = v.row.quote.MANGOES, read = v.row.read.MANGOES;
+  function fill() {
+    const [bid, ask] = v.row.quote.MANGOES, read = v.row.read.MANGOES, d = v.d;
+    $('market-label').textContent = d.label.split(':')[0];
     $('walk-tick').textContent = v.row.t;
     $('walk-quote').textContent = `${money(bid)} to sell, ${money(ask)} to buy`;
     $('walk-check').textContent = `${money(read.short)} of the promised climb never came, ${read.behind} normal swings behind. Trust ${Math.round(v.row.trust.MANGOES * 100)}%, so hold none.`;
     $('walk-size').textContent = `${v.sell.qty} units, the last it held`;
     $('walk-limit').textContent = `${money(v.sell.price)}, the buyers' price, to be out now`;
-    const names = NAMES;
     const pct = (x) => x.toFixed(2) + '%';
     const t = $('bench');
     t.replaceChildren();
     const add = (cells, tag) => { const r = t.insertRow(); for (const c of cells) { const e = document.createElement(tag); e.textContent = c; r.append(e); } };
     add(['Market', 'Matches', 'Mean profit, checks off', 'Checks on', 'Mean drop, off', 'On'], 'th');
-    for (const k in names) {
-      const b = v.d.bench[k];
-      add([names[k], b.matches, whole(b.off.mean_profit), whole(b.on.mean_profit), pct(b.off.mean_drawdown_pct), pct(b.on.mean_drawdown_pct)], 'td');
+    for (const k in NAMES) {
+      const b = d.bench[k];
+      add([NAMES[k], b.matches, whole(b.off.mean_profit), whole(b.on.mean_profit), pct(b.off.mean_drawdown_pct), pct(b.on.mean_drawdown_pct)], 'td');
     }
-    const lost = v.d.bench.oil_mute.off.mean_profit - v.d.bench.oil_mute.on.mean_profit;
+    const lost = d.bench.oil_mute.off.mean_profit - d.bench.oil_mute.on.mean_profit;
     $('fine').textContent = `The last three are test markets we made. The OIL check costs ${whole(lost)} a match when headlines go silent. ` +
-      `Over ${v.d.false_alarms.matches.toLocaleString('en-US')} more normal matches, a check cut a size by mistake in ${(v.d.false_alarms.rate * 100).toFixed(1)}% of them, for a few ticks each.`;
+      `Over ${d.false_alarms.matches.toLocaleString('en-US')} more normal matches, a check cut a size by mistake in ${(d.false_alarms.rate * 100).toFixed(1)}% of them, for a few ticks each.`;
+    $('source').textContent = typeof d.source === 'string' ? 'The match above: ' + d.label + '. Played in ' + d.source + '.' : '';
+    const h = $('handle');
+    h.setAttribute('aria-valuemin', v.start);
+    h.setAttribute('aria-valuemax', v.n);
+    $('results').hidden = false;
+    $('live').hidden = false;
+    $('meter').hidden = false;
+  }
+
+  function finish() {
+    const last = (t) => t[t.length - 1];
+    $('final-on').textContent = money(last(v.on).equity);
+    $('final-off').textContent = money(last(v.off).equity);
+    $('picked').textContent = v.d.picked + ' Both accounts also trade NOVA and OIL, which is why both end above $100,000.';
     $('after').hidden = false;
   }
 
-  function play() {
-    $('wait').hidden = true;
-    if (!data) return;
-    const v = data, mine = ++run, total = v.on.length;
-    $('stage').hidden = false;
-    $('after').hidden = true;
-    $('market-label').textContent = v.d.label;
-    const lines = drawFrame(v), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const t0 = performance.now(), long = still ? 1 : 6500;
-    $('stage').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
-    (function step(now) {
-      if (mine !== run) return;
-      const n = Math.max(1, Math.min(total, Math.ceil(total * (now - t0) / long)));
-      show(v, lines, n);
-      if (n < total) requestAnimationFrame(step); else finish(v);
-    })(performance.now());
+  // ---- motion --------------------------------------------------------------------------------
+  // cur is the tick on screen, target the tick asked for. A drag sets target and cur follows with some
+  // weight. The button, or letting go at the bottom, plays the rest of the match at a steady pace.
+
+  let raf = 0, lastNow = 0, introFrom = 0, wantAuto = false;
+  const INTRO = 1500, PLAY = 5200;
+  function kick() { if (!raf) { lastNow = performance.now(); raf = requestAnimationFrame(frame); } }
+  function frame(now) {
+    raf = 0;
+    const dt = Math.min(64, now - lastNow);
+    lastNow = now;
+    let more = true;
+    if (mode === 'intro') {
+      const p = Math.min(1, (now - introFrom) / INTRO), e = 1 - Math.pow(1 - p, 3);
+      cur = 1 + (v.start - 1) * e;
+      if (p >= 1) { mode = 'rest'; target = cur = v.start; scene.classList.add('fresh'); more = false; if (wantAuto) auto(); }
+    } else if (mode === 'auto') {
+      cur = Math.min(v.n, cur + (v.n - v.start) * dt / PLAY);
+      if (cur >= v.n) { mode = 'rest'; target = cur; more = false; }
+    } else {
+      cur += (target - cur) * (1 - Math.exp(-dt / (mode === 'drag' ? 85 : 130)));
+      if (Math.abs(target - cur) < 0.05) { cur = target; more = mode === 'drag'; }
+    }
+    render();
+    if (more || raf) kick();
+  }
+
+  function touched() { scene.classList.remove('fresh'); }
+  function auto() {
+    wantAuto = false;
+    touched();
+    if (cur >= v.n) cur = v.start;
+    if (still) { mode = 'rest'; target = cur = v.n; render(); return; }
+    mode = 'auto';
+    kick();
+  }
+  function go(t) {
+    touched();
+    target = Math.min(v.n, Math.max(v.start, t));
+    if (still) { cur = target; render(); return; }
+    if (mode !== 'drag') mode = 'settle';
+    kick();
+  }
+  // The tick at which the checks-off line had first fallen to this much money.
+  function tickFor(m) {
+    if (m >= v.env[v.start]) return v.start;
+    let lo = v.start, hi = v.lowAt;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (v.env[mid] <= m) hi = mid; else lo = mid + 1; }
+    return lo;
+  }
+
+  const handle = $('handle');
+  let grabY = 0, grabM = 0;
+  handle.addEventListener('pointerdown', (e) => {
+    if (!v || mode === 'intro' || mode === 'load') return;
+    e.preventDefault();
+    handle.setPointerCapture(e.pointerId);
+    grabY = e.clientY;
+    grabM = Math.min(v.env[v.start], Math.max(v.env[v.lowAt], cur >= v.lowAt ? v.env[v.lowAt] : v.env[Math.max(v.start, Math.round(cur))]));
+    mode = 'drag';
+    scene.classList.add('dragging');
+    touched();
+    kick();
+  });
+  handle.addEventListener('pointermove', (e) => {
+    if (mode !== 'drag') return;
+    go(tickFor(grabM - (e.clientY - grabY) * G.per));
+  });
+  const drop = () => {
+    if (mode !== 'drag') return;
+    scene.classList.remove('dragging');
+    mode = 'settle';
+    if (target >= v.bottom) auto(); else kick();
+  };
+  handle.addEventListener('pointerup', drop);
+  handle.addEventListener('pointercancel', drop);
+  handle.addEventListener('keydown', (e) => {
+    if (!v || mode === 'intro' || mode === 'load') return;
+    const step = { ArrowDown: 8, ArrowRight: 8, ArrowUp: -8, ArrowLeft: -8, PageDown: 60, PageUp: -60 }[e.key];
+    if (step) { e.preventDefault(); if (mode === 'auto') mode = 'settle'; go(Math.round(mode === 'settle' ? target : cur) + step); }
+    else if (e.key === 'Home') { e.preventDefault(); mode = 'settle'; go(v.start); }
+    else if (e.key === 'End' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); auto(); }
+  });
+
+  $('see').addEventListener('click', () => { $('walk').hidden = false; });
+  if ('ResizeObserver' in window) new ResizeObserver(layout).observe(scene); else addEventListener('resize', layout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+
+  function begin() {
+    fill();
+    layout();
+    if (still) { mode = 'rest'; target = cur = v.start; scene.classList.add('fresh'); render(); if (wantAuto) auto(); return; }
+    mode = 'intro';
+    introFrom = performance.now();
+    kick();
   }
 
   function failed() {
     $('error').textContent = 'The match data did not load, so there is nothing to show. Reload the page to try again.';
     $('error').hidden = false;
     $('wait').hidden = true;
-    $('stage').hidden = true;
+    for (const id of ['live', 'meter', 'walk', 'after', 'results']) $(id).hidden = true;
+    $('chart').replaceChildren();
   }
 
   // A download that hangs is stopped after 20 seconds, so the page always ends in a match or a sentence.
@@ -168,11 +333,12 @@
   let settled = false;
   const ready = fetch('replay.json', { signal: stop.signal })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((d) => { data = prepare(d); })
+    .then((d) => { v = prepare(d); $('wait').hidden = true; begin(); })
     .finally(() => { settled = true; clearTimeout(clock); });
-  ready.catch((e) => { console.error(e); failed(); });
+  ready.catch((e) => { console.error(e); v = null; failed(); });
   $('main').addEventListener('click', () => {
-    if (!settled) $('wait').hidden = false;
-    ready.then(play, failed);
+    if (!settled) { $('wait').hidden = false; wantAuto = true; return; }
+    if (!v) return;
+    if (mode === 'intro') wantAuto = true; else if (mode !== 'auto') auto();
   });
 })();
