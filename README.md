@@ -2,9 +2,11 @@
 
 A trading bot for QuantHacks that trades each market's story and stops when the story stops being true.
 
-![The live page: with its checks on, the bot sells its mangoes by tick 397 and its line goes flat, while the same bot with checks off keeps falling](media/page.png)
+![The live page: with its checks on, the bot has sold its mangoes by tick 397 and its line goes flat, while the same bot with checks off keeps holding](media/page.png)
 
-Live page: https://anudeepb.tech/hackathon/quanthacks. It plays back one recorded match on a test market I made.
+On the event's own market it made $6,689 a match on average from $100,000, over 200 matches it was never tuned on. The event's example bot made $459 on the same matches.
+
+Live page: https://anudeepb.tech/hackathon/quanthacks. It plays back three recorded matches: mangoes slide to $90, slide to $97 (the checks lose), and the event's own market. The first two are test markets I made.
 
 **The file with `trade(state)` is [`bot.py`](bot.py).** The research report is [`docs/report.pdf`](docs/report.pdf), 3 pages.
 
@@ -43,6 +45,10 @@ A brake halves every size while the account is 2% below its peak. The worst drop
 
 **Is its OIL order still first in line?** In a shared match, whoever offers one cent more is served first, and a bot cannot see the other orders. It can see whether its last order filled. On practice markets an OIL order that is first in line fills on 57% of ticks, tied 47%, behind a rival 37%. After every order the bot updates its belief about where the best rival stands (Bayes' rule), and makes the offer that should put it furthest ahead of that rival. `python3.9 scripts/measure_fills.py` prints the three shares.
 
+**How the mango check sees a broken story.** In the match on the page, this is what it read on the tick it sold:
+
+![Over 40 ticks the rule promised a climb from $99 to about $104. The real price fell to about $95. The gap is $9.06, so the bot sells](docs/media/the-climb.png)
+
 **What the practice data changed.** I planned to buy OIL on supply headlines. On 60 practice markets the price moved 5.5% on the headline tick and 0.00% over the next five. The news is over before a bot can act, so the bot does not chase it. `python3.9 scripts/measure_stories.py --seeds 60` prints the table.
 
 ## Results
@@ -71,7 +77,7 @@ With no rival in the match it costs $83: $6,693 against $6,776. With six strong 
 
 Against the four rivals in the first table, on the same fresh matches, the fixed 5 cents does better against three (ahead in 68% to 75%, learning 61% to 66%) and worse against one (66%, learning 74%). It falls behind when a rival offers as much or more, and with no rival it costs $456 a match more than learning does.
 
-**The live checks.** The same bot with its checks off and on, on 500 matches. The drop is the worst fall from the peak in any one match, which is what the event scores. The last column is what the checks add per match on the same markets, with its 95% range.
+**The live checks are insurance.** They cost $21 in a normal match and bring in $505 after a $10 mango slide. This is the same bot with its checks off and on, on 500 matches. The drop is the worst fall from the peak in any one match, which is what the event scores. The last column is what the checks add per match on the same markets, with its 95% range.
 
 | Market | Matches | Mean profit, off | Mean profit, on | Worst drop, off | Worst drop, on | Checks add |
 |---|---|---|---|---|---|---|
@@ -85,6 +91,8 @@ On the kit's own market the kit's example bot makes $459 on the same 200 matches
 **Risk, scored the kit's way.** The kit's README scores risk as profit divided by the square root of the sum of squared tick profits. Checks off and on: 4.42 and 4.41 on the kit's own market, 2.63 and 3.86 when MANGOES slides, 2.54 and 2.98 when NOVA has no trend, 5.21 and 5.03 when OIL ignores its headlines. So the checks do nothing for this ratio on the normal market, lift it when MANGOES or NOVA breaks, and lower it when OIL does.
 
 **How big does a break have to be?** The MANGOES row above rests on one number I chose: a $10 slide. So here are others, 100 fresh matches each, next to a plain stop (sell MANGOES while it has been under $98 for 40 ticks).
+
+![Average profit by the size of the mango slide, for no checks, a plain stop and the live checks. The lines cross at a slide of about $6](docs/media/small-slide.png)
 
 | Market | No checks | Plain stop | Live checks | Checks add |
 |---|---|---|---|---|
@@ -120,7 +128,7 @@ python3.9 scripts/false_alarms.py   # false alarms over 2,000 normal matches
 python3.9 scripts/speed.py          # time per trade(state) call, about 0.06 ms on a Mac
 python3.9 scripts/tune.py           # the first 78 versions tried on practice markets 1 to 60
 python3.9 scripts/tune_line.py      # the last 6 of 30 tried for the OIL offer, on the same 60 markets
-python3.9 scripts/make_replay.py    # the data behind the page in site/
+python3.9 scripts/make_replay.py    # the three matches behind the page in site/, under half a minute
 python3.9 -m http.server 8000 --directory site
 ```
 

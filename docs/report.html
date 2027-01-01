@@ -5,19 +5,21 @@
 @font-face { font-family: Switzer; src: url(../site/fonts/Switzer-Variable.woff2) format('woff2'); font-weight: 100 900; }
 @page { size: Letter; margin: 13mm 16mm 12mm; }
 * { box-sizing: border-box; }
-body { margin: 0; color: #2A2118; font: 400 9.4pt/1.39 Switzer, sans-serif; font-variant-numeric: tabular-nums; }
+body { margin: 0; color: #2A2118; font: 400 9.4pt/1.38 Switzer, sans-serif; font-variant-numeric: tabular-nums; }
 h1 { font-weight: 500; font-size: 22pt; line-height: 1.08; letter-spacing: -.02em; margin: 0 0 2mm; }
 h2 { font-weight: 600; font-size: 11.5pt; margin: 3.9mm 0 1mm; break-after: avoid; }
 p { margin: 0 0 1.9mm; } ul { margin: 0 0 1.9mm; padding-left: 4.5mm; } li { margin-bottom: .8mm; }
 .by { color: #5E5140; margin-bottom: 3mm; } a { color: inherit; }
 table { border-collapse: collapse; width: 100%; margin: 1.5mm 0 2mm; font-size: 8.9pt; break-inside: avoid; }
 th, td { text-align: left; padding: 1.1mm 2mm 1.1mm 0; border-top: .5pt solid #B9A987; vertical-align: top; } th { font-weight: 600; }
-.r { text-align: right; } code { font: 400 8.6pt Menlo, monospace; }
+.r { text-align: right; } td.r { white-space: nowrap; } code { font: 400 8.6pt Menlo, monospace; }
 .fig { break-inside: avoid; margin: 2mm 0; } .fig svg { width: 100%; height: auto; display: block; } .cap { color: #5E5140; font-size: 8.7pt; margin-top: 1mm; }
 .f { margin: 0 0 1.9mm 4.5mm; }
 </style></head><body>
 <h1>Story Check: a bot that tests its own reason to trade</h1>
 <p class="by">QuantHacks research report. Anudeep Bonagiri. Code, every result file and the commands: github.com/anudeep-bonagiri/story-check. The bot is <code>bot.py</code>, entry point <code>trade(state)</code>.</p>
+
+<p><b>In short.</b> On the event's own market the bot averaged $6,689 a match from $100,000 over 200 matches it was never tuned on. The event's example bot averaged $459. The live checks are insurance: they cost $21 in a normal match, bring in $505 after a $10 MANGOES slide, and lose money after one under about $6.</p>
 
 <h2>1. Hypothesis</h2>
 <p>The challenge page gives each asset a story: MANGOES drifts back to $100, NOVA's moves carry on, OIL reacts to supply news. A rule built on a story earns while the story is true and keeps losing once it stops. My hypothesis: <b>a small live test of the same story, allowed only to take size away, costs little while the story holds and cuts both the loss and the drawdown when it breaks.</b> So the bot trades each story from the first tick, and the test can only veto.</p>
@@ -50,12 +52,12 @@ th, td { text-align: left; padding: 1.1mm 2mm 1.1mm 0; border-top: .5pt solid #B
 <li><b>Broken stories.</b> The kit cannot break its own stories, so I made three test markets that change one asset each (<code>scripts/markets.py</code>).</li></ul>
 
 <h2>6. Results</h2>
-<table><tr><th>Market (1,000 ticks each)</th><th class="r">Matches</th><th class="r">Mean profit<br>off / on</th><th class="r">Checks add<br>(95% range)</th><th class="r">Return / volatility<br>off / on</th><th class="r">Kit's ratio<br>off / on</th><th class="r">Mean drawdown<br>off / on</th><th class="r">Worst drawdown<br>off / on</th></tr>
-<tr><td>The kit's own market</td><td class="r">200</td><td class="r">$6,710 / $6,689</td><td class="r">−$21 ± 18</td><td class="r">0.142 / 0.141</td><td class="r">4.42 / 4.41</td><td class="r">0.67% / 0.67%</td><td class="r">1.73% / 1.73%</td></tr>
-<tr><td>Test: MANGOES slides to $90 and stays</td><td class="r">100</td><td class="r">$4,462 / $4,967</td><td class="r">+$505 ± 68</td><td class="r">0.083 / 0.123</td><td class="r">2.63 / 3.86</td><td class="r">1.01% / 0.66%</td><td class="r">1.84% / 1.19%</td></tr>
-<tr><td>Test: NOVA has no trend</td><td class="r">100</td><td class="r">$3,732 / $4,060</td><td class="r">+$328 ± 106</td><td class="r">0.081 / 0.095</td><td class="r">2.54 / 2.98</td><td class="r">0.79% / 0.70%</td><td class="r">1.50% / 1.16%</td></tr>
-<tr><td>Test: OIL ignores its headlines</td><td class="r">100</td><td class="r">$6,853 / $6,380</td><td class="r">−$473 ± 63</td><td class="r">0.167 / 0.162</td><td class="r">5.21 / 5.03</td><td class="r">0.54% / 0.53%</td><td class="r">0.90% / 0.93%</td></tr></table>
-<p>Return / volatility is the mean profit per tick divided by its standard deviation. The kit's ratio is the kit's own risk score: profit divided by the square root of the sum of squared tick profits. "Checks add" compares on and off on the same seeds: the checks earned more in 91 of 100 MANGOES matches and 77 of 100 NOVA matches. The bot ended in profit in all 500 matches, and the kit rejected none of its orders. The kit's example bot averaged $459 on the 200 normal markets.</p>
+<table><tr><th>Market</th><th class="r">Matches</th><th class="r">Mean profit<br>off / on</th><th class="r">Checks add<br>(95% range)</th><th class="r">Return / volatility<br>off / on</th><th class="r">Kit's ratio<br>off / on</th><th class="r">Mean drawdown<br>off / on</th><th class="r">Worst drawdown<br>off / on</th></tr>
+<tr><td>Kit's own market</td><td class="r">200</td><td class="r">$6,710 / $6,689</td><td class="r">−$21 ± 18</td><td class="r">0.142 / 0.141</td><td class="r">4.42 / 4.41</td><td class="r">0.67% / 0.67%</td><td class="r">1.73% / 1.73%</td></tr>
+<tr><td>Test: MANGOES to $90</td><td class="r">100</td><td class="r">$4,462 / $4,967</td><td class="r">+$505 ± 68</td><td class="r">0.083 / 0.123</td><td class="r">2.63 / 3.86</td><td class="r">1.01% / 0.66%</td><td class="r">1.84% / 1.19%</td></tr>
+<tr><td>Test: no NOVA trend</td><td class="r">100</td><td class="r">$3,732 / $4,060</td><td class="r">+$328 ± 106</td><td class="r">0.081 / 0.095</td><td class="r">2.54 / 2.98</td><td class="r">0.79% / 0.70%</td><td class="r">1.50% / 1.16%</td></tr>
+<tr><td>Test: OIL ignores news</td><td class="r">100</td><td class="r">$6,853 / $6,380</td><td class="r">−$473 ± 63</td><td class="r">0.167 / 0.162</td><td class="r">5.21 / 5.03</td><td class="r">0.54% / 0.53%</td><td class="r">0.90% / 0.93%</td></tr></table>
+<p>Every match is 1,000 ticks, and in the MANGOES test the price slides to $90 and stays there. Return / volatility is the mean profit per tick divided by its standard deviation. The kit's ratio is the kit's own risk score: profit divided by the square root of the sum of squared tick profits. "Checks add" compares on and off on the same seeds: the checks earned more in 91 of 100 MANGOES matches and 77 of 100 NOVA matches. The bot ended in profit in all 500 matches, and the kit rejected none of its orders.</p>
 <p><b>How big does the break have to be?</b> The $10 slide was my choice, so here are others, 100 fresh matches each (<code>scripts/how_big.py</code>).</p>
 <table><tr><th>MANGOES slides to</th><th class="r">$97</th><th class="r">$95</th><th class="r">$94</th><th class="r">$93</th><th class="r">$92</th><th class="r">$90</th><th class="r">$88</th></tr><tr><td>No checks</td><td class="r">$5,427</td><td class="r">$4,990</td><td class="r">$4,752</td><td class="r">$4,637</td><td class="r">$4,478</td><td class="r">$4,291</td><td class="r">$4,071</td></tr><tr><td>Plain stop: under $98 for 40 ticks</td><td class="r">$4,565</td><td class="r">$4,420</td><td class="r">$4,358</td><td class="r">$4,428</td><td class="r">$4,565</td><td class="r">$4,672</td><td class="r">$4,691</td></tr><tr><td>Live checks</td><td class="r">$4,518</td><td class="r">$4,543</td><td class="r">$4,748</td><td class="r">$4,768</td><td class="r">$4,822</td><td class="r">$4,804</td><td class="r">$4,791</td></tr><tr><td>Checks add (95% range)</td><td class="r">−$909 ± 99</td><td class="r">−$447 ± 111</td><td class="r">−$5 ± 85</td><td class="r">+$131 ± 78</td><td class="r">+$344 ± 75</td><td class="r">+$513 ± 67</td><td class="r">+$720 ± 68</td></tr></table>
 <p>The check breaks even at a slide of about $6. Below that it keeps selling on a dip and buying back higher. For NOVA, the gain is $201 ± 132 when a quarter of the trend is left and not clear above that, and $214 ± 117 when the trend ends mid-match.</p>
@@ -70,15 +72,15 @@ th, td { text-align: left; padding: 1.1mm 2mm 1.1mm 0; border-top: .5pt solid #B
 <p>Against four rivals it was never tuned on (offers of 5, 6 and 8 cents, and the different bot at 6) it finished ahead in 53% to 61% of 200 matches each. A fixed 5 cent offer managed 28% to 49%, though it did better than learning against three of the four rivals above (<code>scripts/new_rivals.py</code>).</p>
 
 <h2>7. Where it struggles, and what I would change</h2>
-<ul><li><b>The market it handles worst: MANGOES slides a little.</b> At $97 the check costs $909 a match. The same sum also gives the new level, so the next version should trade around that and not leave.</li>
-<li><b>OIL stops reacting to its news.</b> The check halves the OIL size, and that costs $473 a match, because the OIL rule never needed the headline. A better check would ask whether its patient orders still earn the spread.</li>
+<ul><li><b>The market it handles worst: MANGOES slides a little.</b> At $97 the check costs $909 a match. The same sum gives the new level, so the next version should trade around that.</li>
+<li><b>OIL stops reacting to its news.</b> The check halves the OIL size, and that costs $473 a match, because the OIL rule never needed the headline. A better check would ask if its orders still earn the spread.</li>
 <li><b>False alarms.</b> I wanted a check to cut a size in at most 15% of normal matches. It was 24.0% of the 200 above and 20.5% of 2,000 more. Each one cuts the size for about 5 ticks on MANGOES and 23 on NOVA. On the normal market the checks cost $21 a match.</li>
 <li><b>It is not instant, and it can trade back and forth.</b> On average the MANGOES check first cuts the size 80 ticks after the slide begins, and the bot holds none 93 ticks after it. For NOVA that is 146 and 209. In the match above it sold 50 at $96.45 and bought them back at $98.43. Waiting for 2/3 after a full sell-out added $51 ± 45 a match on 100 fresh MANGOES markets and $42 ± 75 on NOVA (<code>scripts/buy_back.py</code>).</li>
 <li><b>A crowd.</b> With no rival, learning the OIL offer costs $83 a match. With six strong bots in one match it finished third, up from fifth.</li>
 <li><b>What the tests cannot show.</b> I made the broken markets and picked the rivals: three copies of this bot with a fixed offer, and one different small bot (<code>scripts/rival_bot.py</code>). No other team's bot was tested.</li></ul>
 
 <h2>8. Verdict on the hypothesis</h2>
-<p><b>It held for a big break in MANGOES and for NOVA losing its trend.</b> After a $10 slide the checks added $505 a match and took the mean drawdown from 1.01% to 0.66%. With no trend in NOVA they added $328 and took it from 0.79% to 0.70%. While the stories held they cost $21. <b>It did not hold for a MANGOES slide under $6, or for OIL,</b> where the check tests a story the rule does not trade on. The lesson I would carry to the next bot: a check has to test the reason the trade earns, not the story next to it.</p>
+<p><b>It held for a big break in MANGOES and for NOVA losing its trend.</b> After a $10 slide the checks added $505 a match and took the mean drawdown from 1.01% to 0.66%. With no trend in NOVA they added $328 and took it from 0.79% to 0.70%. <b>It did not hold for a MANGOES slide under $6, or for OIL,</b> where the check tests a story the rule does not trade on. The lesson I would carry to the next bot: a check has to test the reason the trade earns, not the story next to it.</p>
 
 <h2>9. Run it again</h2>
 <p>Python 3.9, standard library only. <code>scripts/get_kit.py</code> fetches the event's starter kit, and <code>scripts/run_kit.py --seed 42</code> plays one full match through the kit's own <code>backtest</code> command. Section 6 comes from <code>bench.py</code>, <code>how_big.py</code>, <code>rivals.py</code> and <code>new_rivals.py</code>, the false alarms from <code>false_alarms.py</code>. One call to <code>trade(state)</code> takes about 0.06 ms on a Mac (<code>speed.py</code>).</p>
