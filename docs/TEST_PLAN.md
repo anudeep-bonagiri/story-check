@@ -41,7 +41,7 @@ Numbers in the bot were set on seeds 1 to 60 only. None of those is used here.
 
 Written and committed before the change to the bot was written or run.
 
-**Why.** The event page says a bot "competes against other teams", and the kit's README says "Teams compete for fills and can improve quotes." Every number above comes from matches against the kit's 12 demo teams. None of them does that to us. A separate AI model that did not build this bot reviewed it and put a copy of it in the same match with one number changed: OIL quoted two cents inside instead of one. On 120 matches the copy made $6,234 and we made $5,621, and we finished ahead in 20% of them. Our OIL order is always one cent inside, so whoever offers one cent more is served first.
+**Why.** The event page says a bot "competes against other teams", and the kit's README says "Teams compete for fills and can improve quotes." Every number above comes from matches against the kit's 12 demo teams. None of them does that to us. A reviewer that did not build this bot put a copy of it in the same match with one number changed: OIL quoted two cents inside instead of one. On 120 matches the copy made $6,234 and we made $5,621, and we finished ahead in 20% of them. Our OIL order is always one cent inside, so whoever offers one cent more is served first.
 
 **The change to test.** The OIL step stops being a fixed number. The bot reads from its own fills whether its order is still first in line, and moves the step when it is not.
 
@@ -103,3 +103,15 @@ Written and committed before the rule was written or run.
 3. hold: the rule costs at most $20 a match on average.
 
 **One run.** A miss is reported with its number and the rule goes. If the rule stays, `scripts/bench.py` and `scripts/rivals.py` are run again with the final bot on their own seeds, because the tables they print must describe the bot that is handed in. Those seeds play no part in the decision. The two rivals marks above must still be met.
+
+## What came out (Python 3.9, 2026-12-31)
+
+`python3.9 scripts/buy_back.py`, one run, saved in `docs/buy_back.json`. The mark is commit e596a2c, the rule is commit 1ba3de6.
+
+| Mark | Result |
+|---|---|
+| 1. at least as much profit on both broken markets, more on one | **Met.** MANGOES: $5,001 with the rule, $4,950 without, +$51 a match (+/- 45). NOVA: $4,038 against $3,996, +$42 (+/- 75), which is inside its own range |
+| 2. mean drop at most 0.01 points larger | **Met.** MANGOES 0.717% against 0.722%. NOVA 0.678% both ways |
+| 3. at most $20 a match on the kit's own market | **Met.** $0 (+/- 1): $6,932 both ways |
+
+The rule stays. Both tables were then run again with the final bot on their own seeds, as planned. The rivals marks are still met: ahead in 71%, 67%, 60% and 60% of 400 matches, $83 less with no rival. On the bench seeds the checks now add $505 a match when MANGOES slides (it was $487) and $328 when NOVA stops trending (it was $356), and cost $21 on the kit's own market (it was $18). So on those seeds the rule helped MANGOES and hurt NOVA a little. The small gain is real only for MANGOES.
