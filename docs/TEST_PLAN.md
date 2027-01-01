@@ -115,3 +115,31 @@ Written and committed before the rule was written or run.
 | 3. at most $20 a match on the kit's own market | **Met.** $0 (+/- 1): $6,932 both ways |
 
 The rule stays. Both tables were then run again with the final bot on their own seeds, as planned. The rivals marks are still met: ahead in 71%, 67%, 60% and 60% of 400 matches, $83 less with no rival. On the bench seeds the checks now add $505 a match when MANGOES slides (it was $487) and $328 when NOVA stops trending (it was $356), and cost $21 on the kit's own market (it was $18). So on those seeds the rule helped MANGOES and hurt NOVA a little. The small gain is real only for MANGOES.
+
+# How big a break
+
+Written and committed before `scripts/how_big.py` was run.
+
+**Why.** A fresh reader pointed out that every MANGOES result here rests on one number I chose: the slide is $10. They changed it on the bench seeds and the checks lost money on small slides: about $400 a match when MANGOES slides to $95, and about $880 at $97. So the $10 was doing part of the work, and nothing published said so. They also found that the market called "NOVA stops trending" never trends at all, and that nothing here compares the checks with a plain stop rule.
+
+**The questions.** How big does a break have to be before the checks pay? And do they beat the stop most people would write first?
+
+**Markets.** New seeds, used for nothing before: 24001 to 24100 on every market. The kit's own market. MANGOES slides to $97, $95, $94, $93, $92, $90 and $88. NOVA keeps 75, 50, 25 and 0 percent of its trend from one tick to the next. And NOVA loses its trend at a tick between 150 and 400, where the bench takes it away from the start.
+
+**Bots.** The same `bot.py` three times: checks on, checks off, and a plain stop in place of the checks (sell MANGOES while it has been under $98 for 40 ticks in a row, full size otherwise).
+
+**No pass mark.** This measures a limit, it does not pick a bot. The bot's rules are not changed after it. Every row gets published, the bad ones too, next to the $10 result.
+
+# Rivals it was not tuned on
+
+Written and committed before `scripts/new_rivals.py` was run.
+
+**Why.** The same reader pointed out that `scripts/tune_line.py` picked the settings of the OIL offer by playing the same four rivals the final test uses. The markets were different, the rivals were not. They also found that a fixed offer of 5 cents does about as well against those four, so the test does not show that learning is needed.
+
+**Rivals.** The four from before, and four that had no part in the tuning: our own rules with the OIL offer fixed at 5, 6 and 8 cents, and the different bot at 6 cents.
+
+**Bots.** `bot.py` as it is, and the same bot with its OIL offer fixed at 5 cents.
+
+**Markets.** The kit's own, new seeds: 64001 to 64200 for each rival, 65001 to 65200 with no rival.
+
+**Mark.** Learning is worth keeping if, against the four new rivals, it finishes ahead in at least half of the matches against each one, and more often than the fixed 5 cents on average over the four. If it misses, that is published and the write-up stops saying that learning is what does it.
