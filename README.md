@@ -27,7 +27,7 @@ To open the page on your own machine, at http://localhost:8000 (it needs no kit)
 python3 -m http.server 8000 --directory site
 ```
 
-You can also run the bot with the kit alone: copy `bot.py` into the kit's `bots/` folder and run `python3 quanthacks.py backtest bots/bot.py`.
+You can also run the bot with the kit alone: copy `bot.py` into the kit's `bots/` folder and give `bots/bot.py` to the kit's own `backtest` command, as its README shows.
 
 ## What it does
 
