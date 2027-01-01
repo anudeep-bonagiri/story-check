@@ -39,6 +39,12 @@ SLIDE = 200                             # ticks MANGOES takes to go from $100 to
 PULL = 0.045                            # the kit's own pull, so $90 pulls as hard as $100 did
 
 
+def source(market):
+    """One line that says where a market comes from."""
+    d = size_of(market, "mangoes")
+    return SOURCE.get(market) or "test market I made: the kit's exchange, but MANGOES slides to $%d and stays" % d
+
+
 def size_of(market, prefix):
     """The number at the end of a market's name: mangoes95 is 95, nova_keep50 is 50. None for other markets."""
     return int(market[len(prefix):]) if market.startswith(prefix) else None

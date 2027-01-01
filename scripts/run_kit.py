@@ -3,6 +3,8 @@
   python3.9 scripts/run_kit.py [--out run.json] [--bot bot.py] [--seed 42]
                                [--market hold|mangoes90|nova_flat|oil_mute] [--checks on|off]
 
+mangoes97 to mangoes88 work too: the number is the price MANGOES slides to.
+
 --market hold runs the kit's own command, untouched:
     python3.9 quanthacks.py backtest BOT --seeds SEED --output FILE
 The other three are test markets I made. They run the same exchange through scripts/markets.py.
@@ -36,7 +38,8 @@ def main():
     p.add_argument("--out", default="run.json")
     p.add_argument("--bot", default=os.path.join(ROOT, "bot.py"))
     p.add_argument("--seed", type=int, default=42)
-    p.add_argument("--market", default="hold", choices=["hold", "mangoes90", "nova_flat", "oil_mute"])
+    p.add_argument("--market", default="hold", choices=["hold", "mangoes90", "nova_flat", "oil_mute"]
+                   + ["mangoes%d" % d for d in range(88, 99) if d != 90], metavar="MARKET")
     p.add_argument("--checks", default="on", choices=["on", "off"])
     p.add_argument("--timeout", type=int, default=50)
     a = p.parse_args()
@@ -72,8 +75,8 @@ def main():
         stop("The kit disabled the bot: %s" % (me["error"] or "it was never called"), 3)
 
     settle(ticks[-1], float(me["cash"]), ast.literal_eval(me["positions"]))    # the last tick, from the kit's table
-    from markets import SOURCE             # needs the kit, so not at the top
-    source = "%s, seed %d, checks %s, 12 demo teams" % (SOURCE[a.market], a.seed, a.checks)
+    from markets import source as made_by  # needs the kit, so not at the top
+    source = "%s, seed %d, checks %s, 12 demo teams" % (made_by(a.market), a.seed, a.checks)
     place = 1 + [row["name"] for row in rows].index("recorder")
     kit_row = {"value": float(me["value"]), "profit": float(me["pnl"]), "worst_drop_pct": float(me["dd"]),
                "score": float(me["score"]), "place": place, "teams": len(rows), "fills": int(me["fills"]),
