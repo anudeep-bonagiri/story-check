@@ -1,5 +1,5 @@
-"""A rival, not our entry: a small bot written separately from ours, by someone who had only the event page
-and the kit. On every tick and for every asset it compares buying now, buying patiently, selling now and
+"""A rival, not our entry: a small bot written by a separate AI model that had no part in building ours.
+On every tick and for every asset it compares buying now, buying patiently, selling now and
 selling patiently by expected dollars, and sends the best one. It quotes OIL three cents inside.
 
 scripts/rivals.py puts it in the same match as our bot.

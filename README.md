@@ -77,8 +77,10 @@ python3.9 -m http.server 8000 --directory site
 - `bot.py`: the rules, the checks, the brake
 - `scripts/run_kit.py`, `recorder.py`, `ledger.py`: play a match in the kit and log every tick. The kit does not tell a bot its fill prices, so the log works them out from the cash that moved
 - `scripts/markets.py`: the three broken test markets
-- `scripts/rivals.py`, `rival_bot.py`: strong rivals in the same match, one of them a different bot
+- `scripts/rivals.py`, `rival_bot.py`: strong rivals in the same match, one of them a different bot, written by a separate AI model
 - `scripts/bench.py`, `false_alarms.py`, `tune.py`, `tune_line.py`, `measure_stories.py`, `measure_fills.py`: the other measurements
 - `site/`: the replay page, plain HTML and JavaScript
 
 Fair play: the bot reads only the current and past quotes, headlines, cash and holdings it is given. It never sees a seed or a future price.
+
+AI tools, as the event's rules ask: an AI coding assistant helped write the code and tests in this repo, and a separate AI model reviewed the bot and found the OIL weakness described above. The bot itself calls no AI model. The exchange and the demo teams are the event's starter kit. The page's typeface is Switzer by Indian Type Foundry.

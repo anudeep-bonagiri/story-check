@@ -41,7 +41,7 @@ Numbers in the bot were set on seeds 1 to 60 only. None of those is used here.
 
 Written and committed before the change to the bot was written or run.
 
-**Why.** The event page says a bot "competes against other teams", and the kit's README says "Teams compete for fills and can improve quotes." Every number above comes from matches against the kit's 12 demo teams. None of them does that to us. A reader who did not build this bot put a copy of it in the same match with one number changed: OIL quoted two cents inside instead of one. On 120 matches the copy made $6,234 and we made $5,621, and we finished ahead in 20% of them. Our OIL order is always one cent inside, so whoever offers one cent more is served first.
+**Why.** The event page says a bot "competes against other teams", and the kit's README says "Teams compete for fills and can improve quotes." Every number above comes from matches against the kit's 12 demo teams. None of them does that to us. A separate AI model that did not build this bot reviewed it and put a copy of it in the same match with one number changed: OIL quoted two cents inside instead of one. On 120 matches the copy made $6,234 and we made $5,621, and we finished ahead in 20% of them. Our OIL order is always one cent inside, so whoever offers one cent more is served first.
 
 **The change to test.** The OIL step stops being a fixed number. The bot reads from its own fills whether its order is still first in line, and moves the step when it is not.
 
