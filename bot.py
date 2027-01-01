@@ -21,7 +21,7 @@ After a check has said none, the bot buys that asset back only when trust is abo
 A brake halves every size while the account is BRAKE_DROP below its peak.
 
 Python 3.9, standard library only. Memory between ticks lives in module globals, which the kit
-loads fresh for each match. Only current and past quotes, headlines, cash and holdings are used.
+loads fresh for each match. Should an engine reuse the file instead, tick 1 clears it. Only current and past quotes, headlines, cash and holdings are used.
 """
 import math
 
@@ -325,6 +325,8 @@ def _fits(order, hold):
 
 def decide(state):
     view = read_state(state)
+    if view["tick"] == 1 and S["tick"] not in (None, 1):
+        reset()                                          # tick 1 again: a new match in a file nobody reloaded
     mids = {}
     for a, (bid, ask) in view["quotes"].items():
         mid = (bid + ask) / 2.0

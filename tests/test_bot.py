@@ -195,6 +195,14 @@ class Checks(unittest.TestCase):
         finally:
             bot.WAIT_BACK = True
 
+    def test_a_new_match_in_the_same_file_starts_with_an_empty_memory(self):
+        fresh = bot.trade(state(1, cash=100000.0))
+        bot.trade(state(2, cash=200000.0))                              # a peak from the match before
+        bot.trade(state(3, cash=100000.0))
+        bot.S["out"].add("MANGOES")
+        self.assertEqual(bot.trade(state(1, cash=100000.0)), fresh)
+        self.assertEqual((bot.S["out"], bot.S["peak"]), (set(), 100000.0))
+
     def test_brake_halves_sizes_after_a_fall(self):
         bot.trade(state(1, cash=100000.0))
         o = order(bot.trade(state(2, mango=96, cash=97000.0)), "MANGOES")
