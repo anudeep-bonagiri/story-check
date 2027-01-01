@@ -39,9 +39,9 @@ Each plan and its pass marks were committed before the run: [`docs/TEST_PLAN.md`
 | Rival | Ahead of it, before | Ahead of it, now | Mean profit now, ours and theirs |
 |---|---|---|---|
 | Our own bot, 2 cents inside | 21% | 71% | $6,059 and $5,683 |
-| Our own bot, 3 cents inside | 26% | 66% | $5,926 and $5,614 |
+| Our own bot, 3 cents inside | 27% | 67% | $5,926 and $5,614 |
 | Our own bot, 4 cents inside | 31% | 60% | $5,801 and $5,595 |
-| A different bot, 3 cents inside | 22% | 60% | $6,124 and $5,891 |
+| A different bot, 3 cents inside | 23% | 60% | $6,124 and $5,891 |
 
 With no rival in the match it costs $83: $6,693 against $6,776. With six strong bots in one match and no demo teams, ours moved from fifth to third. One that always offers 4 cents still made more, $4,768 to our $4,688.
 

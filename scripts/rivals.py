@@ -100,7 +100,7 @@ def main(seeds=SEEDS, path=os.path.join(ROOT, "docs", "rivals.json"), now=NOW, w
     for name, d in out["duel"].items():
         for label in ("before", "now"):
             x = d[label]
-            print("%-23s %-6s ours $%5.0f  rival $%5.0f  gap %+5.0f +/- %3.0f  ahead in %3.0f%%  drop %.2f%% / %.2f%%" % (
+            print("%-23s %-6s ours $%5.0f  rival $%5.0f  gap %+5.0f +/- %3.0f  ahead in %5.1f%%  drop %.2f%% / %.2f%%" % (
                 name, label, x["ours"], x["rival"], x["gap"], x["gap_plus_minus"], 100 * x["share_ahead"], *x["mean_drawdown_pct"]))
     print("alone: now $%.0f, before $%.0f, gap %+.0f +/- %.0f, drop %.3f%% / %.3f%%" % (
         a["ours"], a["rival"], a["gap"], a["gap_plus_minus"], *a["mean_drawdown_pct"]))
