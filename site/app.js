@@ -5,6 +5,7 @@
   const money = (x) => (x < 0 ? '-$' : '$') + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const whole = (x) => (x < 0 ? '-$' : '$') + Math.round(Math.abs(x)).toLocaleString('en-US');
   const made = (x) => (Math.round(x) < 0 ? '\u2212$' : '+$') + Math.round(Math.abs(x)).toLocaleString('en-US');
+  const HERE = document.currentScript.src;          // the data sits beside this file, whatever the page's address
   const NS = 'http://www.w3.org/2000/svg';
   const scene = $('scene');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -341,7 +342,7 @@
   // A download that hangs is stopped after 20 seconds, so the page always ends in a match or a sentence.
   const stop = new AbortController(), clock = setTimeout(() => stop.abort(), 20000);
   let settled = false;
-  const ready = fetch('replay.json', { signal: stop.signal })
+  const ready = fetch(new URL('replay.json', HERE), { signal: stop.signal })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((d) => { v = prepare(d); $('wait').hidden = true; begin(); })
     .finally(() => { settled = true; clearTimeout(clock); });
