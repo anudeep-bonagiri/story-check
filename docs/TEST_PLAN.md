@@ -84,3 +84,22 @@ No mark was set for these:
 The tables in the first plan above are the earlier bot, on seeds 1001 to 4100.
 
 **A correction, added after the runs.** The plan says none of the kit's demo teams offers a better OIL price than ours. Some do: four of the twelve put patient OIL orders at the middle price (`kit/arena/players.py`). Both versions of the bot met the same demo teams on the same seeds, so the before and after comparison stands.
+
+# Buying back after a check sold out
+
+Written and committed before the rule was written or run.
+
+**Why.** In the recorded match on the page, the mango check sold out at tick 396, trust rose from 27% to 34% two ticks later, the bot bought 50 back, and one tick after that it sold them again. That round trip lost money. Nothing in `bot.py` stops a buy right after a check has sold out.
+
+**The rule to test.** After a check takes MANGOES or NOVA to none, the bot buys that asset back only when its trust is above two thirds. Two thirds is the line `size_from` already uses for full size, so this adds no new number. OIL is left alone: its check never sells out.
+
+**Bots.** The same `bot.py` twice, checks on in both: with the rule (`WAIT_BACK = True`) and without it.
+
+**Markets.** New seeds, used for nothing before: 21001 to 21200 (hold), 22001 to 22100 (mangoes90), 23001 to 23100 (nova_flat). `python3.9 scripts/buy_back.py`, saved in `docs/buy_back.json`.
+
+**Pass marks.** All three, or the rule is taken out again.
+1. mangoes90 and nova_flat: with the rule the bot earns at least as much on average on both, and more on at least one.
+2. mangoes90 and nova_flat: the mean drop is at most 0.01 points larger on either.
+3. hold: the rule costs at most $20 a match on average.
+
+**One run.** A miss is reported with its number and the rule goes. If the rule stays, `scripts/bench.py` and `scripts/rivals.py` are run again with the final bot on their own seeds, because the tables they print must describe the bot that is handed in. Those seeds play no part in the decision. The two rivals marks above must still be met.
