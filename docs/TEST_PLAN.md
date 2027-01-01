@@ -82,3 +82,5 @@ No mark was set for these:
 - A check cut a size in 24.0% of the 200 normal matches, over the 15% the first plan asked for. The rate on 2,000 matches is unchanged at 20.5%, because the checks read prices and not fills.
 
 The tables in the first plan above are the earlier bot, on seeds 1001 to 4100.
+
+**A correction, added after the runs.** The plan says none of the kit's demo teams offers a better OIL price than ours. Some do: four of the twelve put patient OIL orders at the middle price (`kit/arena/players.py`). Both versions of the bot met the same demo teams on the same seeds, so the before and after comparison stands.

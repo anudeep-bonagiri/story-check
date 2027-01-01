@@ -65,7 +65,8 @@
     }
     const r = d.rivals;
     need(r && [r.now, r.before].every((x) => Array.isArray(x) && x.length === 2 && x.every(isNum)) && isNum(r.matches) && isNum(r.rivals) && isNum(r.alone_cost), 'rivals');
-    need(d.false_alarms && isNum(d.false_alarms.rate) && isNum(d.false_alarms.matches), 'false_alarms');
+    const f = d.false_alarms;
+    need(f && isNum(f.rate) && isNum(f.matches) && ['MANGOES', 'NOVA'].every((a) => f.by_asset && f.share_of_ticks_cut && f.by_asset[a] > 0 && isNum(f.share_of_ticks_cut[a])), 'false_alarms');
   }
 
   function prepare(d) {
@@ -196,7 +197,7 @@
     $('market-label').textContent = d.label.split(':')[0];
     $('walk-tick').textContent = v.row.t;
     $('walk-quote').textContent = `${money(bid)} to sell, ${money(ask)} to buy`;
-    $('walk-check').textContent = `${money(read.short)} of the promised climb never came, ${read.behind} normal swings behind. Trust ${Math.round(v.row.trust.MANGOES * 100)}%, so hold none.`;
+    $('walk-check').textContent = `${money(read.short)} behind the climb it was promised, ${read.behind} normal swings. Trust ${Math.round(v.row.trust.MANGOES * 100)}%, so hold none.`;
     $('walk-size').textContent = `${v.sell.qty} units, the last it held`;
     $('walk-limit').textContent = `${money(v.sell.price)}, the buyers' price, to be out now`;
     const pct = (x) => x.toFixed(2) + '%';
@@ -209,8 +210,9 @@
       add([NAMES[k], b.matches, whole(b.off.mean_profit), whole(b.on.mean_profit), pct(b.off.mean_drawdown_pct), pct(b.on.mean_drawdown_pct)], 'td');
     }
     const lost = d.bench.oil_mute.off.mean_profit - d.bench.oil_mute.on.mean_profit;
+    const cutFor = (a) => Math.round(1000 * d.false_alarms.share_of_ticks_cut[a] / d.false_alarms.by_asset[a]);
     $('fine').textContent = `The last three are test markets we made. The OIL check costs ${whole(lost)} a match when headlines go silent. ` +
-      `Over ${d.false_alarms.matches.toLocaleString('en-US')} more normal matches, a check cut a size by mistake in ${(d.false_alarms.rate * 100).toFixed(1)}% of them, for a few ticks each.`;
+      `Over ${d.false_alarms.matches.toLocaleString('en-US')} more normal matches, a check cut a size by mistake in ${(d.false_alarms.rate * 100).toFixed(1)}% of them, for about ${cutFor('MANGOES')} ticks on MANGOES and ${cutFor('NOVA')} on NOVA.`;
     const r = v.d.rivals, span = (x) => `${Math.round(100 * x[0])}% to ${Math.round(100 * x[1])}%`;
     $('ahead-now').textContent = span(r.now);
     $('ahead-before').textContent = span(r.before);

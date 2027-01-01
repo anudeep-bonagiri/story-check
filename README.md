@@ -6,7 +6,7 @@ A trading bot for QuantHacks that trades each market's story and stops when the 
 
 Live page: https://anudeepb.tech/hackathon/quanthacks. It plays back one recorded match on a test market we made.
 
-**The file with `trade(state)` is [`bot.py`](bot.py).**
+**The file with `trade(state)` is [`bot.py`](bot.py).** The research report is [`docs/report.pdf`](docs/report.pdf), 3 pages.
 
 ## Run it
 
@@ -49,7 +49,7 @@ A brake halves every size while the account is 2% below its peak.
 
 Each plan and its pass marks were committed before the run: [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md). No market below was used for tuning.
 
-**A strong rival in the same match.** The kit's 12 demo teams never outbid us, so we put four strong bots in with them, one at a time, 400 matches each. "Before" is this bot with its OIL offer fixed at one cent inside the quote.
+**A strong rival in the same match.** The kit's 12 demo teams follow simple rules (on the kit's own score ours averages 99.65 of 100 against them), so we put four stronger bots in with them, one at a time, 400 matches each. "Before" is this bot with its OIL offer fixed at one cent inside the quote.
 
 | Rival | Ahead of it, before | Ahead of it, now | Mean profit now, ours and theirs |
 |---|---|---|---|
@@ -72,8 +72,8 @@ With no rival in the match it costs $83: $6,693 against $6,776. With six strong 
 On the kit's own market the kit's example bot makes $459 on the same 200 matches.
 
 - **Where it struggles.** If OIL stops reacting to news, the check halves the OIL size and that costs $473 a match. The OIL rule never needed the headline.
-- **A mark we missed.** We wanted false alarms in at most 15% of normal matches. The 200 matches above gave 24.0%, and 2,000 more gave 20.5%. They are short: a size was cut on 0.06% of MANGOES ticks and 0.25% of NOVA ticks. On the normal market the checks cost $18 a match.
-- **It is not instant.** The MANGOES check needs 80 ticks on average after the slide begins, the NOVA check 146.
+- **A mark we missed.** We wanted false alarms in at most 15% of normal matches. The 200 matches above gave 24.0%, and 2,000 more gave 20.5%. Each one cuts the size for about 5 ticks on MANGOES and 23 on NOVA. On the normal market the checks cost $18 a match.
+- **It is not instant.** On average the MANGOES check first cuts the size 80 ticks after the slide begins and is out after 93. The NOVA check takes 146 and 208.
 - **Use Python 3.9 to get these exact numbers.** From 3.12 on, `sum()` rounds differently and the kit's demo teams trade a little differently. We ran the rivals test on both, and it met its marks on both.
 - The three test markets are ours. They change one asset inside the kit's exchange (`scripts/markets.py`). The rivals are bots we tested against, not other teams' entries.
 
@@ -81,6 +81,7 @@ On the kit's own market the kit's example bot makes $459 on the same 200 matches
 python3.9 scripts/rivals.py         # the first table, about two minutes
 python3.9 scripts/bench.py          # the second table, about 30 seconds
 python3.9 scripts/false_alarms.py   # false alarms over 2,000 normal matches
+python3.9 scripts/speed.py          # time per trade(state) call, about 0.06 ms on a Mac
 python3.9 scripts/tune.py           # the first 78 versions tried on practice markets 1 to 60
 python3.9 scripts/tune_line.py      # the last 6 of 30 tried for the OIL offer, on the same 60 markets
 python3.9 scripts/make_replay.py    # the data behind the page in site/
@@ -93,9 +94,10 @@ python3.9 -m http.server 8000 --directory site
 - `scripts/run_kit.py`, `recorder.py`, `ledger.py`: play a match in the kit and log every tick. The kit does not tell a bot its fill prices, so the log works them out from the cash that moved
 - `scripts/markets.py`: the three broken test markets
 - `scripts/rivals.py`, `rival_bot.py`: strong rivals in the same match, one of them a different bot, written by a separate AI model
-- `scripts/bench.py`, `false_alarms.py`, `tune.py`, `tune_line.py`, `measure_stories.py`, `measure_fills.py`: the other measurements
+- `scripts/bench.py`, `false_alarms.py`, `tune.py`, `tune_line.py`, `measure_stories.py`, `measure_fills.py`, `speed.py`: the other measurements
 - `site/`: the replay page, plain HTML and JavaScript
+- `docs/report.pdf`: the research report, printed from `docs/report.html`. `docs/media/`: the write-up's pictures
 
 Fair play: the bot reads only the current and past quotes, headlines, cash and holdings it is given. It never sees a seed or a future price.
 
-AI tools, as the event's rules ask: an AI coding assistant helped write the code and tests in this repo, and a separate AI model reviewed the bot and found the OIL weakness described above. The bot itself calls no AI model. The exchange and the demo teams are the event's starter kit. The page's typeface is Switzer by Indian Type Foundry.
+AI tools, as the event's rules ask: an AI coding assistant helped write the code, tests and text in this repo, and a separate AI model reviewed the bot and found the OIL weakness described above. The bot itself calls no AI model. The exchange and the demo teams are the event's starter kit. The page's typeface is Switzer by Indian Type Foundry.
