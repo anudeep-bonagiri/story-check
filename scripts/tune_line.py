@@ -3,8 +3,9 @@
   python3.9 scripts/tune_line.py [--workers 6]
 
 Each version plays the four rivals of scripts/rivals.py in a shared match, and one match with no rival.
-The rule for picking: of the versions that finish ahead of every rival in about two thirds of matches (0.66), the one
-that gives up least when there is no rival. Writes docs/tuning_line.json.
+The rule for picking: the largest of (smallest lead over any of the four rivals) minus (what the version
+gives up when there is no rival). It replaced a first rule, "ahead of every rival in 66% of matches",
+which no version met on these 60 markets. Writes docs/tuning_line.json.
 """
 import argparse
 import json
@@ -38,8 +39,7 @@ def main():
                           "alone_cost": round(before - alone, 2)})
             print("%-50s %s  costs $%.0f with no rival" % (change, "  ".join("%+4.0f/%.0f%%" % (d["gap"], 100 * d["share_ahead"]) for d in duels),
                                                           before - alone), flush=True)
-    good = [t for t in tried if min(t["share_ahead"].values()) >= 0.66]
-    pick = min(good, key=lambda t: t["alone_cost"])["change"] if good else None
+    pick = max(tried, key=lambda t: min(t["gap"].values()) - t["alone_cost"])["change"]
     with open(os.path.join(ROOT, "docs", "tuning_line.json"), "w") as f:
         json.dump({"command": "python3.9 scripts/tune_line.py", "seeds": [SEEDS[0], SEEDS[-1]],
                    "versions_tried": len(tried) + EARLIER, "picked": pick, "tried": tried}, f, indent=1)

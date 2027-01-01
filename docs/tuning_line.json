@@ -1,0 +1,131 @@
+{
+ "command": "python3.9 scripts/tune_line.py",
+ "seeds": [
+  1,
+  60
+ ],
+ "versions_tried": 30,
+ "picked": null,
+ "tried": [
+  {
+   "change": {
+    "ALONE": 0.6,
+    "RETHINK": 0.005,
+    "RANK": 1.0
+   },
+   "gap": {
+    "ours at 2 cents": 412.45,
+    "ours at 3 cents": 333.73,
+    "ours at 4 cents": 258.4,
+    "another bot at 3 cents": 349.65
+   },
+   "share_ahead": {
+    "ours at 2 cents": 0.6833,
+    "ours at 3 cents": 0.6833,
+    "ours at 4 cents": 0.6167,
+    "another bot at 3 cents": 0.6833
+   },
+   "alone_cost": 188.82
+  },
+  {
+   "change": {
+    "ALONE": 0.8,
+    "RETHINK": 0.005,
+    "RANK": 1.0
+   },
+   "gap": {
+    "ours at 2 cents": 432.2,
+    "ours at 3 cents": 386.36,
+    "ours at 4 cents": 302.12,
+    "another bot at 3 cents": 279.71
+   },
+   "share_ahead": {
+    "ours at 2 cents": 0.7167,
+    "ours at 3 cents": 0.7333,
+    "ours at 4 cents": 0.6833,
+    "another bot at 3 cents": 0.6333
+   },
+   "alone_cost": 80.43
+  },
+  {
+   "change": {
+    "ALONE": 0.6,
+    "RETHINK": 0.002,
+    "RANK": 1.0
+   },
+   "gap": {
+    "ours at 2 cents": 454.64,
+    "ours at 3 cents": 404.16,
+    "ours at 4 cents": 442.61,
+    "another bot at 3 cents": 354.33
+   },
+   "share_ahead": {
+    "ours at 2 cents": 0.75,
+    "ours at 3 cents": 0.7333,
+    "ours at 4 cents": 0.7,
+    "another bot at 3 cents": 0.65
+   },
+   "alone_cost": 201.76
+  },
+  {
+   "change": {
+    "ALONE": 0.8,
+    "RETHINK": 0.002,
+    "RANK": 1.0
+   },
+   "gap": {
+    "ours at 2 cents": 371.84,
+    "ours at 3 cents": 379.15,
+    "ours at 4 cents": 320.26,
+    "another bot at 3 cents": 240.74
+   },
+   "share_ahead": {
+    "ours at 2 cents": 0.7167,
+    "ours at 3 cents": 0.6833,
+    "ours at 4 cents": 0.65,
+    "another bot at 3 cents": 0.7
+   },
+   "alone_cost": 101.93
+  },
+  {
+   "change": {
+    "ALONE": 0.6,
+    "RETHINK": 0.002,
+    "RANK": 0.5
+   },
+   "gap": {
+    "ours at 2 cents": 414.62,
+    "ours at 3 cents": 379.0,
+    "ours at 4 cents": 145.67,
+    "another bot at 3 cents": 366.38
+   },
+   "share_ahead": {
+    "ours at 2 cents": 0.6833,
+    "ours at 3 cents": 0.6833,
+    "ours at 4 cents": 0.5833,
+    "another bot at 3 cents": 0.7167
+   },
+   "alone_cost": 143.74
+  },
+  {
+   "change": {
+    "ALONE": 0.9,
+    "RETHINK": 0.002,
+    "RANK": 1.0
+   },
+   "gap": {
+    "ours at 2 cents": 510.57,
+    "ours at 3 cents": 380.02,
+    "ours at 4 cents": 243.97,
+    "another bot at 3 cents": 245.55
+   },
+   "share_ahead": {
+    "ours at 2 cents": 0.7,
+    "ours at 3 cents": 0.7167,
+    "ours at 4 cents": 0.6167,
+    "another bot at 3 cents": 0.6833
+   },
+   "alone_cost": 45.01
+  }
+ ]
+}
