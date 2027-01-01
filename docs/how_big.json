@@ -1,0 +1,243 @@
+{
+ "command": "python3.9 scripts/how_big.py",
+ "seeds": [
+  24001,
+  24100
+ ],
+ "markets": {
+  "hold": {
+   "matches": 100,
+   "profit_on": 6541.08,
+   "profit_off": 6566.52,
+   "profit_plain_stop": 6566.2,
+   "gain": -25.44,
+   "gain_plus_minus": 23.83,
+   "better_in": 10,
+   "worse_in": 14,
+   "worst_drawdown_pct": [
+    1.337,
+    1.337
+   ],
+   "mean_drawdown_pct": [
+    0.653,
+    0.65
+   ]
+  },
+  "mangoes97": {
+   "matches": 100,
+   "profit_on": 4518.18,
+   "profit_off": 5427.47,
+   "profit_plain_stop": 4564.95,
+   "gain": -909.29,
+   "gain_plus_minus": 98.5,
+   "better_in": 2,
+   "worse_in": 98,
+   "worst_drawdown_pct": [
+    1.857,
+    1.474
+   ],
+   "mean_drawdown_pct": [
+    0.888,
+    0.828
+   ]
+  },
+  "mangoes95": {
+   "matches": 100,
+   "profit_on": 4543.1,
+   "profit_off": 4990.28,
+   "profit_plain_stop": 4420.32,
+   "gain": -447.18,
+   "gain_plus_minus": 111.21,
+   "better_in": 23,
+   "worse_in": 77,
+   "worst_drawdown_pct": [
+    1.801,
+    1.699
+   ],
+   "mean_drawdown_pct": [
+    0.751,
+    0.846
+   ]
+  },
+  "mangoes94": {
+   "matches": 100,
+   "profit_on": 4747.88,
+   "profit_off": 4752.46,
+   "profit_plain_stop": 4358.2,
+   "gain": -4.59,
+   "gain_plus_minus": 85.35,
+   "better_in": 50,
+   "worse_in": 50,
+   "worst_drawdown_pct": [
+    1.784,
+    1.67
+   ],
+   "mean_drawdown_pct": [
+    0.715,
+    0.899
+   ]
+  },
+  "mangoes93": {
+   "matches": 100,
+   "profit_on": 4768.42,
+   "profit_off": 4637.17,
+   "profit_plain_stop": 4427.93,
+   "gain": 131.24,
+   "gain_plus_minus": 77.92,
+   "better_in": 67,
+   "worse_in": 33,
+   "worst_drawdown_pct": [
+    1.337,
+    1.728
+   ],
+   "mean_drawdown_pct": [
+    0.704,
+    0.894
+   ]
+  },
+  "mangoes92": {
+   "matches": 100,
+   "profit_on": 4822.31,
+   "profit_off": 4478.12,
+   "profit_plain_stop": 4564.79,
+   "gain": 344.19,
+   "gain_plus_minus": 74.98,
+   "better_in": 90,
+   "worse_in": 10,
+   "worst_drawdown_pct": [
+    1.337,
+    1.824
+   ],
+   "mean_drawdown_pct": [
+    0.686,
+    0.942
+   ]
+  },
+  "mangoes90": {
+   "matches": 100,
+   "profit_on": 4803.66,
+   "profit_off": 4290.95,
+   "profit_plain_stop": 4672.4,
+   "gain": 512.71,
+   "gain_plus_minus": 66.55,
+   "better_in": 96,
+   "worse_in": 4,
+   "worst_drawdown_pct": [
+    1.337,
+    2.028
+   ],
+   "mean_drawdown_pct": [
+    0.693,
+    0.998
+   ]
+  },
+  "mangoes88": {
+   "matches": 100,
+   "profit_on": 4791.23,
+   "profit_off": 4071.23,
+   "profit_plain_stop": 4690.64,
+   "gain": 720.0,
+   "gain_plus_minus": 68.24,
+   "better_in": 99,
+   "worse_in": 1,
+   "worst_drawdown_pct": [
+    1.337,
+    2.005
+   ],
+   "mean_drawdown_pct": [
+    0.689,
+    1.048
+   ]
+  },
+  "nova_keep75": {
+   "matches": 100,
+   "profit_on": 4572.11,
+   "profit_off": 4612.97,
+   "profit_plain_stop": 4604.01,
+   "gain": -40.87,
+   "gain_plus_minus": 71.56,
+   "better_in": 50,
+   "worse_in": 49,
+   "worst_drawdown_pct": [
+    1.595,
+    1.424
+   ],
+   "mean_drawdown_pct": [
+    0.688,
+    0.693
+   ]
+  },
+  "nova_keep50": {
+   "matches": 100,
+   "profit_on": 4077.48,
+   "profit_off": 4014.78,
+   "profit_plain_stop": 4007.62,
+   "gain": 62.7,
+   "gain_plus_minus": 135.22,
+   "better_in": 56,
+   "worse_in": 44,
+   "worst_drawdown_pct": [
+    1.477,
+    1.487
+   ],
+   "mean_drawdown_pct": [
+    0.705,
+    0.731
+   ]
+  },
+  "nova_keep25": {
+   "matches": 100,
+   "profit_on": 3937.26,
+   "profit_off": 3736.45,
+   "profit_plain_stop": 3714.9,
+   "gain": 200.81,
+   "gain_plus_minus": 131.53,
+   "better_in": 58,
+   "worse_in": 42,
+   "worst_drawdown_pct": [
+    1.504,
+    1.445
+   ],
+   "mean_drawdown_pct": [
+    0.668,
+    0.755
+   ]
+  },
+  "nova_keep0": {
+   "matches": 100,
+   "profit_on": 3932.06,
+   "profit_off": 3625.21,
+   "profit_plain_stop": 3623.56,
+   "gain": 306.85,
+   "gain_plus_minus": 140.35,
+   "better_in": 63,
+   "worse_in": 37,
+   "worst_drawdown_pct": [
+    1.518,
+    1.473
+   ],
+   "mean_drawdown_pct": [
+    0.663,
+    0.755
+   ]
+  },
+  "nova_stop": {
+   "matches": 100,
+   "profit_on": 4605.51,
+   "profit_off": 4391.48,
+   "profit_plain_stop": 4381.89,
+   "gain": 214.03,
+   "gain_plus_minus": 116.67,
+   "better_in": 64,
+   "worse_in": 36,
+   "worst_drawdown_pct": [
+    1.6,
+    1.445
+   ],
+   "mean_drawdown_pct": [
+    0.672,
+    0.727
+   ]
+  }
+ }
+}
