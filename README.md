@@ -59,7 +59,7 @@ On the kit's own market the kit's example bot makes $459 on the same 200 matches
 - **Where it struggles.** If OIL stops reacting to news, the check halves the OIL size and that costs $473 a match. The OIL rule never needed the headline.
 - **A mark we missed.** We wanted false alarms in at most 15% of normal matches. The 200 matches above gave 24.0%, and 2,000 more gave 20.5%. They are short: a size was cut on 0.06% of MANGOES ticks and 0.25% of NOVA ticks. On the normal market the checks cost $18 a match.
 - **It is not instant.** The MANGOES check needs 80 ticks on average after the slide begins, the NOVA check 146.
-- **Use Python 3.9 to get these exact numbers.** From 3.12 on, `sum()` rounds differently and the kit's demo teams trade a little differently. We ran both: every mark was met on both.
+- **Use Python 3.9 to get these exact numbers.** From 3.12 on, `sum()` rounds differently and the kit's demo teams trade a little differently. We ran the rivals test on both, and it met its marks on both.
 - The three test markets are ours. They change one asset inside the kit's exchange (`scripts/markets.py`). The rivals are bots we tested against, not other teams' entries.
 
 ```sh
@@ -67,7 +67,7 @@ python3.9 scripts/rivals.py         # the first table, about two minutes
 python3.9 scripts/bench.py          # the second table, about 30 seconds
 python3.9 scripts/false_alarms.py   # false alarms over 2,000 normal matches
 python3.9 scripts/tune.py           # the first 78 versions tried on practice markets 1 to 60
-python3.9 scripts/tune_line.py      # the 30 tried for the OIL offer, on the same 60 markets
+python3.9 scripts/tune_line.py      # the last 6 of 30 tried for the OIL offer, on the same 60 markets
 python3.9 scripts/make_replay.py    # the data behind the page in site/
 python3.9 -m http.server 8000 --directory site
 ```
