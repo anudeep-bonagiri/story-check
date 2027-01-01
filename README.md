@@ -38,27 +38,28 @@ Each plan and its pass marks were committed before the run: [`docs/TEST_PLAN.md`
 
 | Rival | Ahead of it, before | Ahead of it, now | Mean profit now, ours and theirs |
 |---|---|---|---|
-| Our own bot, 2 cents inside | 21% | 71% | $6,069 and $5,683 |
-| Our own bot, 3 cents inside | 26% | 68% | $5,935 and $5,619 |
-| Our own bot, 4 cents inside | 29% | 59% | $5,802 and $5,597 |
-| A different bot, 3 cents inside | 23% | 60% | $6,135 and $5,896 |
+| Our own bot, 2 cents inside | 21% | 71% | $6,059 and $5,683 |
+| Our own bot, 3 cents inside | 26% | 66% | $5,926 and $5,614 |
+| Our own bot, 4 cents inside | 30% | 60% | $5,801 and $5,595 |
+| A different bot, 3 cents inside | 22% | 60% | $6,124 and $5,891 |
 
-With no rival in the match it costs $82: $6,696 against $6,778. With six strong bots in one match and no demo teams, ours moved from fifth to third. One that always offers 4 cents still made more, $4,768 to our $4,688.
+With no rival in the match it costs $83: $6,693 against $6,776. With six strong bots in one match and no demo teams, ours moved from fifth to third. One that always offers 4 cents still made more, $4,768 to our $4,688.
 
 **The live checks.** The same bot with its checks off and on, on 500 matches.
 
 | Market | Matches | Mean profit, off | Mean profit, on | Mean drop, off | Mean drop, on |
 |---|---|---|---|---|---|
-| The kit's own market | 200 | $6,699 | $6,683 | 0.67% | 0.67% |
-| Test market: MANGOES slides to $90 and stays | 100 | $4,487 | $4,932 | 1.00% | 0.67% |
-| Test market: NOVA stops trending | 100 | $3,774 | $4,083 | 0.78% | 0.69% |
-| Test market: OIL ignores its headlines | 100 | $6,840 | $6,381 | 0.54% | 0.53% |
+| The kit's own market | 200 | $6,710 | $6,692 | 0.67% | 0.67% |
+| Test market: MANGOES slides to $90 and stays | 100 | $4,462 | $4,949 | 1.01% | 0.67% |
+| Test market: NOVA stops trending | 100 | $3,732 | $4,088 | 0.79% | 0.70% |
+| Test market: OIL ignores its headlines | 100 | $6,853 | $6,380 | 0.54% | 0.53% |
 
-On the kit's own market the kit's example bot makes $461 on the same 200 matches.
+On the kit's own market the kit's example bot makes $459 on the same 200 matches.
 
-- **Where it struggles.** If OIL stops reacting to news, the check halves the OIL size and that costs $459 a match. The OIL rule never needed the headline.
-- **A mark we missed.** We wanted false alarms in at most 15% of normal matches. The 200 matches above gave 24.0%, and 2,000 more gave 20.5%. They are short: a size was cut on 0.06% of MANGOES ticks and 0.25% of NOVA ticks. On the normal market the checks cost $16 a match.
+- **Where it struggles.** If OIL stops reacting to news, the check halves the OIL size and that costs $473 a match. The OIL rule never needed the headline.
+- **A mark we missed.** We wanted false alarms in at most 15% of normal matches. The 200 matches above gave 24.0%, and 2,000 more gave 20.5%. They are short: a size was cut on 0.06% of MANGOES ticks and 0.25% of NOVA ticks. On the normal market the checks cost $18 a match.
 - **It is not instant.** The MANGOES check needs 80 ticks on average after the slide begins, the NOVA check 146.
+- **Use Python 3.9 to get these exact numbers.** From 3.12 on, `sum()` rounds differently and the kit's demo teams trade a little differently. We ran both: every mark was met on both.
 - The three test markets are ours. They change one asset inside the kit's exchange (`scripts/markets.py`). The rivals are bots we tested against, not other teams' entries.
 
 ```sh

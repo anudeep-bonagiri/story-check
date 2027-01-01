@@ -18,116 +18,116 @@
   "ours at 2 cents": {
    "before": {
     "matches": 400,
-    "ours": 5690.28,
-    "rival": 6305.01,
-    "gap": -614.73,
-    "gap_plus_minus": 72.95,
-    "share_ahead": 0.21,
+    "ours": 5701.02,
+    "rival": 6305.46,
+    "gap": -604.44,
+    "gap_plus_minus": 71.08,
+    "share_ahead": 0.2125,
     "ratio": [
-     0.1215,
-     0.1333
+     0.1217,
+     0.1336
     ],
     "mean_drawdown_pct": [
-     0.7,
-     0.686
+     0.698,
+     0.685
     ]
    },
    "now": {
     "matches": 400,
-    "ours": 6068.85,
-    "rival": 5682.98,
-    "gap": 385.87,
-    "gap_plus_minus": 69.57,
+    "ours": 6058.57,
+    "rival": 5683.14,
+    "gap": 375.43,
+    "gap_plus_minus": 68.41,
     "share_ahead": 0.7125,
     "ratio": [
-     0.1289,
-     0.1203
+     0.1285,
+     0.1206
     ],
     "mean_drawdown_pct": [
-     0.694,
-     0.708
+     0.695,
+     0.704
     ]
    }
   },
   "ours at 3 cents": {
    "before": {
     "matches": 400,
-    "ours": 5692.2,
-    "rival": 6169.95,
-    "gap": -477.75,
-    "gap_plus_minus": 73.11,
-    "share_ahead": 0.2625,
+    "ours": 5702.94,
+    "rival": 6170.46,
+    "gap": -467.52,
+    "gap_plus_minus": 71.25,
+    "share_ahead": 0.265,
     "ratio": [
-     0.1215,
-     0.1304
+     0.1217,
+     0.1307
     ],
     "mean_drawdown_pct": [
-     0.7,
-     0.693
+     0.698,
+     0.691
     ]
    },
    "now": {
     "matches": 400,
-    "ours": 5934.78,
-    "rival": 5618.67,
-    "gap": 316.1,
-    "gap_plus_minus": 71.41,
-    "share_ahead": 0.675,
+    "ours": 5926.31,
+    "rival": 5614.06,
+    "gap": 312.26,
+    "gap_plus_minus": 70.37,
+    "share_ahead": 0.665,
     "ratio": [
-     0.1259,
-     0.1192
+     0.1256,
+     0.1193
     ],
     "mean_drawdown_pct": [
-     0.704,
-     0.711
+     0.706,
+     0.71
     ]
    }
   },
   "ours at 4 cents": {
    "before": {
     "matches": 400,
-    "ours": 5692.18,
-    "rival": 6035.51,
-    "gap": -343.34,
-    "gap_plus_minus": 73.07,
-    "share_ahead": 0.2925,
+    "ours": 5702.92,
+    "rival": 6036.09,
+    "gap": -333.17,
+    "gap_plus_minus": 71.22,
+    "share_ahead": 0.305,
     "ratio": [
-     0.1215,
-     0.1275
+     0.1217,
+     0.1278
     ],
     "mean_drawdown_pct": [
-     0.7,
-     0.699
+     0.698,
+     0.698
     ]
    },
    "now": {
     "matches": 400,
-    "ours": 5801.96,
-    "rival": 5597.43,
-    "gap": 204.53,
-    "gap_plus_minus": 72.2,
-    "share_ahead": 0.59,
+    "ours": 5800.7,
+    "rival": 5594.68,
+    "gap": 206.01,
+    "gap_plus_minus": 72.48,
+    "share_ahead": 0.595,
     "ratio": [
-     0.123,
+     0.1232,
      0.1188
     ],
     "mean_drawdown_pct": [
      0.707,
-     0.713
+     0.712
     ]
    }
   },
   "another bot at 3 cents": {
    "before": {
     "matches": 400,
-    "ours": 5862.35,
-    "rival": 6405.85,
-    "gap": -543.49,
-    "gap_plus_minus": 77.56,
-    "share_ahead": 0.2325,
+    "ours": 5870.46,
+    "rival": 6395.97,
+    "gap": -525.51,
+    "gap_plus_minus": 75.6,
+    "share_ahead": 0.225,
     "ratio": [
-     0.1245,
-     0.1359
+     0.1248,
+     0.1358
     ],
     "mean_drawdown_pct": [
      0.698,
@@ -136,18 +136,18 @@
    },
    "now": {
     "matches": 400,
-    "ours": 6134.61,
-    "rival": 5895.57,
-    "gap": 239.04,
-    "gap_plus_minus": 79.59,
+    "ours": 6124.01,
+    "rival": 5890.67,
+    "gap": 233.34,
+    "gap_plus_minus": 81.35,
     "share_ahead": 0.595,
     "ratio": [
      0.1301,
-     0.1259
+     0.1255
     ],
     "mean_drawdown_pct": [
-     0.686,
-     0.693
+     0.689,
+     0.697
     ]
    }
   }
@@ -172,18 +172,18 @@
  },
  "alone": {
   "matches": 200,
-  "ours": 6695.74,
-  "rival": 6777.97,
-  "gap": -82.23,
-  "gap_plus_minus": 8.63,
+  "ours": 6693.1,
+  "rival": 6775.89,
+  "gap": -82.79,
+  "gap_plus_minus": 8.89,
   "share_ahead": 0.0,
   "ratio": [
-   0.1426,
+   0.1425,
    0.1443
   ],
   "mean_drawdown_pct": [
-   0.656,
-   0.652
+   0.652,
+   0.649
   ]
  },
  "marks": {

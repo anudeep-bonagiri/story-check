@@ -4,8 +4,8 @@
 
 Each version plays the four rivals of scripts/rivals.py in a shared match, and one match with no rival.
 The rule for picking: the largest of (smallest lead over any of the four rivals) minus (what the version
-gives up when there is no rival). It replaced a first rule, "ahead of every rival in 66% of matches",
-which no version met on these 60 markets. Writes docs/tuning_line.json.
+gives up when there is no rival). A first rule, the cheapest version that is ahead of every rival in 66%
+of matches, picks the same one. Writes docs/tuning_line.json.
 """
 import argparse
 import json

@@ -18,18 +18,18 @@
     "RANK": 1.0
    },
    "gap": {
-    "ours at 2 cents": 412.45,
-    "ours at 3 cents": 333.73,
-    "ours at 4 cents": 258.4,
-    "another bot at 3 cents": 349.65
+    "ours at 2 cents": 424.37,
+    "ours at 3 cents": 329.28,
+    "ours at 4 cents": 357.98,
+    "another bot at 3 cents": 325.79
    },
    "share_ahead": {
     "ours at 2 cents": 0.6833,
-    "ours at 3 cents": 0.6833,
-    "ours at 4 cents": 0.6167,
+    "ours at 3 cents": 0.6667,
+    "ours at 4 cents": 0.6667,
     "another bot at 3 cents": 0.6833
    },
-   "alone_cost": 188.82
+   "alone_cost": 185.93
   },
   {
    "change": {
@@ -38,18 +38,18 @@
     "RANK": 1.0
    },
    "gap": {
-    "ours at 2 cents": 432.2,
-    "ours at 3 cents": 386.36,
-    "ours at 4 cents": 302.12,
-    "another bot at 3 cents": 279.71
+    "ours at 2 cents": 407.33,
+    "ours at 3 cents": 349.04,
+    "ours at 4 cents": 329.29,
+    "another bot at 3 cents": 277.97
    },
    "share_ahead": {
-    "ours at 2 cents": 0.7167,
-    "ours at 3 cents": 0.7333,
-    "ours at 4 cents": 0.6833,
-    "another bot at 3 cents": 0.6333
+    "ours at 2 cents": 0.7,
+    "ours at 3 cents": 0.7167,
+    "ours at 4 cents": 0.7,
+    "another bot at 3 cents": 0.6667
    },
-   "alone_cost": 80.43
+   "alone_cost": 78.8
   },
   {
    "change": {
@@ -58,18 +58,18 @@
     "RANK": 1.0
    },
    "gap": {
-    "ours at 2 cents": 454.64,
-    "ours at 3 cents": 404.16,
-    "ours at 4 cents": 442.61,
-    "another bot at 3 cents": 354.33
+    "ours at 2 cents": 446.02,
+    "ours at 3 cents": 402.06,
+    "ours at 4 cents": 482.32,
+    "another bot at 3 cents": 325.36
    },
    "share_ahead": {
-    "ours at 2 cents": 0.75,
-    "ours at 3 cents": 0.7333,
-    "ours at 4 cents": 0.7,
-    "another bot at 3 cents": 0.65
+    "ours at 2 cents": 0.7667,
+    "ours at 3 cents": 0.7167,
+    "ours at 4 cents": 0.75,
+    "another bot at 3 cents": 0.6833
    },
-   "alone_cost": 201.76
+   "alone_cost": 202.23
   },
   {
    "change": {
@@ -78,18 +78,18 @@
     "RANK": 1.0
    },
    "gap": {
-    "ours at 2 cents": 371.84,
-    "ours at 3 cents": 379.15,
-    "ours at 4 cents": 320.26,
-    "another bot at 3 cents": 240.74
+    "ours at 2 cents": 388.71,
+    "ours at 3 cents": 398.83,
+    "ours at 4 cents": 316.67,
+    "another bot at 3 cents": 266.16
    },
    "share_ahead": {
-    "ours at 2 cents": 0.7167,
-    "ours at 3 cents": 0.6833,
-    "ours at 4 cents": 0.65,
-    "another bot at 3 cents": 0.7
+    "ours at 2 cents": 0.7,
+    "ours at 3 cents": 0.7167,
+    "ours at 4 cents": 0.6667,
+    "another bot at 3 cents": 0.7333
    },
-   "alone_cost": 101.93
+   "alone_cost": 99.24
   },
   {
    "change": {
@@ -98,18 +98,18 @@
     "RANK": 0.5
    },
    "gap": {
-    "ours at 2 cents": 414.62,
-    "ours at 3 cents": 379.0,
-    "ours at 4 cents": 145.67,
-    "another bot at 3 cents": 366.38
+    "ours at 2 cents": 387.74,
+    "ours at 3 cents": 369.81,
+    "ours at 4 cents": 148.48,
+    "another bot at 3 cents": 307.19
    },
    "share_ahead": {
-    "ours at 2 cents": 0.6833,
-    "ours at 3 cents": 0.6833,
+    "ours at 2 cents": 0.65,
+    "ours at 3 cents": 0.6667,
     "ours at 4 cents": 0.5833,
-    "another bot at 3 cents": 0.7167
+    "another bot at 3 cents": 0.6833
    },
-   "alone_cost": 143.74
+   "alone_cost": 136.53
   },
   {
    "change": {
@@ -118,18 +118,18 @@
     "RANK": 1.0
    },
    "gap": {
-    "ours at 2 cents": 510.57,
-    "ours at 3 cents": 380.02,
-    "ours at 4 cents": 243.97,
-    "another bot at 3 cents": 245.55
+    "ours at 2 cents": 510.09,
+    "ours at 3 cents": 367.21,
+    "ours at 4 cents": 236.14,
+    "another bot at 3 cents": 282.23
    },
    "share_ahead": {
-    "ours at 2 cents": 0.7,
-    "ours at 3 cents": 0.7167,
-    "ours at 4 cents": 0.6167,
-    "another bot at 3 cents": 0.6833
+    "ours at 2 cents": 0.6667,
+    "ours at 3 cents": 0.7,
+    "ours at 4 cents": 0.5833,
+    "another bot at 3 cents": 0.7167
    },
-   "alone_cost": 45.01
+   "alone_cost": 45.45
   }
  ]
 }
