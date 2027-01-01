@@ -18,9 +18,9 @@
     <svg id="chart" role="img" aria-label="Money made on mangoes by the same bot with its checks on and with them off"></svg>
 
     <div class="words" id="words">
-      <p class="name"><span>Story Check</span><a href="#results">Results</a></p>
-      <h1>One line keeps falling. Ours goes flat.</h1>
-      <p class="line">A trading bot that sells when its reason to hold stops being true.</p>
+      <p class="name"><span>Story Check</span><span class="links"><a href="#results">Results</a><a href="https://github.com/anudeep-bonagiri/story-check/blob/master/docs/report.pdf">Report</a><a href="https://github.com/anudeep-bonagiri/story-check">Code</a></span></p>
+      <h1>One line keeps falling. The other goes flat.</h1>
+      <p class="line">A QuantHacks trading bot that sells when its reason to hold stops being true.</p>
       <p class="label" data-testid="market-label" id="market-label"></p>
       <p class="label unit">Money made on mangoes</p>
       <p id="wait" class="wait" role="status" hidden>Loading the match.</p>
@@ -77,12 +77,19 @@
     </section>
 
     <section id="results" class="sec" hidden tabindex="-1">
-      <h2>500 matches it had never seen</h2>
       <p class="need">In August 1998 Long-Term Capital Management lost 44% betting that prices would come back together. Source: <a href="https://www.federalreservehistory.org/essays/ltcm-near-failure">Federal Reserve History</a>.</p>
-      <p class="small lead">Mean profit per match and the worst drop from the peak in any match, with the checks off and on.</p>
+      <h2>500 test matches</h2>
+      <p class="small lead">All played in the event's own starter kit, "the kit", against its 12 demo teams. Mean profit per match and the worst drop from the peak in any match, with the checks off and on.</p>
       <div class="table"><table id="bench"></table></div>
       <p class="small" id="fine"></p>
       <p class="small" id="source"></p>
+    </section>
+
+    <section id="big" class="sec" hidden>
+      <h2>Small slides are better held through</h2>
+      <p class="small lead">The checks sell when mangoes stop coming back to $100. That pays after a big slide and costs money after a small one.</p>
+      <div class="table"><table id="slides"></table></div>
+      <p class="small" id="bigfine"></p>
     </section>
 
     <section id="rivals" class="sec" hidden>

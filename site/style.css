@@ -18,7 +18,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .words { position: relative; z-index: 1; padding: 18px var(--pad) 0; pointer-events: none; }
 .words a { pointer-events: auto; }
 .name { display: flex; justify-content: space-between; font-weight: 600; font-size: 16px; }
-.name a { font-weight: 400; padding: 10px 0 10px 16px; margin: -10px 0; }
+.name a { font-weight: 400; padding: 10px 0 10px 16px; margin: -10px 0; display: inline-block; }
 h1 { font-weight: 500; font-size: clamp(33px, 8.7vw, 68px); line-height: 1.04; letter-spacing: -0.025em; margin: 18px 0 10px; max-width: 17em; text-wrap: balance; }
 .line { font-size: clamp(17px, 2.2vw, 21px); max-width: 30em; text-wrap: balance; }
 .label, .wait { font-size: 14px; color: var(--soft); margin-top: 8px; }
@@ -103,8 +103,14 @@ th, td { text-align: left; padding: 10px 14px 10px 0; border-top: 1.5px solid va
 @media (max-width: 520px) { table { font-size: 13px; } th, td { padding-right: 8px; } th { font-size: 12px !important; } }
 th { font-weight: 500; color: var(--soft); font-size: 14px; }
 .small { color: var(--soft); font-size: 15px; margin-top: 14px; }
-.need { margin: 0 0 18px; max-width: 34em; }
+@media (max-width: 520px) { #slides th, #slides td { padding-right: 5px; font-size: 12px; } }
+.good { color: var(--on); font-weight: 600; }
+#slides th:first-child, #slides td { white-space: nowrap; }
+.need { margin: 0 0 30px; max-width: 34em; }
 dt { font-weight: 600; margin-top: 12px; } dd { margin: 0; }
+
+/* Very narrow: one column, nothing wider than the screen. */
+@media (max-width: 340px) { .ends { grid-template-columns: 1fr; } .name { flex-wrap: wrap; } .walk li { grid-template-columns: 1fr; gap: 0; } .meter span { white-space: normal; } }
 
 @media (min-width: 760px) {
   :root { --g: 112px; --pad: 40px; }
@@ -115,6 +121,18 @@ dt { font-weight: 600; margin-top: 12px; } dd { margin: 0; }
   .tag .px, .tick { font-size: 14px; }
   .mark { font-size: 14px; }
   .bar { bottom: 34px; }
+}
+/* A turned phone: the chart comes first, so the words shrink to one line beside it. */
+@media (max-height: 480px) and (orientation: landscape) {
+  :root { --g: 52px; }
+  .scene { min-height: 340px; }
+  .words { padding-top: 10px; }
+  h1 { font-size: 22px; margin: 4px 0 2px; }
+  .line { display: none; }
+  .label, .wait { margin-top: 2px; font-size: 13px; }
+  .label.unit { display: none; }
+  .bar { bottom: 10px; }
+  .meter em { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fresh .handle i { animation: none; }
