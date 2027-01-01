@@ -1,6 +1,8 @@
 """Our bot in the same match as strong rivals, on markets nobody tuned on. Writes docs/rivals.json.
 
   python3.9 scripts/rivals.py [--workers 6]        about a minute with 8 workers
+  python3.9 scripts/rivals.py --trace 61001        one match against the different bot, tick by tick:
+                                                   what our bot believed about a rival in front. Writes docs/in_front.json.
 
 The plan and the pass marks were written first: docs/TEST_PLAN.md, "Rivals in the same match".
 Every match is played twice on the same seed: once with the bot as it was (OIL always one cent inside
@@ -61,6 +63,27 @@ def play(job):
     return out
 
 
+def trace(seed, path=os.path.join(ROOT, "docs", "in_front.json")):
+    """One match with the different bot in it. Each tick: our belief that a rival is in front, and our offer."""
+    players = roster((), 12)
+    players.update(us=load(NOW), rival=load(RIVALS["another bot at 3 cents"]))
+    game, read, rows = Match(players, seed, 1000), players["us"].__globals__["READ"], []
+    for t in range(1, game.length + 1):
+        game.step()
+        rows.append({"t": t, "in_front": read["OIL"].get("in_front"), "cents_inside": read["OIL"].get("inside"),
+                     "oil_held": game.accounts["us"].positions["OIL"]})
+    out = {"command": "python3.9 scripts/rivals.py --trace %d" % seed, "seed": seed,
+           "rival": "scripts/rival_bot.py, always 3 cents inside the OIL quote", "demo_teams": 12,
+           "profit": {"ours": (game.accounts["us"].equity - 10000000) / 100.0,
+                      "rival": (game.accounts["rival"].equity - 10000000) / 100.0}, "ticks": rows}
+    with open(path, "w") as f:
+        json.dump(out, f, separators=(",", ":"))
+    for t in (1, 50, 100, 200, 400, 700, 1000):
+        r = rows[t - 1]
+        print("tick %4d: a rival is in front with belief %s, our offer is %s cents inside" % (t, r["in_front"], r["cents_inside"]))
+    print("profit: ours $%.0f, the rival $%.0f. Every tick saved in docs/in_front.json" % (out["profit"]["ours"], out["profit"]["rival"]))
+
+
 def compare(us, them):
     """Our rows against the rival's on the same seeds."""
     gap = [a["profit"] - b["profit"] for a, b in zip(us, them)]
@@ -114,4 +137,6 @@ def main(seeds=SEEDS, path=os.path.join(ROOT, "docs", "rivals.json"), now=NOW, w
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--workers", type=int, default=6)
-    main(workers=p.parse_args().workers)
+    p.add_argument("--trace", type=int, metavar="SEED")
+    a = p.parse_args()
+    trace(a.trace) if a.trace else main(workers=a.workers)
