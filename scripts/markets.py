@@ -83,7 +83,7 @@ def play(job):
     bot.update(change, CHECKS_ON=on)
     me, start = game.accounts["bot"], broke_at(market, seed)
     watched = {"mangoes90": "MANGOES", "nova_flat": "NOVA", "oil_mute": "OIL"}.get(market)
-    moves, fired, cut, last = [], None, dict.fromkeys(bot["ASSETS"], 0), me.equity
+    moves, fired, out, cut, last = [], None, None, dict.fromkeys(bot["ASSETS"], 0), me.equity
     for t in range(1, game.length + 1):
         game.step()
         moves.append((me.equity - last) / 100.0)
@@ -93,13 +93,16 @@ def play(job):
                 cut[a] += 1
                 if a == watched and fired is None and t >= start:
                     fired = t - start
+        if watched and out is None and t >= start and bot["TRUST"][watched] <= 1 / 3.0 and not me.positions[watched]:
+            out = t - start                              # the check says none, and none is held
     row = next(r for r in game.standings() if r["name"] == "bot")
     if row["error"]:
         raise RuntimeError("seed %s %s: %s" % (seed, market, row["error"]))
     mean = sum(moves) / len(moves)
     std = math.sqrt(sum((m - mean) ** 2 for m in moves) / len(moves))
     return {"seed": seed, "profit": row["pnl"], "ratio": mean / std if std else 0.0, "drawdown": row["dd"],
-            "score": row["score"], "cut": cut, "fired": fired, "rejects": row["rejects"]}
+            "kit_ratio": me.metrics()[1], "score": row["score"], "cut": cut, "fired": fired, "out": out,
+            "rejects": row["rejects"]}
 
 
 def mean(rows, key):

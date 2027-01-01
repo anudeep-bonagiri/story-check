@@ -102,12 +102,15 @@
   "share_profitable": 0.795,
   "kit_score": 75.85
  },
+ "matches": 1000,
+ "rejects": 0,
  "batches": {
   "hold": {
    "source": "the starter kit's own market, untouched",
    "on": {
     "mean_profit": 6691.888800000002,
     "return_over_std": 0.1413,
+    "kit_ratio": 4.413,
     "worst_drawdown_pct": 1.727,
     "mean_drawdown_pct": 0.668,
     "share_profitable": 1.0,
@@ -117,12 +120,20 @@
    "off": {
     "mean_profit": 6710.016200000002,
     "return_over_std": 0.1416,
+    "kit_ratio": 4.423,
     "worst_drawdown_pct": 1.727,
     "mean_drawdown_pct": 0.668,
     "share_profitable": 1.0,
     "worst_profit": 2273.31,
     "kit_score": 99.63
    },
+   "gain": {
+    "mean": -18.13,
+    "plus_minus": 17.53,
+    "better_in": 14,
+    "worse_in": 32
+   },
+   "rejects": 0,
    "rows": [
     {
      "seed": 5001,
@@ -1537,6 +1548,7 @@
    "on": {
     "mean_profit": 4949.096000000001,
     "return_over_std": 0.1223,
+    "kit_ratio": 3.83,
     "worst_drawdown_pct": 1.124,
     "mean_drawdown_pct": 0.666,
     "share_profitable": 1.0,
@@ -1546,12 +1558,20 @@
    "off": {
     "mean_profit": 4462.349400000001,
     "return_over_std": 0.0834,
+    "kit_ratio": 2.626,
     "worst_drawdown_pct": 1.845,
     "mean_drawdown_pct": 1.012,
     "share_profitable": 1.0,
     "worst_profit": 803.36,
     "kit_score": 98.78
    },
+   "gain": {
+    "mean": 486.75,
+    "plus_minus": 70.93,
+    "better_in": 91,
+    "worse_in": 9
+   },
+   "rejects": 0,
    "rows": [
     {
      "seed": 6001,
@@ -2255,13 +2275,16 @@
     }
    ],
    "fired_in": 1.0,
-   "ticks_to_fire": 79.52
+   "ticks_to_fire": 79.52,
+   "out_in": 1.0,
+   "ticks_to_out": 93.36
   },
   "nova_flat": {
    "source": "test market we made: the kit's exchange, but NOVA moves do not carry on",
    "on": {
     "mean_profit": 4088.2081000000007,
     "return_over_std": 0.0951,
+    "kit_ratio": 2.991,
     "worst_drawdown_pct": 1.195,
     "mean_drawdown_pct": 0.701,
     "share_profitable": 1.0,
@@ -2271,12 +2294,20 @@
    "off": {
     "mean_profit": 3731.873300000001,
     "return_over_std": 0.0805,
+    "kit_ratio": 2.535,
     "worst_drawdown_pct": 1.502,
     "mean_drawdown_pct": 0.789,
     "share_profitable": 1.0,
     "worst_profit": 150.39,
     "kit_score": 99.38
    },
+   "gain": {
+    "mean": 356.33,
+    "plus_minus": 105.81,
+    "better_in": 73,
+    "worse_in": 27
+   },
+   "rejects": 0,
    "rows": [
     {
      "seed": 7001,
@@ -2980,13 +3011,16 @@
     }
    ],
    "fired_in": 1.0,
-   "ticks_to_fire": 146.14
+   "ticks_to_fire": 146.14,
+   "out_in": 1.0,
+   "ticks_to_out": 208.88
   },
   "oil_mute": {
    "source": "test market we made: the kit's exchange, but OIL does not react to its headlines",
    "on": {
     "mean_profit": 6379.873,
     "return_over_std": 0.1616,
+    "kit_ratio": 5.034,
     "worst_drawdown_pct": 0.93,
     "mean_drawdown_pct": 0.534,
     "share_profitable": 1.0,
@@ -2996,12 +3030,20 @@
    "off": {
     "mean_profit": 6852.659000000001,
     "return_over_std": 0.1674,
+    "kit_ratio": 5.209,
     "worst_drawdown_pct": 0.897,
     "mean_drawdown_pct": 0.538,
     "share_profitable": 1.0,
     "worst_profit": 3860.26,
     "kit_score": 99.62
    },
+   "gain": {
+    "mean": -472.79,
+    "plus_minus": 62.91,
+    "better_in": 6,
+    "worse_in": 94
+   },
+   "rejects": 0,
    "rows": [
     {
      "seed": 8001,
