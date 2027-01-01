@@ -187,6 +187,8 @@
       if (mode === 'drag' && navigator.vibrate) navigator.vibrate(12);
     }
     wasSplit = split;
+    // The label has just grown by two lines, so put it back above the green line. With motion off no later frame does it.
+    if (split) place(tagOn, fit(tagOn, gx + G.g * 0.5), gy - tagOn.offsetHeight - 12);
     const h = $('handle');
     h.setAttribute('aria-valuenow', t);
     h.setAttribute('aria-valuetext', `Mango price ${money(row.mid.MANGOES)} at tick ${t}. Checks on holds ${row.hold.MANGOES}, checks off holds ${other.hold.MANGOES}.`);
