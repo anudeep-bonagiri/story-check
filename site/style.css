@@ -59,6 +59,7 @@ h1 span { display: inline-block; }
 .handle svg { width: 22px; height: 22px; fill: none; stroke: var(--paper); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .handle:active, .dragging .handle { cursor: grabbing; }
 .dragging .handle i { transform: scale(1.18); }
+.playing .handle i { opacity: 0; }          /* until the lines part it would sit under the goat */
 .fresh .handle i { animation: nudge 2.6s cubic-bezier(.3, 0, .2, 1) 1.2s infinite; }
 @keyframes nudge { 0%, 62%, 100% { transform: translateX(0); } 76% { transform: translateX(-10px); } 88% { transform: translateX(2px); } }
 
@@ -76,6 +77,8 @@ button:active { transform: scale(.97); }
 .meter span { display: flex; justify-content: space-between; white-space: nowrap; }
 .meter b { font-weight: 600; }
 .meter i { display: block; height: 6px; background: var(--rule); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.meter i { position: relative; }
+.meter i::after { content: ''; position: absolute; left: 33.3%; top: 0; width: 2px; height: 100%; background: var(--ink); }  /* under this, it sells */
 .meter u { display: block; height: 100%; background: var(--on); transform-origin: left; }
 .meter em { display: block; font-style: normal; font-size: 13px; color: var(--soft); margin-top: 5px; white-space: nowrap; }
 
@@ -83,13 +86,16 @@ button:active { transform: scale(.97); }
 .grid { stroke: var(--rule); stroke-width: 1; }
 .grid.zero { stroke: var(--mid); stroke-width: 1.5; }
 .tick { font-size: 12px; fill: var(--soft); stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; }
-.label.unit { margin-top: 2px; }
+.label.unit { margin-top: 2px; color: var(--ink); font-weight: 600; }
 .breakline { stroke: var(--mid); stroke-width: 1.5; stroke-dasharray: 5 6; opacity: 0; transition: opacity .25s ease-out; }
 .touched .breakline { opacity: 1; }
 .l { fill: none; stroke-linejoin: round; stroke-linecap: round; stroke-width: 4; }
 .l.off { stroke-width: 1.75; }
 .l.off { stroke: var(--ink); }
 .l.on { stroke: var(--on); }
+/* On the first play the whole match is there, faint, so the two lines are seen apart from the first second. */
+.ghost { display: none; opacity: .2; }
+.first .ghost { display: block; }
 .kept { fill: var(--on); opacity: .16; }
 .dot { fill: var(--on); transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .22s cubic-bezier(.2, 1.4, .4, 1); }
 .split .dot { transform: scale(1); }
@@ -145,6 +151,7 @@ dt { font-weight: 600; margin-top: 12px; } dd { margin: 0; }
   /* One row, so a short laptop screen keeps its height for the chart. */
   .under { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 4px; }
   .under .pick, .under .label { margin: 0; }
+  .under .unit { flex-basis: 100%; }
   .bar { bottom: 34px; }
 }
 /* A turned phone: the chart comes first, so the words shrink to one line beside it. */

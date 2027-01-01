@@ -129,12 +129,15 @@
     const pad = W < 760 ? 6 : 40, labels = [];
     for (let m = Math.ceil(v.lo / step) * step; m <= v.hi; m += step) {
       svg.append(el('line', { class: m === 0 ? 'grid zero' : 'grid', x1: 0, x2: W, y1: y(m), y2: y(m) }));
-      const lab = el('text', { class: 'tick', x: pad, y: y(m) - 5 });
+      const lab = el('text', { class: 'tick', x: pad, y: m === 0 ? y(m) + 15 : y(m) - 5 });
       lab.textContent = m === 0 ? '$0' : made(m);
       labels.push(lab);
     }
     const bx = x(v.start - 1);
     if (v.slides) svg.append(el('line', { class: 'breakline', x1: bx, x2: bx, y1: top - 6, y2: bot + 40 }));
+    const ghost = el('g', { class: 'ghost' });
+    ghost.append(el('path', { class: 'l on', d: path(v.a, 0, v.n - 1) }), el('path', { class: 'l off', d: path(v.b, 0, v.n - 1) }));
+    svg.append(ghost);
     const group = el('g', { 'clip-path': 'url(#seen)' });
     // The money the checks kept: the gap between the two lines once they part.
     if (v.exit !== null) {
@@ -201,6 +204,7 @@
     $('limb').style.transform = `rotate(${lift}deg)`;
     scene.classList.toggle('touched', past);
     scene.classList.toggle('split', split);
+    scene.classList.toggle('playing', mode === 'auto' && !split && v.exit !== null);
     if (split && !wasSplit) {
       $('walk').hidden = false;
       drawClimb();
@@ -354,7 +358,7 @@
         cur = Math.min(to, cur + (to - from) * dt / ms);
         if (cur === v.exit) rest = PAUSE;
       }
-      if (cur >= v.n) { mode = 'rest'; target = cur; more = false; scene.classList.add('fresh'); }
+      if (cur >= v.n) { mode = 'rest'; target = cur; more = false; scene.classList.add('fresh'); scene.classList.remove('first', 'playing'); }
     } else {
       cur += (target - cur) * (1 - Math.exp(-dt / (mode === 'drag' ? 85 : 130)));
       if (Math.abs(target - cur) < 0.05) { cur = target; more = mode === 'drag'; }
@@ -363,7 +367,7 @@
     if (more || raf) kick();
   }
 
-  function touched() { scene.classList.remove('fresh'); }
+  function touched() { scene.classList.remove('fresh', 'playing'); }
   function auto() {
     touched();
     if (still) { mode = 'rest'; target = cur = cur >= v.n ? 1 : v.n; render(); return; }
@@ -450,6 +454,7 @@
     drawClimb();
     drawSlides();
     $('walk').hidden = !still;
+    scene.classList.add('first');
     play();
   }
 
@@ -457,6 +462,7 @@
   const matches = {};
   let asked = '90';
   function choose(key) {
+    scene.classList.remove('first');
     asked = key;
     const got = matches[key] || (matches[key] = fetch(new URL(`replay-${key}.json`, HERE)).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(ready));
     got.then((m) => { if (asked !== key) return; v = m; name(key); play(); })
@@ -482,6 +488,6 @@
   first.catch((e) => { console.error(e); v = null; failed(); });
   $('main').addEventListener('click', () => {
     if (!settled) { $('wait').hidden = false; return; }
-    if (v && mode !== 'auto') auto();
+    if (v && mode !== 'auto') { scene.classList.remove('first'); auto(); }
   });
 })();

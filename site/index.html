@@ -29,8 +29,8 @@
     <div class="words" id="words">
       <p class="name"><span>Story Check</span><span class="links"><a href="#results">Results</a><a href="https://github.com/anudeep-bonagiri/story-check/blob/master/docs/report.pdf">Report</a><a href="https://github.com/anudeep-bonagiri/story-check">Code</a></span></p>
       <h1><span>Mangoes stopped coming back.</span> <span>One bot noticed, and sold.</span></h1>
-      <p class="line">A QuantHacks bot that sells when its reason to hold stops being true.</p>
-      <div class="under"><div class="pick" id="pick" role="group" aria-label="Choose a recorded match" hidden><span>Slide to</span><button type="button" data-match="90" aria-pressed="true"><span>$90</span></button><button type="button" data-match="97" aria-pressed="false"><span>$97</span></button><button type="button" data-match="none" aria-pressed="false"><span>No slide</span></button></div>
+      <p class="line">This QuantHacks bot holds because the price returns to $100. When that stops, it sells.</p>
+      <div class="under"><div class="pick" id="pick" role="group" aria-label="Choose a recorded match" hidden><span>Price slides to</span><button type="button" data-match="90" aria-pressed="true"><span>$90</span></button><button type="button" data-match="97" aria-pressed="false"><span>$97</span></button><button type="button" data-match="none" aria-pressed="false"><span>No slide</span></button></div>
       <p class="label" data-testid="market-label" id="market-label"></p>
       <p class="label unit" id="unit" role="status">Money made on mangoes</p></div>
       <p id="wait" class="wait" role="status" hidden>Loading the match.</p>
@@ -61,7 +61,7 @@
 
     <div class="bar" id="bar">
       <button data-testid="main" id="main" type="button">Replay</button>
-      <div class="meter" id="meter" hidden><span>Trust in the story <b data-testid="trust-mangoes" id="trust">100%</b></span><i><u id="trustbar"></u></i><em>Under 33%, it sells</em></div>
+      <div class="meter" id="meter" hidden><span>Trust <b data-testid="trust-mangoes" id="trust">100%</b></span><i><u id="trustbar"></u></i><em>Under 33%, it sells</em></div>
     </div>
   </section>
 
