@@ -1,5 +1,6 @@
 """Try values for the bot's numbers on practice markets 1 to 60, one number at a time.
-MANGOES_PULL is not here: it is measured by scripts/measure_stories.py.
+MANGOES_PULL is not here: it is measured by scripts/measure_stories.py. The OIL step is held still here.
+How it moves when a rival is in the match is set by scripts/tune_line.py.
 
   python3.9 scripts/tune.py [--workers 6]
 
@@ -30,7 +31,7 @@ def main():
     now, tried = {}, []
     with multiprocessing.Pool(workers) as pool:
         def score(change):
-            rows = pool.map(play, [("hold", s, True, change) for s in SEEDS], chunksize=2)
+            rows = pool.map(play, [("hold", s, True, dict(change, LEARN_STEP=False)) for s in SEEDS], chunksize=2)
             out = {"change": dict(change), "mean_profit": round(mean(rows, "profit"), 2),
                    "return_over_std": round(mean(rows, "ratio"), 4),
                    "worst_drawdown_pct": round(max(r["drawdown"] for r in rows), 3),

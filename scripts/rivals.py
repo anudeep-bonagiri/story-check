@@ -34,6 +34,8 @@ def load(entry):
     with open(path, "rb") as f:
         exec(compile(f.read(), path, "exec"), mod.__dict__)
     mod.__dict__.update(change)
+    if "reset" in mod.__dict__:
+        mod.reset()                      # the bot's memory starts from the changed numbers
     return mod.trade
 
 

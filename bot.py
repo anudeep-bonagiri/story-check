@@ -13,6 +13,8 @@ and beside each rule runs one live check: is the story still true in this market
            rule:  the jump is over before a bot can act, so do not chase it. Earn the spread with
                   patient orders inside the quote and a small holding.
            check: do big moves and headlines still come together?
+           line:  is our order still first in line? When it fills too rarely, a rival is offering
+                  more, so offer a cent more than that rival.
 
 Each check gives a trust reading from 0 to 1. Trust sets the size: full, half, or none (OIL: half).
 A brake halves every size while the account is BRAKE_DROP below its peak.
@@ -47,7 +49,7 @@ MANGOES_CROSS = 0.02     # expected dollars per tick above which it pays the spr
 NOVA_KEEP = 0.62         # how much of the trend reading carries over to the next tick
 NOVA_CROSS = 0.1         # the same as MANGOES_CROSS, for NOVA
 OIL_CAP = 40             # most units of OIL to hold
-OIL_STEP = 0.01          # dollars inside the quote for a patient order
+OIL_STEP = 0.01          # dollars inside the quote for a patient order, to begin with
 
 # The checks. Round numbers, picked from four settings on practice markets for few false alarms.
 WATCH = 40               # ticks of promised climb the MANGOES check adds up
@@ -56,6 +58,14 @@ NOVA_MEMORY = 120.0      # ticks the NOVA check remembers
 NOVA_FULL = 0.3          # NOVA trust is 1 when this share of the trend shows up in the next move
 JUMP = 5.0               # a move this many normal swings wide is a jump, not noise
 BRAKE_DROP = 0.02        # account fall from its peak that halves every size
+
+# Is our OIL order first in line? It fills on this share of ticks (scripts/measure_fills.py, practice markets).
+LEARN_STEP = True        # False = OIL_STEP all match long
+FILLS = {"first": 0.57, "tied": 0.47, "behind": 0.37}
+RIVAL_AT = range(0, 9)   # cents inside the quote the best rival may stand at. 0 = nobody is there
+ALONE = 0.8              # belief at the start that nobody is there
+RETHINK = 0.005          # share of the belief that goes back to the start each tick: rivals change too
+RANK = 1.0               # prizes go by rank, so a dollar a rival earns counts against us
 
 NAMES = {"MANGOES": ("mango",), "NOVA": ("nova", "token"), "OIL": ("oil", "crude", "barrel", "opec")}
 UP_WORDS = ("delay", "squeeze", "disrupt", "outage", "shortage", "strike", "sanction", "attack",
@@ -68,6 +78,11 @@ READ = {}                # the numbers behind it, for the tick log and the page
 S = {}                   # everything the bot remembers
 
 
+def _start(r):
+    """Belief before any fill: nobody there, or a rival, each extra cent half as likely as the one before."""
+    return ALONE if r == 0 else (1.0 - ALONE) * 0.5 ** r / (1.0 - 0.5 ** (len(RIVAL_AT) - 1))
+
+
 def reset():
     """Forget everything, as the kit does by loading the file again for each match."""
     S.clear()
@@ -78,6 +93,8 @@ def reset():
         "short": [],                                    # MANGOES: promised climb minus real climb
         "trend": 0.0, "agree": 0.2, "weight": 0.4,      # NOVA: starts out believing the page
         "news": 1.0,                                    # OIL
+        "rival": [_start(r) for r in RIVAL_AT],         # OIL: belief about where the best rival stands
+        "sent": None,                                   # OIL: (cents inside, holding) of the last patient order
     })
     for a in ASSETS:
         TRUST[a] = 1.0
@@ -221,6 +238,40 @@ def lean_order(asset, lean, cross, held, cap, bid, ask):
     return Sell(asset, held - want, round(max(0.01, bid - 2 * (ask - bid)) if urgent else ask - 0.01, 2))
 
 
+def _fill_share(cents, rival):
+    return FILLS["first" if cents > rival else "tied" if cents == rival else "behind"]
+
+
+def live_step(held, half):
+    """How many cents inside the quote to offer for OIL, read from our own fills.
+
+    Whoever offers a cent more is served first, and the bot cannot see the other orders. It sees one
+    thing: did the last order change our holding? An order that is first in line fills more often than
+    one that is behind. That moves the belief about where the best rival stands (Bayes' rule). The
+    offer is the one that should put us furthest ahead of that rival, and never one that earns nothing."""
+    if S["sent"]:
+        cents, before = S["sent"]
+        odds = []
+        for r, belief in zip(RIVAL_AT, S["rival"]):
+            share = _fill_share(cents, r)
+            odds.append(belief * (share if held != before else 1.0 - share))
+        total = sum(odds)
+        S["rival"] = [(1 - RETHINK) * o / total + RETHINK * _start(r) for r, o in zip(RIVAL_AT, odds)]
+        S["sent"] = None                                 # one order, one reading
+
+    def worth(cents):
+        return half - cents / 100.0 - FEE                # dollars a unit earns at this offer
+
+    def lead(cents):
+        return sum(belief * (_fill_share(cents, r) * worth(cents)
+                             - (RANK * _fill_share(r, cents) * max(0.0, worth(r)) if r else 0.0))
+                   for r, belief in zip(RIVAL_AT, S["rival"]))
+    offers = [c for c in range(1, len(RIVAL_AT) + 1) if c == 1 or worth(c) > 0]
+    best = max(offers, key=lead)
+    READ["OIL"].update(inside=best, in_front=round(sum(b for r, b in zip(RIVAL_AT, S["rival"]) if r >= best), 3))
+    return best
+
+
 def patient_order(asset, step, held, cap, bid, ask):
     """OIL: one resting order inside the quote, on the side with more room to fill."""
     if held > cap:
@@ -285,7 +336,8 @@ def decide(state):
         held, (bid, ask) = view["hold"][a], view["quotes"][a]
         size = brake * (size_from(a, TRUST[a]) if CHECKS_ON else 1.0)
         if a == "OIL":
-            order = patient_order(a, OIL_STEP, held, int(OIL_CAP * size), bid, ask)
+            cents = live_step(held, (ask - bid) / 2.0) if LEARN_STEP else 100 * OIL_STEP
+            order = patient_order(a, cents / 100.0, held, int(OIL_CAP * size), bid, ask)
         else:
             cross = MANGOES_CROSS if a == "MANGOES" else NOVA_CROSS
             order = lean_order(a, lean, cross, held, int(LIMIT * size), bid, ask)
@@ -298,6 +350,8 @@ def decide(state):
             room = LIMIT - held if order.side == "buy" else held
             if 1 <= order.quantity <= room:
                 orders.append(Buy(a, order.quantity, price) if order.side == "buy" else Sell(a, order.quantity, price))
+                if a == "OIL" and bid < price < ask:
+                    S["sent"] = (cents, held)            # a patient order: the next holding says if it filled
     S["orders"] = list(orders)
     return orders
 

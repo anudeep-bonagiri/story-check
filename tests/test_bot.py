@@ -67,6 +67,68 @@ class Rules(unittest.TestCase):
         self.assertIsNone(bot.about("OIL", ["Record harvest fills mango warehouses"]))
 
 
+class FirstInLine(unittest.TestCase):
+    """OIL: is our order still first in line? Read from fills alone."""
+    def setUp(self):
+        bot.reset()
+        bot.CHECKS_ON = True
+
+    def offers(self, filled, ticks=300, half=0.15):
+        """Cents inside the quote on each tick, when `filled(tick)` says if the last order filled."""
+        out, held = [], 0
+        for t in range(1, ticks + 1):
+            if t > 1 and filled(t):
+                held = 20 if held != 20 else 21
+            out.append(bot.live_step(held, half))
+            bot.S["sent"] = (out[-1], held)
+        return out
+
+    def test_stays_one_cent_inside_when_it_fills_as_often_as_a_first_order(self):
+        out = self.offers(lambda t: t % 7 < 4)           # 57% of ticks
+        self.assertGreater(out.count(1) / len(out), 0.9)
+
+    def test_offers_more_when_it_is_outbid(self):
+        out = self.offers(lambda t: t % 8 < 3)           # 37% of ticks, whatever it offers
+        self.assertEqual(out[0], 1)
+        self.assertGreater(max(out[:100]), 1)
+
+    def test_passes_a_rival_at_two_cents_and_stays_there(self):
+        last = [1]
+
+        def filled(t):
+            return t % 7 < 4 if last[0] > 2 else t % 8 < 3
+        held, out = 0, []
+        for t in range(1, 301):
+            if t > 1 and filled(t):
+                held = 20 if held != 20 else 21
+            last[0] = bot.live_step(held, 0.15)
+            bot.S["sent"] = (last[0], held)
+            out.append(last[0])
+        self.assertGreater(sum(c > 2 for c in out[100:]), 150)
+
+    def test_never_offers_a_price_that_earns_nothing(self):
+        for half in (0.15, 0.06, 0.03, 0.01):
+            bot.reset()
+            for cents in self.offers(lambda t: False, half=half):
+                self.assertTrue(cents == 1 or half - cents / 100.0 - bot.FEE > 0)
+
+    def test_no_order_is_no_reading(self):
+        bot.trade(state(1))
+        self.assertEqual(bot.S["sent"][1], 0)
+        before = list(bot.S["rival"])
+        bot.S["sent"] = None
+        bot.trade(state(2))
+        self.assertEqual(bot.S["rival"], before)
+
+    def test_switched_off_it_is_one_cent_all_match(self):
+        bot.LEARN_STEP = False
+        try:
+            for t in range(1, 80):
+                self.assertEqual(order(bot.trade(state(t)), "OIL").price, 249.86)
+        finally:
+            bot.LEARN_STEP = True
+
+
 class Checks(unittest.TestCase):
     def setUp(self):
         bot.reset()

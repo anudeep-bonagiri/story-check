@@ -11,8 +11,9 @@ import os
 
 from markets import KIT, ROOT, SOURCE, match, mean, play
 
-SEEDS = {"hold": range(1001, 1201), "mangoes90": range(2001, 2101),
-         "nova_flat": range(3001, 3101), "oil_mute": range(4001, 4101)}
+SEEDS = {"hold": range(5001, 5201), "mangoes90": range(6001, 6101),
+         "nova_flat": range(7001, 7101), "oil_mute": range(8001, 8101)}
+# 1001 to 4100 were used for the bot before it learned its OIL step. Those results are in git, commit 58d44e0.
 WATCHED = {"mangoes90": "MANGOES", "nova_flat": "NOVA", "oil_mute": "OIL"}
 
 
@@ -39,6 +40,8 @@ def main():
     workers = p.parse_args().workers
     with open(os.path.join(ROOT, "docs", "tuning.json")) as f:
         tuning = json.load(f)
+    with open(os.path.join(ROOT, "docs", "tuning_line.json")) as f:
+        line = json.load(f)
     import bot
     batches = {}
     with multiprocessing.Pool(workers) as pool:
@@ -59,13 +62,14 @@ def main():
                 b["ticks_to_fire"] = sum(fired) / float(len(fired)) if fired else None
             batches[name] = b
         base = pool.map(starter, SEEDS["hold"], chunksize=4)
-    out = {"command": "python3.9 scripts/bench.py", "versions_tried": tuning["versions_tried"],
+    out = {"command": "python3.9 scripts/bench.py", "versions_tried": tuning["versions_tried"] + line["versions_tried"],
            "tuned": {"MANGOES": {"pull": bot.MANGOES_PULL, "cross": bot.MANGOES_CROSS},
                      "NOVA": {"keep": bot.NOVA_KEEP, "cross": bot.NOVA_CROSS},
                      "OIL": {"cap": bot.OIL_CAP, "step": bot.OIL_STEP}},
            "check_settings": {"watch": bot.WATCH, "doubt": bot.DOUBT, "broken": bot.BROKEN,
                               "nova_memory": bot.NOVA_MEMORY, "nova_full": bot.NOVA_FULL, "jump": bot.JUMP,
                               "brake_drop": bot.BRAKE_DROP},
+           "line_settings": {"fills": bot.FILLS, "alone": bot.ALONE, "rethink": bot.RETHINK, "rank": bot.RANK},
            "tuning_seeds": tuning["seeds"],
            "starter_bot": {"mean_profit": mean(base, "profit"), "mean_drawdown_pct": round(mean(base, "drawdown"), 3),
                            "share_profitable": sum(r["profit"] > 0 for r in base) / float(len(base)),
