@@ -5,7 +5,7 @@
 
 --market hold runs the kit's own command, untouched:
     python3.9 quanthacks.py backtest BOT --seeds SEED --output FILE
-The other three are test markets we made. They run the same exchange through scripts/markets.py.
+The other three are test markets I made. They run the same exchange through scripts/markets.py.
 
 The kit is looked for in $KIT_DIR, or ./kit. `python3.9 scripts/get_kit.py` fetches it.
 With no kit this prints one line and stops. It never falls back to made-up prices.

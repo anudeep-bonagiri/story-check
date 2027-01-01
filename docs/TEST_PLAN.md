@@ -130,6 +130,28 @@ Written and committed before `scripts/how_big.py` was run.
 
 **No pass mark.** This measures a limit, it does not pick a bot. The bot's rules are not changed after it. Every row gets published, the bad ones too, next to the $10 result.
 
+## What came out (Python 3.9, 2026-12-31)
+
+`python3.9 scripts/how_big.py`, one run, saved in `docs/how_big.json`. The plan is commit 03f2b7a.
+
+| Market | No checks | Plain stop | Live checks | Checks add |
+|---|---|---|---|---|
+| MANGOES slides to $97 | $5,427 | $4,565 | $4,518 | -$909 +/- 99 |
+| $95 | $4,990 | $4,420 | $4,543 | -$447 +/- 111 |
+| $94 | $4,752 | $4,358 | $4,748 | -$5 +/- 85 |
+| $93 | $4,637 | $4,428 | $4,768 | +$131 +/- 78 |
+| $92 | $4,478 | $4,565 | $4,822 | +$344 +/- 75 |
+| $90 | $4,291 | $4,672 | $4,804 | +$513 +/- 67 |
+| $88 | $4,071 | $4,691 | $4,791 | +$720 +/- 68 |
+| NOVA keeps 75% of its trend | $4,613 | $4,604 | $4,572 | -$41 +/- 72 |
+| NOVA keeps 50% | $4,015 | $4,008 | $4,077 | +$63 +/- 135 |
+| NOVA keeps 25% | $3,736 | $3,715 | $3,937 | +$201 +/- 132 |
+| NOVA keeps none | $3,625 | $3,624 | $3,932 | +$307 +/- 140 |
+| NOVA loses its trend mid-match | $4,391 | $4,382 | $4,606 | +$214 +/- 117 |
+| The kit's own market | $6,567 | $6,566 | $6,541 | -$25 +/- 24 |
+
+The mango check breaks even at a slide of about $6. Above that it pays, and below it costs up to $909 a match. It beats the plain stop on every slide but the smallest, $97, where both lose to holding. On the normal market the plain stop is $25 a match better. For NOVA the gain is clear only when a quarter of the trend or less is left. When the trend ends mid-match the checks add $214, less than the $328 in the bench table, where it is missing from the start.
+
 # Rivals it was not tuned on
 
 Written and committed before `scripts/new_rivals.py` was run.
@@ -143,3 +165,16 @@ Written and committed before `scripts/new_rivals.py` was run.
 **Markets.** The kit's own, new seeds: 64001 to 64200 for each rival, 65001 to 65200 with no rival.
 
 **Mark.** Learning is worth keeping if, against the four new rivals, it finishes ahead in at least half of the matches against each one, and more often than the fixed 5 cents on average over the four. If it misses, that is published and the write-up stops saying that learning is what does it.
+
+## What came out (Python 3.9, 2026-12-31)
+
+`python3.9 scripts/new_rivals.py`, one run, saved in `docs/new_rivals.json`. The plan is commit 03f2b7a.
+
+| New rival | Ahead of it, fixed 5 cents | Ahead of it, learning |
+|---|---|---|
+| This bot's rules, 5 cents inside | 49% | 61% |
+| This bot's rules, 6 cents inside | 31% | 58% |
+| This bot's rules, 8 cents inside | 44% | 61% |
+| A different bot, 6 cents inside | 28% | 53% |
+
+**Met.** Learning is ahead in at least half of the matches against each new rival, and in 58% on average against 38% for the fixed offer. Against the four rivals it was tuned on, the fixed 5 cents is ahead in 70% and learning in 66%, so those four alone do not show that learning is needed. With no rival, the fixed offer makes $456 a match less than learning does.

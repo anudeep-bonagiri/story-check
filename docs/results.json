@@ -1544,7 +1544,7 @@
    }
   },
   "mangoes90": {
-   "source": "test market we made: the kit's exchange, but MANGOES slides to $90 and stays",
+   "source": "test market I made: the kit's exchange, but MANGOES slides to $90 and stays",
    "on": {
     "mean_profit": 4966.927199999999,
     "return_over_std": 0.1232,
@@ -2280,7 +2280,7 @@
    "ticks_to_out": 93.35
   },
   "nova_flat": {
-   "source": "test market we made: the kit's exchange, but NOVA moves do not carry on",
+   "source": "test market I made: the kit's exchange, but NOVA moves do not carry on",
    "on": {
     "mean_profit": 4059.757900000001,
     "return_over_std": 0.0948,
@@ -3016,7 +3016,7 @@
    "ticks_to_out": 208.88
   },
   "oil_mute": {
-   "source": "test market we made: the kit's exchange, but OIL does not react to its headlines",
+   "source": "test market I made: the kit's exchange, but OIL does not react to its headlines",
    "on": {
     "mean_profit": 6379.726599999999,
     "return_over_std": 0.1616,

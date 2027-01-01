@@ -12,7 +12,7 @@ import urllib.request
 import zipfile
 
 URL = "https://qh-arena-b29c9b1d14360a52.pages.dev/QuantHacks.zip"
-TESTED = "b009bf2ff29f5cb7c618b55b24f7f81fea58f150f00fadc3a6ce07ec2b4ac101"     # the copy we tested, 2026-12-31
+TESTED = "b009bf2ff29f5cb7c618b55b24f7f81fea58f150f00fadc3a6ce07ec2b4ac101"     # the copy I tested, 2026-12-31
 KIT = os.path.abspath(os.environ.get("KIT_DIR") or
                       os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kit"))
 
@@ -27,7 +27,7 @@ def main():
     except OSError as e:
         sys.exit("Could not fetch %s (%s). Download it from https://quanthacks.devpost.com and unzip it into kit/." % (URL, e))
     if hashlib.sha256(data).hexdigest() != TESTED:
-        print("Note: the event has changed its kit since we tested. Results may differ from the README.")
+        print("Note: the event has changed its kit since I tested. Results may differ from the README.")
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         for name in z.namelist():
             inside = name.split("/", 1)[1] if "/" in name else ""       # drop the outer QuantHacks/ folder

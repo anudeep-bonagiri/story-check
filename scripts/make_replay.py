@@ -41,7 +41,7 @@ def main():
     calm = [r["seed"] for r in rows if quiet(r["seed"])]
     seed = seed or calm[0]
     from markets import broke_at
-    out = {"label": "Recorded match, test market we made: MANGOES slides to $90 and stays", "market": "mangoes90", "seed": seed,
+    out = {"label": "Recorded match, test market I made: MANGOES slides to $90 and stays", "market": "mangoes90", "seed": seed,
            "broke_at": broke_at("mangoes90", seed), "source": None,
            "picked": "%d of the %d test matches had no mango headline once the slide began. This is the one where the checks "
                      "helped less." % (len(calm), len(rows))}
@@ -67,6 +67,15 @@ def main():
                      "before": [min(d["before"]["share_ahead"] for d in duels), max(d["before"]["share_ahead"] for d in duels)],
                      "now": [min(d["now"]["share_ahead"] for d in duels), max(d["now"]["share_ahead"] for d in duels)],
                      "alone_cost": -rivals["alone"]["gap"]}
+    with open(os.path.join(ROOT, "docs", "new_rivals.json")) as f:
+        fresh = [d for d in json.load(f)["duel"].values() if not d["tuned_against"]]
+    for key, label in (("new_learns", "learns"), ("new_fixed", "fixed 5 cents")):
+        shares = [d[label]["share_ahead"] for d in fresh]
+        out["rivals"][key] = [min(shares), max(shares)]
+    with open(os.path.join(ROOT, "docs", "how_big.json")) as f:
+        big = json.load(f)["markets"]
+    out["slides"] = [{"to": int(k[7:]), "gain": x["gain"], "plus_minus": x["gain_plus_minus"], "matches": x["matches"]}
+                     for k, x in big.items() if k.startswith("mangoes")]
     os.makedirs(os.path.join(ROOT, "site"), exist_ok=True)
     with open(os.path.join(ROOT, "site", "replay.json"), "w") as f:
         json.dump(out, f, separators=(",", ":"))
