@@ -17,6 +17,7 @@ and beside each rule runs one live check: is the story still true in this market
                   more, so offer a cent more than that rival.
 
 Each check gives a trust reading from 0 to 1. Trust sets the size: full, half, or none (OIL: half).
+After a check has said none, the bot buys that asset back only when trust is above two thirds again.
 A brake halves every size while the account is BRAKE_DROP below its peak.
 
 Python 3.9, standard library only. Memory between ticks lives in module globals, which the kit
@@ -42,6 +43,7 @@ LOW, HIGH = 0.01, 1000000.0   # the kit takes no order outside these prices, so 
 SETTLE = 3               # ticks in a row a new price level must hold before it replaces the remembered one
 FEE = 0.01               # dollars per unit, each way
 CHECKS_ON = True         # False = same rules, trust is still read but never changes a size
+WAIT_BACK = True         # False = buy back as soon as trust allows any size (scripts/buy_back.py compares the two)
 
 # Two numbers per asset, set on practice markets 1 to 60 (scripts/tune.py). The test markets are others.
 MANGOES_PULL = 0.044     # share of the gap to $100 that closes per tick (measured)
@@ -92,6 +94,7 @@ def reset():
         "swing": {"MANGOES": 0.003, "NOVA": 0.005, "OIL": 0.0022},   # normal move per tick, then live
         "short": [],                                    # MANGOES: promised climb minus real climb
         "trend": 0.0, "agree": 0.2, "weight": 0.4,      # NOVA: starts out believing the page
+        "out": set(),                                   # MANGOES, NOVA: a check said none and trust is not back yet
         "news": 1.0,                                    # OIL
         "rival": [_start(r) for r in RIVAL_AT],         # OIL: belief about where the best rival stands
         "sent": None,                                   # OIL: (cents inside, holding) of the last patient order
@@ -217,12 +220,30 @@ def oil(mid, move, headline):
 # ---------- from trust to one order ----------
 
 def size_from(asset, trust):
-    """Full, half or none. Steps, so a reading that wobbles does not trade back and forth.
+    """Full, half or none: three sizes, so a small change in trust is not a small trade every tick.
 
     MANGOES and NOVA bet on their story, so a broken story means none. OIL only earns the spread and
-    never bets on the headline. Its story says how risky holding is, so a broken one means half."""
+    never bets on the headline. Its story says how risky holding is, so a broken one means half.
+
+    A reading that sits near a line can still cross it more than once. For the line that matters most,
+    none, wait_back() stops the bot buying straight back."""
     size = 1.0 if trust > 2 / 3.0 else 0.5 if trust > 1 / 3.0 else 0.0
     return max(size, 0.5) if asset == "OIL" else size
+
+
+def wait_back(asset, trust, size):
+    """After a check has said none, stay at none until trust is above two thirds again.
+
+    Without this a reading that wobbles around one third sells out, buys half back and sells it again,
+    paying the spread each time. OIL never goes to none, so it is never held out."""
+    if size == 0.0:
+        S["out"].add(asset)
+    elif asset in S["out"]:
+        if trust > 2 / 3.0:
+            S["out"].discard(asset)
+        elif WAIT_BACK:
+            return 0.0
+    return size
 
 
 def lean_order(asset, lean, cross, held, cap, bid, ask):
@@ -334,7 +355,7 @@ def decide(state):
         if a not in view["hold"]:
             continue                                     # never trade a holding we cannot see
         held, (bid, ask) = view["hold"][a], view["quotes"][a]
-        size = brake * (size_from(a, TRUST[a]) if CHECKS_ON else 1.0)
+        size = brake * (wait_back(a, TRUST[a], size_from(a, TRUST[a])) if CHECKS_ON else 1.0)
         if a == "OIL":
             cents = live_step(held, (ask - bid) / 2.0) if LEARN_STEP else 100 * OIL_STEP
             order = patient_order(a, cents / 100.0, held, int(OIL_CAP * size), bid, ask)

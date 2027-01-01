@@ -179,6 +179,22 @@ class Checks(unittest.TestCase):
         bot.trade(state(2, oil=264, news=["Shipping delays squeeze crude exports"]))
         self.assertEqual(bot.TRUST["OIL"], 1.0)
 
+    def test_after_none_it_waits_for_two_thirds_before_buying_back(self):
+        self.assertEqual(bot.wait_back("MANGOES", 0.5, 0.5), 0.5)      # never sold out: half is half
+        self.assertEqual(bot.wait_back("MANGOES", 0.27, 0.0), 0.0)     # the check says none
+        self.assertEqual(bot.wait_back("MANGOES", 0.34, 0.5), 0.0)     # a little trust back: still none
+        self.assertEqual(bot.wait_back("NOVA", 0.34, 0.5), 0.5)        # one asset does not hold out another
+        self.assertEqual(bot.wait_back("MANGOES", 0.7, 1.0), 1.0)      # above two thirds: back in
+        self.assertEqual(bot.wait_back("MANGOES", 0.5, 0.5), 0.5)      # and half is half again
+
+    def test_with_the_wait_off_it_buys_back_at_once(self):
+        bot.WAIT_BACK = False
+        try:
+            bot.wait_back("MANGOES", 0.27, 0.0)
+            self.assertEqual(bot.wait_back("MANGOES", 0.34, 0.5), 0.5)
+        finally:
+            bot.WAIT_BACK = True
+
     def test_brake_halves_sizes_after_a_fall(self):
         bot.trade(state(1, cash=100000.0))
         o = order(bot.trade(state(2, mango=96, cash=97000.0)), "MANGOES")

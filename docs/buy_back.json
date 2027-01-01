@@ -1,0 +1,52 @@
+{
+ "command": "python3.9 scripts/buy_back.py",
+ "batches": {
+  "hold": {
+   "matches": 200,
+   "first_seed": 21001,
+   "profit_with_rule": 6931.58,
+   "profit_without": 6931.87,
+   "gain": -0.29,
+   "gain_plus_minus": 0.6,
+   "better_in": 1,
+   "worse_in": 1,
+   "mean_drawdown_pct": [
+    0.658,
+    0.658
+   ]
+  },
+  "mangoes90": {
+   "matches": 100,
+   "first_seed": 22001,
+   "profit_with_rule": 5001.11,
+   "profit_without": 4950.0,
+   "gain": 51.11,
+   "gain_plus_minus": 45.37,
+   "better_in": 39,
+   "worse_in": 22,
+   "mean_drawdown_pct": [
+    0.717,
+    0.722
+   ]
+  },
+  "nova_flat": {
+   "matches": 100,
+   "first_seed": 23001,
+   "profit_with_rule": 4038.05,
+   "profit_without": 3995.73,
+   "gain": 42.32,
+   "gain_plus_minus": 74.73,
+   "better_in": 49,
+   "worse_in": 47,
+   "mean_drawdown_pct": [
+    0.678,
+    0.678
+   ]
+  }
+ },
+ "marks": {
+  "1. both broken markets: at least as much profit with the rule, and more on at least one": true,
+  "2. both broken markets: mean drop at most 0.01 points larger": true,
+  "3. the kit's own market: the rule costs at most $20 a match": true
+ }
+}
