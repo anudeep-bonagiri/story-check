@@ -72,7 +72,7 @@ The plan says `python3.9`, so the run on 3.9 is the one that counts, whatever it
 
 | Mark | Result |
 |---|---|
-| 1. ahead of each of four rivals, on average and in at least half of 400 matches | **Met.** 71%, 66%, 60% and 60% of matches, by $375, $312, $206 and $233 a match (+/- 68 to 81). The earlier bot on the same matches: 21%, 26%, 30% and 22% |
+| 1. ahead of each of four rivals, on average and in at least half of 400 matches | **Met.** 71%, 66%, 60% and 60% of matches, by $375, $312, $206 and $233 a match (+/- 68 to 81). The earlier bot on the same matches: 21%, 26%, 31% and 22% |
 | 2. at most $200 less with no rival, drop at most 0.05 points larger | **Met.** $83 less ($6,693 against $6,776), drop 0.652% against 0.649% |
 | 3. the live checks still do their job | **Met.** hold: $6,692 on, $6,710 off. MANGOES: $4,949 against $4,462, mean drop 0.67% against 1.01%. NOVA: $4,088 against $3,732, mean drop 0.70% against 0.79% |
 
