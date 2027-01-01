@@ -20,6 +20,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .name { display: flex; justify-content: space-between; font-weight: 600; font-size: 16px; }
 .name a { font-weight: 400; padding: 10px 0 10px 16px; margin: -10px 0; display: inline-block; }
 h1 { font-weight: 500; font-size: clamp(33px, 8.7vw, 68px); line-height: 1.04; letter-spacing: -0.025em; margin: 18px 0 10px; max-width: 17em; text-wrap: balance; }
+h1 span { display: inline-block; }
 .line { font-size: clamp(17px, 2.2vw, 21px); max-width: 30em; text-wrap: balance; }
 .label, .wait { font-size: 14px; color: var(--soft); margin-top: 8px; }
 .error { font-weight: 600; margin-top: 14px; max-width: 28em; }
@@ -36,6 +37,9 @@ h1 { font-weight: 500; font-size: clamp(33px, 8.7vw, 68px); line-height: 1.04; l
 #limb { transform-origin: 150px 148px; transition: transform .16s ease-out; }
 #pupil { transition: transform .2s ease-out; }
 .split #pupil { transform: translate(1px, 4px); }
+/* Once it has sold, Ledge steps off the sale point and onto the flat line. */
+.goat svg { transition: transform .4s cubic-bezier(.3, 0, .2, 1); }
+.split .goat svg { transform: translateX(calc(var(--g) * .62)); }
 
 .tag { font-size: 14px; line-height: 1.3; white-space: nowrap; }
 .tag p { background: var(--paper); width: max-content; padding: 0 5px; border-radius: 4px; }
@@ -56,11 +60,18 @@ h1 { font-weight: 500; font-size: clamp(33px, 8.7vw, 68px); line-height: 1.04; l
 .handle:active, .dragging .handle { cursor: grabbing; }
 .dragging .handle i { transform: scale(1.18); }
 .fresh .handle i { animation: nudge 2.6s cubic-bezier(.3, 0, .2, 1) 1.2s infinite; }
-@keyframes nudge { 0%, 62%, 100% { transform: translateY(0); } 76% { transform: translateY(-10px); } 88% { transform: translateY(2px); } }
+@keyframes nudge { 0%, 62%, 100% { transform: translateX(0); } 76% { transform: translateX(-10px); } 88% { transform: translateX(2px); } }
 
 .bar { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: max(22px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 18px; }
 button { font: inherit; font-weight: 600; min-height: 54px; padding: 0 24px; border: 0; border-radius: 10px; background: var(--ink); color: var(--paper); cursor: pointer; white-space: nowrap; transition: transform .12s ease-out; }
 button:active { transform: scale(.97); }
+/* Which recorded match plays. Small on purpose: the button below is the main one. */
+.pick { display: flex; align-items: center; gap: 2px; margin: 8px 0 -4px; font-size: 14px; pointer-events: auto; width: max-content; }
+.pick span { margin-right: 6px; }
+.pick button { min-height: 44px; min-width: 44px; padding: 0 4px; background: none; color: var(--ink); font-size: 14px; font-weight: 500; }
+.pick b, .pick i { font: inherit; }
+.pick button span { margin: 0; display: block; padding: 4px 10px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--mid); }
+.pick button[aria-pressed=true] span { background: var(--ink); color: var(--paper); box-shadow: none; }
 .meter { flex: 1; min-width: 0; max-width: 260px; font-size: 14px; }
 .meter span { display: flex; justify-content: space-between; white-space: nowrap; }
 .meter b { font-weight: 600; }
@@ -88,6 +99,18 @@ button:active { transform: scale(.97); }
 .sec { padding-top: 44px; }
 h2, summary { font-weight: 500; font-size: 26px; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 14px; text-wrap: balance; }
 summary { cursor: pointer; }
+h3 { font-weight: 600; font-size: 17px; line-height: 1.3; margin: 30px 0 10px; }
+details summary { font-size: 15px; font-weight: 600; letter-spacing: 0; margin: 12px 0 8px; }
+.say { font-size: 19px; line-height: 1.4; margin-top: 18px; text-wrap: pretty; }
+.plot { display: block; width: 100%; height: auto; overflow: visible; }
+.plot text { font-size: 14px; fill: var(--soft); stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; }
+.plot .ink { fill: var(--ink); font-weight: 600; }
+.plot .real { fill: none; stroke: var(--ink); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+.plot .ours { fill: none; stroke: var(--on); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.plot .plan { fill: none; stroke: var(--mid); stroke-width: 2.5; stroke-dasharray: 7 6; stroke-linejoin: round; }
+.plot .gap { fill: none; stroke: var(--on); stroke-width: 3; }
+.plot .short { fill: var(--on); opacity: .14; }
+.plot .pin { stroke: var(--paper); stroke-width: 2; }
 .walk { list-style: none; padding: 0; margin: 0; }
 .walk li { display: grid; grid-template-columns: 104px 1fr; gap: 8px; padding: 11px 0; border-top: 1.5px solid var(--rule); }
 .walk span, .ends span { color: var(--soft); font-size: 15px; }
@@ -103,10 +126,9 @@ th, td { text-align: left; padding: 10px 14px 10px 0; border-top: 1.5px solid va
 @media (max-width: 520px) { table { font-size: 13px; } th, td { padding-right: 8px; } th { font-size: 12px !important; } }
 th { font-weight: 500; color: var(--soft); font-size: 14px; }
 .small { color: var(--soft); font-size: 15px; margin-top: 14px; }
-@media (max-width: 520px) { #slides th, #slides td { padding-right: 5px; font-size: 12px; } }
+@media (max-width: 520px) { #slidetable th, #slidetable td { padding-right: 5px; font-size: 12px; } }
 .good { color: var(--on); font-weight: 600; }
-#slides th:first-child, #slides td { white-space: nowrap; }
-.need { margin: 0 0 30px; max-width: 34em; }
+#slidetable td { white-space: nowrap; }
 dt { font-weight: 600; margin-top: 12px; } dd { margin: 0; }
 
 /* Very narrow: one column, nothing wider than the screen. */
@@ -120,6 +142,9 @@ dt { font-weight: 600; margin-top: 12px; } dd { margin: 0; }
   .tag { font-size: 16px; }
   .tag .px, .tick { font-size: 14px; }
   .mark { font-size: 14px; }
+  /* One row, so a short laptop screen keeps its height for the chart. */
+  .under { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 4px; }
+  .under .pick, .under .label { margin: 0; }
   .bar { bottom: 34px; }
 }
 /* A turned phone: the chart comes first, so the words shrink to one line beside it. */
@@ -130,13 +155,13 @@ dt { font-weight: 600; margin-top: 12px; } dd { margin: 0; }
   h1 { font-size: 22px; margin: 4px 0 2px; }
   .line { display: none; }
   .label, .wait { margin-top: 2px; font-size: 13px; }
-  .label.unit { display: none; }
+  .label.unit, .pick { display: none; }
   .bar { bottom: 10px; }
   .meter em { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fresh .handle i { animation: none; }
-  #limb, #pupil, .dot, button, .handle i { transition: none; }
+  #limb, #pupil, .dot, button, .handle i, .goat svg { transition: none; }
 }
 /* phone: one thing to look at. The order is one scroll down anyway. */
 @media (max-width: 520px) { .meter em { display: none; } .tag.off .px { padding-bottom: 8px; } }

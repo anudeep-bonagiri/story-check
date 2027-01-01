@@ -10,12 +10,12 @@
 <meta name="description" content="Watch one bot sell its mangoes when the pull back to $100 stops coming, while the same bot without its checks holds all the way down to $90.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Story Check: a trading bot that sells when its reason to hold stops being true">
-<meta property="og:description" content="The same bot twice on one market. Mangoes slide to $90. The one that checks its reason sells, the other holds all the way down.">
+<meta property="og:description" content="The same bot twice on one market. Mangoes slide to $90. The one that checks its reason sells, the other keeps holding.">
 <meta property="og:url" content="https://anudeepb.tech/hackathon/quanthacks">
 <meta property="og:image" content="https://anudeepb.tech/hackathon/quanthacks/link-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Two lines start together. The green one goes flat with a goat standing on it, the black one keeps falling. Story Check.">
+<meta property="og:image:alt" content="Two lines start together. The green one goes flat with a goat standing on it, the black one falls away below. Story Check.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="ledge.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,10 +28,11 @@
 
     <div class="words" id="words">
       <p class="name"><span>Story Check</span><span class="links"><a href="#results">Results</a><a href="https://github.com/anudeep-bonagiri/story-check/blob/master/docs/report.pdf">Report</a><a href="https://github.com/anudeep-bonagiri/story-check">Code</a></span></p>
-      <h1>One line keeps falling. The other goes flat.</h1>
-      <p class="line">A QuantHacks trading bot that sells when its reason to hold stops being true.</p>
+      <h1><span>Mangoes stopped coming back.</span> <span>One bot noticed, and sold.</span></h1>
+      <p class="line">A QuantHacks bot that sells when its reason to hold stops being true.</p>
+      <div class="under"><div class="pick" id="pick" role="group" aria-label="Choose a recorded match" hidden><span>Slide to</span><button type="button" data-match="90" aria-pressed="true"><span>$90</span></button><button type="button" data-match="97" aria-pressed="false"><span>$97</span></button><button type="button" data-match="none" aria-pressed="false"><span>No slide</span></button></div>
       <p class="label" data-testid="market-label" id="market-label"></p>
-      <p class="label unit">Money made on mangoes</p>
+      <p class="label unit" id="unit" role="status">Money made on mangoes</p></div>
       <p id="wait" class="wait" role="status" hidden>Loading the match.</p>
       <p id="error" data-testid="error" class="error" role="alert" hidden></p>
     </div>
@@ -49,7 +50,7 @@
         <p class="out"><a href="#walk" id="see" hidden>See the order</a></p>
       </div>
 
-      <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Place in the match. Drag down to go forward, up to go back." aria-orientation="vertical"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.5 L12 4.5 L17 9.5 M7 14.5 L12 19.5 L17 14.5"/></svg></i></div>
+      <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Place in the match. Drag right to go forward, left to go back." aria-orientation="horizontal"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7 L4.5 12 L9.5 17 M14.5 7 L19.5 12 L14.5 17"/></svg></i></div>
       <div class="tag off" id="tag-off">
         <p><span>Checks off</span> <b id="made-off"></b></p>
         <p class="px">Mangoes <b id="price"></b></p>
@@ -66,7 +67,10 @@
 
   <div class="below">
     <section id="walk" class="sec" hidden tabindex="-1">
-      <h2>The order that got it out</h2>
+      <h2>It counted on a climb. The price fell.</h2>
+      <p class="small lead" id="climbsay"></p>
+      <svg id="climb" class="plot" role="img"></svg>
+      <h3>The order that got it out</h3>
       <ol class="walk">
         <li><span>Tick</span><b data-testid="walk-tick" id="walk-tick"></b></li>
         <li><span>Quote</span><b data-testid="walk-quote" id="walk-quote"></b></li>
@@ -85,9 +89,25 @@
       <p class="small" id="picked"></p>
     </section>
 
+    <section class="sec">
+      <h2>Three markets, three checks</h2>
+      <p class="small lead">QuantHacks gives each market a story. Believing one for too long is how Long-Term Capital Management lost 44% in August 1998, betting that prices would come back together (<a href="https://www.federalreservehistory.org/essays/ltcm-near-failure">Federal Reserve History</a>).</p>
+      <dl>
+        <dt>MANGOES</dt><dd>Story: it drifts back to $100. Check: did the promised climb arrive over the last 40 ticks?</dd>
+        <dt>NOVA</dt><dd>Story: moves carry on. Check: does the next move still agree with the forecast?</dd>
+        <dt>OIL</dt><dd>Story: news moves it at once. Check: do big moves and headlines still come together?</dd>
+      </dl>
+    </section>
+
     <section id="results" class="sec" hidden tabindex="-1">
-      <p class="need">In August 1998 Long-Term Capital Management lost 44% betting that prices would come back together. Source: <a href="https://www.federalreservehistory.org/essays/ltcm-near-failure">Federal Reserve History</a>.</p>
-      <h2>500 test matches</h2>
+      <h2>What it makes on the event's own market</h2>
+      <div class="ends">
+        <div><span>Story Check, average profit a match</span><b id="lead-on"></b></div>
+        <div><span>The event's example bot</span><b id="lead-starter"></b></div>
+      </div>
+      <p class="small" id="lead-say"></p>
+      <p class="say" id="insure"></p>
+      <h3>500 test matches</h3>
       <p class="small lead">All played in the event's own starter kit, "the kit", against its 12 demo teams. Mean profit per match and the worst drop from the peak in any match, with the checks off and on.</p>
       <div class="table"><table id="bench"></table></div>
       <p class="small" id="fine"></p>
@@ -95,10 +115,11 @@
     </section>
 
     <section id="big" class="sec" hidden>
-      <h2>Small slides are better held through</h2>
-      <p class="small lead">The checks sell when mangoes stop coming back to $100. That pays after a big slide and costs money after a small one.</p>
-      <div class="table"><table id="slides"></table></div>
+      <h2>Under a $6 slide, holding is better</h2>
+      <p class="small lead">This is the market it handles worst. The check pays after a big slide. After a small one it keeps selling on a dip and buying back higher.</p>
+      <svg id="slides" class="plot" role="img"></svg>
       <p class="small" id="bigfine"></p>
+      <details><summary>The numbers behind the lines</summary><div class="table"><table id="slidetable"></table></div></details>
     </section>
 
     <section id="rivals" class="sec" hidden>
@@ -110,17 +131,7 @@
       <p class="small" id="duel"></p>
     </section>
 
-    <section class="sec how">
-      <details>
-        <summary>Three stories, three checks</summary>
-        <dl>
-          <dt>MANGOES</dt><dd>Story: it drifts back to $100. Check: did the promised climb arrive over the last 40 ticks?</dd>
-          <dt>NOVA</dt><dd>Story: moves carry on. Check: does the next move still agree with the forecast?</dd>
-          <dt>OIL</dt><dd>Story: news moves it at once. Check: do big moves and headlines still come together?</dd>
-        </dl>
-      </details>
-      <p class="small">Ledge the goat tests each foothold before it puts weight on it. Switzer typeface by Indian Type Foundry.</p>
-    </section>
+    <p class="sec small foot">Made by <a href="https://github.com/anudeep-bonagiri">Anudeep Bonagiri</a> for QuantHacks. Every match is simulated, with no real money. Ledge the goat tests each foothold before it puts weight on it. Switzer typeface by Indian Type Foundry.</p>
   </div>
 </main>
 <script src="app.js"></script>

@@ -1,5 +1,6 @@
 // Plays site/replay.json: one recorded test market, the same bot twice. Every number on the page comes
-// from that file. The handle does not invent a price: pulling it down moves forward through the recording.
+// from that file. replay-97.json and replay-none.json are two more recorded matches, fetched when asked for.
+// The handle does not invent a price: it moves forward and back through the recording.
 (function () {
   const $ = (id) => document.getElementById(id);
   const money = (x) => (x < 0 ? '-$' : '$') + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -9,7 +10,7 @@
   const NS = 'http://www.w3.org/2000/svg';
   const scene = $('scene');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let v = null;
+  let v = null, main = null;                         // the match on screen, and the one the page opens with
 
   // Money made on mangoes alone: cash out, cash in, and what is still held at today's price.
   function mangoMoney(ticks) {
@@ -46,8 +47,7 @@
   // Everything the page will read, checked before anything is drawn. A file with a piece missing
   // gets the same plain sentence as a file that never came.
   function need(ok, what) { if (!ok) throw new Error('replay.json: ' + what); }
-  function checkData(d) {
-    need(d && typeof d === 'object', 'not an object');
+  function checkMatch(d) {
     need(typeof d.label === 'string' && typeof d.picked === 'string' && isNum(d.broke_at), 'label, picked or broke_at');
     for (const side of ['on', 'off']) {
       const ticks = d[side] && d[side].ticks;
@@ -58,6 +58,12 @@
       }
     }
     need(d.on.ticks.length === d.off.ticks.length, 'on and off are different lengths');
+  }
+  function checkData(d) {
+    need(d && typeof d === 'object', 'not an object');
+    checkMatch(d);
+    need(Array.isArray(d.climb) && d.climb.length > 2 && d.climb.every((c) => Array.isArray(c) && c.length === 3 && c.every(isNum)), 'climb');
+    need(d.starter_bot && isNum(d.starter_bot.mean_profit) && d.bench && d.bench.hold && d.bench.hold.on && isNum(d.bench.hold.on.share_profitable), 'starter_bot');
     need(d.bench && typeof d.bench === 'object', 'bench');
     for (const k in NAMES) {
       const b = d.bench[k];
@@ -65,32 +71,37 @@
     }
     const r = d.rivals;
     need(r && [r.now, r.before, r.new_learns, r.new_fixed].every((x) => Array.isArray(x) && x.length === 2 && x.every(isNum)) && isNum(r.matches) && isNum(r.rivals) && isNum(r.alone_cost), 'rivals');
-    need(Array.isArray(d.slides) && d.slides.length > 1 && d.slides.every((x) => x && isNum(x.to) && isNum(x.gain) && isNum(x.plus_minus) && isNum(x.matches)), 'slides');
+    need(Array.isArray(d.slides) && d.slides.length > 1 && d.slides.every((x) => x && ['to', 'gain', 'plus_minus', 'matches', 'on', 'off', 'stop'].every((k) => isNum(x[k]))), 'slides');
     const f = d.false_alarms;
     need(f && isNum(f.rate) && isNum(f.matches) && ['MANGOES', 'NOVA'].every((a) => f.by_asset && f.share_of_ticks_cut && f.by_asset[a] > 0 && isNum(f.share_of_ticks_cut[a])), 'false_alarms');
   }
 
   function prepare(d) {
     checkData(d);
-    const on = d.on.ticks, off = d.off.ticks, n = on.length, exit = exitTick(on);
-    const a = mangoMoney(on), b = mangoMoney(off);
-    need(exit !== null && d.broke_at >= 1 && d.broke_at < exit && exit < n, 'a sell-out after the slide begins');
+    const m = ready(d), on = d.on.ticks, exit = m.exit;
+    need(exit !== null && m.start < exit && exit < m.n, 'a sell-out after the slide begins');
     const order = on.find((r) => r.t === exit - 1);
     const sell = order && Array.isArray(order.orders) && order.orders.find((o) => o.asset === 'MANGOES');
     const q = order && order.quote && order.quote.MANGOES, read = order && order.read && order.read.MANGOES;
     need(sell && isNum(sell.qty) && isNum(sell.price) && Array.isArray(q) && isNum(q[0]) && isNum(q[1]) &&
       read && isNum(read.short) && isNum(read.behind), 'the order that sold the last MANGOES');
-    // How far the checks-off line has fallen by each tick after the slide begins. The handle's height
-    // is looked up in this, so pulling down always moves forward and letting up moves back.
-    const start = d.broke_at, env = new Array(n);
-    let low = Infinity, lowAt = start, bottom = null;
-    for (let t = start; t <= n; t++) {
-      if (b[t - 1] < low) { low = b[t - 1]; lowAt = t; }
-      env[t] = low;
-      if (bottom === null && off[t - 1].mid.MANGOES <= 90.5) bottom = t;
-    }
-    return { d, on, off, n, exit, a, b, start, env, lowAt, bottom: bottom === null ? lowAt : Math.min(bottom, lowAt), row: order, sell,
-      lo: Math.min(...a, ...b, 0), hi: Math.max(...a, ...b, 0) };
+    return Object.assign(m, { row: order, sell, legs: [[m.start, 1200], [exit, 4200], [m.n, 2400]] });
+  }
+
+  // Any recorded match, the two extra ones too. legs = how long the replay takes to reach each tick: the part
+  // that matters, from the start of the slide to the sale, is the slow one.
+  function ready(d) {
+    checkMatch(d);
+    const on = d.on.ticks, off = d.off.ticks, n = on.length, a = mangoMoney(on), b = mangoMoney(off), start = d.broke_at, slides = start > 1;
+    need(start >= 1 && start < n, 'broke_at');
+    const left = exitTick(on), exit = d.market === 'mangoes90' ? left : null;
+    // How far the checks-off line has fallen by each tick after the slide begins. Pulling the handle down
+    // looks the tick up in this, so down always moves forward and up moves back.
+    const env = new Array(n);
+    let low = Infinity, lowAt = start;
+    for (let t = start; t <= n; t++) { if (b[t - 1] < low) { low = b[t - 1]; lowAt = t; } env[t] = low; }
+    return { d, on, off, n, exit, a, b, start, slides, env, lowAt, lo: Math.min(...a, ...b, 0), hi: Math.max(...a, ...b, 0),
+      legs: slides ? [[start, 1200], [n, 6000]] : [[n, 4500]] };
   }
 
   // ---- drawing -------------------------------------------------------------------------------
@@ -123,21 +134,23 @@
       labels.push(lab);
     }
     const bx = x(v.start - 1);
-    svg.append(el('line', { class: 'breakline', x1: bx, x2: bx, y1: top - 6, y2: bot + 40 }));
+    if (v.slides) svg.append(el('line', { class: 'breakline', x1: bx, x2: bx, y1: top - 6, y2: bot + 40 }));
     const group = el('g', { 'clip-path': 'url(#seen)' });
     // The money the checks kept: the gap between the two lines once they part.
-    let wedge = path(v.a, v.exit - 1, v.n - 1);
-    for (let i = v.n - 1; i >= v.exit - 1; i--) wedge += 'L' + x(i).toFixed(1) + ' ' + y(v.b[i]).toFixed(1);
-    group.append(el('path', { class: 'kept', d: wedge + 'Z' }));
+    if (v.exit !== null) {
+      let wedge = path(v.a, v.exit - 1, v.n - 1);
+      for (let i = v.n - 1; i >= v.exit - 1; i--) wedge += 'L' + x(i).toFixed(1) + ' ' + y(v.b[i]).toFixed(1);
+      group.append(el('path', { class: 'kept', d: wedge + 'Z' }));
+    }
     // Until the check fires the two bots are the same bot, so the thin checks-off line runs inside the green one.
     group.append(el('path', { class: 'l on', 'data-testid': 'line-on', d: path(v.a, 0, v.n - 1) }));
     group.append(el('path', { class: 'l off', 'data-testid': 'line-off', d: path(v.b, 0, v.n - 1) }));
     svg.append(group);
     svg.append(...labels);
-    svg.append(el('circle', { class: 'dot', cx: x(v.exit - 1), cy: y(v.a[v.exit - 1]), r: W < 760 ? 8 : 10 }));
+    if (v.exit !== null) svg.append(el('circle', { class: 'dot', cx: x(v.exit - 1), cy: y(v.a[v.exit - 1]), r: W < 760 ? 8 : 10 }));
     parts = { rect };
     const br = $('broke');
-    br.textContent = 'The slide begins';
+    br.textContent = v.slides ? 'The slide begins' : '';
     place(br, bx - br.offsetWidth - 8 >= 8 ? bx - br.offsetWidth - 8 : bx + 8, bot + 24);
     shown = -1;
     render();
@@ -153,20 +166,27 @@
     const hx = G.x(c - 1), offY = G.y(at(v.b, c));
     parts.rect.setAttribute('width', (hx + 10).toFixed(1));
     place($('handle'), hx, offY);
-    const t = Math.round(c), row = v.on[t - 1], other = v.off[t - 1], split = t >= v.exit;
+    const t = Math.round(c), row = v.on[t - 1], other = v.off[t - 1], split = v.exit !== null && t >= v.exit;
     // The goat walks the head of the Story Check line and stops where the bot sold out.
     const gc = split ? v.exit : c, gx = G.x(gc - 1), gy = G.y(at(v.a, gc));
     place($('goat'), gx - G.g * 0.575, gy - G.g * 0.808 - 2);
-    const tagOn = $('tag-on');
-    // Labels sit to the right of the line's head, where nothing is drawn yet, until the edge is in the way.
-    const fit = (e, x0) => Math.max(8, Math.min(G.W - e.offsetWidth - 8, x0));
-    if (split) place(tagOn, fit(tagOn, gx + G.g * 0.5), gy - tagOn.offsetHeight - 12);
-    else place(tagOn, fit(tagOn, gx + G.g * 0.44), gy - G.g * 0.66);
-    const tagOff = $('tag-off'), room = hx + 26 + tagOff.offsetWidth + 8 <= G.W;
-    place(tagOff, room ? hx + 26 : G.W - tagOff.offsetWidth - 8, room && !(split && offY - gy < 70) ? offY - (split ? 14 : 6) : offY + 22);
+    const tags = () => {
+      const tagOn = $('tag-on');
+      // Labels sit to the right of the line's head, where nothing is drawn yet, until the edge is in the way.
+      const fit = (e, x0) => Math.max(8, Math.min(G.W - e.offsetWidth - 8, x0));
+      const over = !split && offY < gy - 30;              // the bot without checks is ahead: its label goes above its line
+      if (split) place(tagOn, fit(tagOn, gx + G.g * 1.06), gy - tagOn.offsetHeight - 12);
+      else if (over) place(tagOn, fit(tagOn, gx + G.g * 0.44), gy + 12);
+      // No room to the right of the goat: the label goes to its left, not over its head.
+      else place(tagOn, gx + G.g * 0.44 + tagOn.offsetWidth + 8 <= G.W ? gx + G.g * 0.44 : Math.max(8, gx - G.g * 0.42 - tagOn.offsetWidth), gy - G.g * 0.66);
+      const tagOff = $('tag-off'), room = hx + 26 + tagOff.offsetWidth + 8 <= G.W;
+      if (over && !room) place(tagOff, G.W - tagOff.offsetWidth - 8, offY - tagOff.offsetHeight - 22); else
+      place(tagOff, room ? hx + 26 : G.W - tagOff.offsetWidth - 8, room && !(split && offY - gy < 70) ? offY - (split ? 14 : 6) : offY + 22);
+    };
+    tags();
     if (t === shown) return;
     shown = t;
-    const trust = row.trust.MANGOES, past = t > v.start;
+    const trust = row.trust.MANGOES, past = v.slides && t > v.start;
     $('trust').textContent = Math.round(trust * 100) + '%';
     $('trustbar').style.transform = `scaleX(${trust})`;
     $('price').textContent = money(row.mid.MANGOES);
@@ -183,12 +203,12 @@
     scene.classList.toggle('split', split);
     if (split && !wasSplit) {
       $('walk').hidden = false;
-      $('see').hidden = false;
+      drawClimb();
+      $('see').hidden = v !== main;
       if (mode === 'drag' && navigator.vibrate) navigator.vibrate(12);
     }
     wasSplit = split;
-    // The label has just grown by two lines, so put it back above the green line. With motion off no later frame does it.
-    if (split) place(tagOn, fit(tagOn, gx + G.g * 0.5), gy - tagOn.offsetHeight - 12);
+    tags();                                            // the words changed, so the labels have new sizes
     const h = $('handle');
     h.setAttribute('aria-valuenow', t);
     h.setAttribute('aria-valuetext', `Mango price ${money(row.mid.MANGOES)} at tick ${t}. Checks on holds ${row.hold.MANGOES}, checks off holds ${other.hold.MANGOES}.`);
@@ -197,7 +217,7 @@
 
   function fill() {
     const [bid, ask] = v.row.quote.MANGOES, read = v.row.read.MANGOES, d = v.d;
-    $('market-label').textContent = d.label.split(':')[0];
+    $('climbsay').textContent = `The rule buys because mangoes should climb back to $100. The check adds up that climb over 40 ticks and compares it with the real price. It took ${v.exit - 1 - v.start} ticks from the start of the slide to be sure, and by then ${made(v.a[v.start - 1])} had shrunk to ${made(v.a[v.n - 1])}.`;
     $('walk-tick').textContent = v.row.t;
     $('walk-quote').textContent = `${money(bid)} to sell, ${money(ask)} to buy`;
     $('walk-check').textContent = `${money(read.short)} behind the climb it was promised, ${read.behind} times its normal 40-tick move. Trust ${Math.round(v.row.trust.MANGOES * 100)}%, so hold none.`;
@@ -216,12 +236,21 @@
     const cutFor = (a) => Math.round(1000 * d.false_alarms.share_of_ticks_cut[a] / d.false_alarms.by_asset[a]);
     $('fine').textContent = `The last three are test markets I made. The OIL check costs ${whole(lost)} a match when headlines go silent. ` +
       `Over ${d.false_alarms.matches.toLocaleString('en-US')} more normal matches, a check cut a size by mistake in ${(d.false_alarms.rate * 100).toFixed(1)}% of them, for about ${cutFor('MANGOES')} ticks on MANGOES and ${cutFor('NOVA')} on NOVA.`;
-    const big = $('slides'), put = (tag, cells) => { const row = big.insertRow(); cells.forEach((c, i) => { const e = document.createElement(i ? tag : 'th'); e.textContent = c; row.append(e); return e; }); return row; };
+    const own = d.bench.hold, broke = d.bench.mangoes90;
+    $('lead-on').textContent = whole(own.on.mean_profit);
+    $('lead-starter').textContent = whole(d.starter_bot.mean_profit);
+    $('lead-say').textContent = `${own.matches} matches that were never used for tuning, each starting from $100,000. ` +
+      `Story Check ended in profit in ${own.on.share_profitable === 1 ? 'all ' + own.matches : Math.round(own.on.share_profitable * own.matches)}.`;
+    $('insure').textContent = `The checks are insurance. They cost ${whole(own.off.mean_profit - own.on.mean_profit)} in a normal match and bring in ${whole(broke.on.mean_profit - broke.off.mean_profit)} after a $10 mango slide.`;
+    const big = $('slidetable'), put = (tag, cells) => { const row = big.insertRow(); cells.forEach((c, i) => { const e = document.createElement(i ? tag : 'th'); e.textContent = c; row.append(e); }); return row; };
     big.replaceChildren();
     put('th', ['Slides to', ...d.slides.map((x) => '$' + x.to)]);
+    put('td', ['Live checks', ...d.slides.map((x) => whole(x.on))]);
+    put('td', ['Plain stop', ...d.slides.map((x) => whole(x.stop))]);
+    put('td', ['No checks', ...d.slides.map((x) => whole(x.off))]);
     const gains = put('td', ['Checks add', ...d.slides.map((x) => made(x.gain))]);
     d.slides.forEach((x, i) => { if (x.gain - x.plus_minus > 0) gains.cells[i + 1].className = 'good'; });
-    $('bigfine').textContent = `Dollars a match, ${d.slides[0].matches} matches for each slide. Green is a gain bigger than its margin of error. After a small slide the check keeps selling on a dip and buying back higher.`;
+    $('bigfine').textContent = `Average profit a match, ${d.slides[0].matches} matches for each slide. The plain stop sells mangoes after 40 ticks under $98. It does a little better than the live checks at $97 and worse at every bigger slide.`;
     const r = v.d.rivals, span = (x) => `${Math.round(100 * x[0])}% to ${Math.round(100 * x[1])}%`;
     $('ahead-now').textContent = span(r.now);
     $('ahead-before').textContent = span(r.before);
@@ -230,11 +259,70 @@
       `Against four more rivals it was never tuned on, it finished ahead in ${span(r.new_learns)}. With a fixed 5 cent offer instead, ${span(r.new_fixed)}.`;
     $('source').textContent = typeof d.source === 'string' ? 'Source of the match above: ' + d.source + '.' : '';
     const h = $('handle');
-    h.setAttribute('aria-valuemin', v.start);
+    h.setAttribute('aria-valuemin', 1);
     h.setAttribute('aria-valuemax', v.n);
+    $('pick').hidden = false;
     $('results').hidden = $('rivals').hidden = $('big').hidden = false;
     $('live').hidden = false;
     $('meter').hidden = false;
+  }
+
+  const UNIT = { 90: 'Money made on mangoes', 97: 'Money made on mangoes. After a small slide, holding does better.', none: 'Money made on mangoes. Nothing breaks, so the two lines are one.' };
+  function name(key) {
+    $('market-label').textContent = v.d.label.split(':')[0];
+    $('unit').textContent = UNIT[key];
+    for (const b of document.querySelectorAll('#pick button')) b.setAttribute('aria-pressed', String(b.dataset.match === key));
+  }
+
+  // ---- the two charts below the fold -----------------------------------------------------------
+  const line = (pts) => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+  function words(svg, x, y, text, cls, anchor) { const e = el('text', { x, y, class: cls || '', 'text-anchor': anchor || 'start' }); e.textContent = text; svg.append(e); return e; }
+
+  // The mango check as a picture: the real price over its 40 ticks, and where the price would be had the climb come.
+  function drawClimb() {
+    const svg = $('climb'), W = svg.clientWidth, c = main && main.d.climb;
+    if (!W || !c) return;
+    const H = W < 520 ? 270 : 320, last = c[c.length - 1], lo = Math.min(...c.map((p) => p[1])) - 0.5, hi = Math.max(...c.map((p) => p[2])) + 0.5;
+    const right = W - 112, x = (t) => 44 + (right - 44) * (t - c[0][0]) / (last[0] - c[0][0]), y = (m) => 30 + (H - 74) * (hi - m) / (hi - lo);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.replaceChildren();
+    for (const m of [95, 100]) { svg.append(el('line', { class: m === 100 ? 'grid zero' : 'grid', x1: 44, x2: right, y1: y(m), y2: y(m) })); words(svg, 0, y(m) + 5, '$' + m); }
+    const real = c.map((p) => [x(p[0]), y(p[1])]), plan = c.map((p) => [x(p[0]), y(p[2])]);
+    svg.append(el('path', { class: 'short', d: line(plan) + line([...real].reverse()).replace('M', 'L') + 'Z' }));
+    svg.append(el('path', { class: 'plan', d: line(plan) }), el('path', { class: 'real', d: line(real) }));
+    const bx = right + 12, a = y(last[2]), b = y(last[1]);
+    svg.append(el('path', { class: 'gap', d: `M${bx - 6} ${a}H${bx}V${b}H${bx - 6}` }));
+    words(svg, bx + 10, (a + b) / 2 - 2, money(last[2] - last[1]), 'ink');
+    words(svg, bx + 10, (a + b) / 2 + 16, 'behind');
+    const mid = c[Math.round(c.length * 0.55)];
+    words(svg, x(mid[0]) - 12, y(mid[2]) - 14, 'The climb it counted on', 'ink', 'end');
+    words(svg, x(c[Math.round(c.length * 0.45)][0]), y(lo + 0.2), 'The real price', 'ink', 'end');
+    words(svg, 44, H - 8, 'Tick ' + c[0][0]);
+    words(svg, right, H - 8, 'Tick ' + last[0] + ', it sells', '', 'end');
+    svg.setAttribute('aria-label', `From tick ${c[0][0]} to ${last[0]} the price fell from ${money(c[0][1])} to ${money(last[1])}. Had the climb come it would be at ${money(last[2])}, ${money(last[2] - last[1])} higher.`);
+  }
+
+  // Profit against the size of the slide: no checks, a plain stop, and the live checks.
+  function drawSlides() {
+    const svg = $('slides'), W = svg.clientWidth, s = main && main.d.slides;
+    if (!W || !s) return;
+    const H = W < 520 ? 330 : 360, all = s.flatMap((p) => [p.on, p.off, p.stop]), lo = Math.floor(Math.min(...all) / 500) * 500, hi = Math.ceil(Math.max(...all) / 500) * 500;
+    const right = W - (W < 520 ? 84 : 120), x = (p) => 58 + (right - 58) * (s[0].to - p.to) / (s[0].to - s[s.length - 1].to), y = (m) => 14 + (H - 76) * (hi - m) / (hi - lo);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.replaceChildren();
+    for (let m = lo; m <= hi; m += 500) { svg.append(el('line', { class: 'grid', x1: 58, x2: right, y1: y(m), y2: y(m) })); words(svg, 0, y(m) + 5, whole(m)); }
+    for (const [key, cls] of [['stop', 'plan'], ['off', 'real'], ['on', 'ours']]) svg.append(el('path', { class: cls, d: line(s.map((p) => [x(p), y(p[key])])) }));
+    for (const p of s) {
+      const dot = el('circle', { class: 'pin', cx: x(p), cy: y(p.on), r: 6, fill: 'var(--on)' }), tip = el('title', {});
+      tip.textContent = `Slides to $${p.to}: live checks ${whole(p.on)}, plain stop ${whole(p.stop)}, no checks ${whole(p.off)}`;
+      dot.append(tip);
+      svg.append(dot);
+      if (W >= 520 || [97, 94, 92, 90, 88].includes(p.to)) words(svg, x(p), H - 32, '$' + p.to, '', 'middle');
+    }
+    const end = s[s.length - 1], ends = [['on', 'Live checks', 'ink'], ['stop', 'Plain stop', ''], ['off', 'No checks', 'ink']].map(([k, n, c]) => [y(end[k]) + 5, n, c]).sort((p, q) => p[0] - q[0]);
+    ends.forEach((p, i) => { if (i && p[0] - ends[i - 1][0] < 18) p[0] = ends[i - 1][0] + 18; words(svg, right + 12, p[0], p[1], p[2]); });
+    words(svg, 58, H - 8, 'Where mangoes settle, from $100');
+    svg.setAttribute('aria-label', 'Average profit by size of slide. ' + s.map((p) => `To $${p.to}: live checks ${whole(p.on)}, plain stop ${whole(p.stop)}, no checks ${whole(p.off)}`).join('. ') + '.');
   }
 
   function finish() {
@@ -249,21 +337,23 @@
   // cur is the tick on screen, target the tick asked for. A drag sets target and cur follows with some
   // weight. The button, or letting go at the bottom, plays the rest of the match at a steady pace.
 
-  // The match plays by itself once on load, so the first thing seen is one line falling and one going flat.
-  let raf = 0, lastNow = 0, introFrom = 0, wantAuto = true;
-  const INTRO = 350, PLAY = 5200;
+  // The match plays by itself once on load. It hurries to the start of the slide, slows down until the sale,
+  // stops there for a second, and hurries on to the end.
+  let raf = 0, lastNow = 0, rest = 0;
+  const PAUSE = 1000;
   function kick() { if (!raf) { lastNow = performance.now(); raf = requestAnimationFrame(frame); } }
   function frame(now) {
     raf = 0;
     const dt = Math.min(64, now - lastNow);
     lastNow = now;
     let more = true;
-    if (mode === 'intro') {
-      const p = Math.min(1, (now - introFrom) / INTRO), e = 1 - Math.pow(1 - p, 3);
-      cur = 1 + (v.start - 1) * e;
-      if (p >= 1) { mode = 'rest'; target = cur = v.start; more = false; if (wantAuto) auto(); }
-    } else if (mode === 'auto') {
-      cur = Math.min(v.n, cur + (v.n - v.start) * dt / PLAY);
+    if (mode === 'auto') {
+      if (rest > 0) rest -= dt;
+      else {
+        const i = v.legs.findIndex(([to]) => cur < to), [to, ms] = v.legs[i], from = i ? v.legs[i - 1][0] : 1;
+        cur = Math.min(to, cur + (to - from) * dt / ms);
+        if (cur === v.exit) rest = PAUSE;
+      }
       if (cur >= v.n) { mode = 'rest'; target = cur; more = false; scene.classList.add('fresh'); }
     } else {
       cur += (target - cur) * (1 - Math.exp(-dt / (mode === 'drag' ? 85 : 130)));
@@ -275,16 +365,16 @@
 
   function touched() { scene.classList.remove('fresh'); }
   function auto() {
-    wantAuto = false;
     touched();
-    if (still) { mode = 'rest'; target = cur = cur >= v.n ? v.start : v.n; render(); return; }
-    if (cur >= v.n) cur = v.start;
+    if (still) { mode = 'rest'; target = cur = cur >= v.n ? 1 : v.n; render(); return; }
+    if (cur >= v.n) cur = 1;
+    rest = 0;
     mode = 'auto';
     kick();
   }
   function go(t) {
     touched();
-    target = Math.min(v.n, Math.max(v.start, t));
+    target = Math.min(v.n, Math.max(1, t));
     if (still) { cur = target; render(); return; }
     if (mode !== 'drag') mode = 'settle';
     kick();
@@ -297,14 +387,19 @@
     return lo;
   }
 
+  // Sideways is time, so the handle follows the finger left and right. Pulling it down works too: the first
+  // few pixels decide which of the two it is.
   const handle = $('handle');
-  let grabY = 0, grabM = 0;
+  let grabX = 0, grabY = 0, grabM = 0, grabT = 0, way = null;
   handle.addEventListener('pointerdown', (e) => {
-    if (!v || mode === 'intro' || mode === 'load') return;
+    if (!v || mode === 'load') return;
     e.preventDefault();
     handle.setPointerCapture(e.pointerId);
+    grabX = e.clientX;
     grabY = e.clientY;
-    grabM = Math.min(v.env[v.start], Math.max(v.env[v.lowAt], cur >= v.lowAt ? v.env[v.lowAt] : v.env[Math.max(v.start, Math.round(cur))]));
+    grabT = target = cur;
+    way = null;
+    grabM = v.env[Math.min(v.lowAt, Math.max(v.start, Math.round(cur)))];
     mode = 'drag';
     scene.classList.add('dragging');
     touched();
@@ -312,56 +407,81 @@
   });
   handle.addEventListener('pointermove', (e) => {
     if (mode !== 'drag') return;
-    go(tickFor(grabM - (e.clientY - grabY) * G.per));
+    const dx = e.clientX - grabX, dy = e.clientY - grabY;
+    if (!way && Math.hypot(dx, dy) < 6) return;
+    way = way || (Math.abs(dx) >= Math.abs(dy) || v.exit === null ? 'side' : 'down');
+    go(way === 'side' ? grabT + dx * (v.n - 1) / G.x(v.n - 1) : tickFor(grabM - dy * G.per));
   });
   const drop = () => {
     if (mode !== 'drag') return;
     scene.classList.remove('dragging');
     mode = 'settle';
-    if (target >= v.bottom) auto(); else kick();
+    if (way === 'down' && target >= v.lowAt) auto(); else kick();
   };
   handle.addEventListener('pointerup', drop);
   handle.addEventListener('pointercancel', drop);
   handle.addEventListener('keydown', (e) => {
-    if (!v || mode === 'intro' || mode === 'load') return;
+    if (!v || mode === 'load') return;
     const step = { ArrowDown: 8, ArrowRight: 8, ArrowUp: -8, ArrowLeft: -8, PageDown: 60, PageUp: -60 }[e.key];
     if (step) { e.preventDefault(); if (mode === 'auto') mode = 'settle'; go(Math.round(mode === 'settle' ? target : cur) + step); }
-    else if (e.key === 'Home') { e.preventDefault(); mode = 'settle'; go(v.start); }
+    else if (e.key === 'Home') { e.preventDefault(); mode = 'settle'; go(1); }
     else if (e.key === 'End' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); auto(); }
   });
 
-  $('see').addEventListener('click', () => { $('walk').hidden = false; });
-  if ('ResizeObserver' in window) new ResizeObserver(layout).observe(scene); else addEventListener('resize', layout);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  function all() { layout(); drawClimb(); drawSlides(); }
 
+  $('see').addEventListener('click', () => { $('walk').hidden = false; });
+  if ('ResizeObserver' in window) new ResizeObserver(all).observe(scene); else addEventListener('resize', all);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
+
+  function play() {
+    wasSplit = false;
+    cur = target = still ? v.n : 1;
+    mode = 'rest';
+    $('see').hidden = true;
+    scene.classList.remove('split', 'touched', 'fresh');
+    layout();
+    if (!still) auto();
+  }
   function begin() {
     fill();
-    layout();
-    if (still) { mode = 'rest'; target = cur = v.n; wantAuto = false; render(); return; }
-    mode = 'intro';
-    introFrom = performance.now();
-    kick();
+    name('90');
+    $('walk').hidden = false;                          // open before it is drawn, so the drawing has a width
+    drawClimb();
+    drawSlides();
+    $('walk').hidden = !still;
+    play();
   }
+
+  // The other two recorded matches, fetched the first time they are asked for.
+  const matches = {};
+  let asked = '90';
+  function choose(key) {
+    asked = key;
+    const got = matches[key] || (matches[key] = fetch(new URL(`replay-${key}.json`, HERE)).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(ready));
+    got.then((m) => { if (asked !== key) return; v = m; name(key); play(); })
+      .catch((e) => { console.error(e); delete matches[key]; if (asked === key) { $('unit').textContent = 'That match did not load. Press it again to retry.'; asked = null; } });
+  }
+  for (const b of document.querySelectorAll('#pick button')) b.addEventListener('click', () => choose(b.dataset.match));
 
   function failed() {
     $('error').textContent = 'The match data did not load, so there is nothing to show. Reload the page to try again.';
     $('error').hidden = false;
     $('wait').hidden = true;
-    for (const id of ['live', 'meter', 'walk', 'after', 'results', 'rivals', 'big']) $(id).hidden = true;
+    for (const id of ['live', 'meter', 'walk', 'after', 'results', 'rivals', 'big', 'pick']) $(id).hidden = true;
     $('chart').replaceChildren();
   }
 
   // A download that hangs is stopped after 20 seconds, so the page always ends in a match or a sentence.
   const stop = new AbortController(), clock = setTimeout(() => stop.abort(), 20000);
   let settled = false;
-  const ready = fetch(new URL('replay.json', HERE), { signal: stop.signal })
+  const first = fetch(new URL('replay.json', HERE), { signal: stop.signal })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((d) => { v = prepare(d); $('wait').hidden = true; begin(); })
+    .then((d) => { v = main = prepare(d); matches[90] = Promise.resolve(main); $('wait').hidden = true; begin(); })
     .finally(() => { settled = true; clearTimeout(clock); });
-  ready.catch((e) => { console.error(e); v = null; failed(); });
+  first.catch((e) => { console.error(e); v = null; failed(); });
   $('main').addEventListener('click', () => {
-    if (!settled) { $('wait').hidden = false; wantAuto = true; return; }
-    if (!v) return;
-    if (mode === 'intro') wantAuto = true; else if (mode !== 'auto') auto();
+    if (!settled) { $('wait').hidden = false; return; }
+    if (v && mode !== 'auto') auto();
   });
 })();
