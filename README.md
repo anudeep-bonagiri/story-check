@@ -26,30 +26,47 @@ The challenge page tells a story about each asset. Each rule trades that story f
 
 A brake halves every size while the account is 2% below its peak.
 
+**Is our OIL order still first in line?** In a shared match, whoever offers one cent more is served first, and a bot cannot see the other orders. It can see whether its last order filled. On practice markets an OIL order that is first in line fills on 57% of ticks, tied 47%, behind a rival 37%. After every order the bot updates its belief about where the best rival stands (Bayes' rule), and makes the offer that should put it furthest ahead of that rival. `python3.9 scripts/measure_fills.py` prints the three shares.
+
 **What the practice data changed.** We planned to buy OIL on supply headlines. On 60 practice markets the price moved 5.5% on the headline tick and 0.00% over the next five. The news is over before a bot can act, so the bot does not chase it. `python3.9 scripts/measure_stories.py --seeds 60` prints the table.
 
 ## Results
 
-The same bot with its checks off and on, on 500 matches never used for tuning. The plan and the pass marks were committed before the run: [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md).
+Each plan and its pass marks were committed before the run: [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md). No market below was used for tuning.
+
+**A strong rival in the same match.** The kit's 12 demo teams never outbid us, so we put four strong bots in with them, one at a time, 400 matches each. "Before" is this bot with its OIL offer fixed at one cent inside the quote.
+
+| Rival | Ahead of it, before | Ahead of it, now | Mean profit now, ours and theirs |
+|---|---|---|---|
+| Our own bot, 2 cents inside | 21% | 71% | $6,069 and $5,683 |
+| Our own bot, 3 cents inside | 26% | 68% | $5,935 and $5,619 |
+| Our own bot, 4 cents inside | 29% | 59% | $5,802 and $5,597 |
+| A different bot, 3 cents inside | 23% | 60% | $6,135 and $5,896 |
+
+With no rival in the match it costs $82: $6,696 against $6,778. With six strong bots in one match and no demo teams, ours moved from fifth to third. One that always offers 4 cents still made more, $4,768 to our $4,688.
+
+**The live checks.** The same bot with its checks off and on, on 500 matches.
 
 | Market | Matches | Mean profit, off | Mean profit, on | Mean drop, off | Mean drop, on |
 |---|---|---|---|---|---|
-| The kit's own market | 200 | $6,750 | $6,753 | 0.67% | 0.67% |
-| Test market: MANGOES slides to $90 and stays | 100 | $4,156 | $4,665 | 1.02% | 0.71% |
-| Test market: NOVA stops trending | 100 | $3,562 | $3,893 | 0.73% | 0.64% |
-| Test market: OIL ignores its headlines | 100 | $6,681 | $6,205 | 0.56% | 0.56% |
+| The kit's own market | 200 | $6,699 | $6,683 | 0.67% | 0.67% |
+| Test market: MANGOES slides to $90 and stays | 100 | $4,487 | $4,932 | 1.00% | 0.67% |
+| Test market: NOVA stops trending | 100 | $3,774 | $4,083 | 0.78% | 0.69% |
+| Test market: OIL ignores its headlines | 100 | $6,840 | $6,381 | 0.54% | 0.53% |
 
-On the kit's own market the kit's example bot makes $499 on the same 200 matches.
+On the kit's own market the kit's example bot makes $461 on the same 200 matches.
 
-- **Where it struggles.** If OIL stops reacting to news, the check halves the OIL size and that costs $476 a match. The OIL rule never needed the headline.
-- **A mark we missed.** We wanted false alarms in at most 15% of normal matches. The planned 200 matches gave 16.0%, and 2,000 fresh ones gave 20.5%. They are short: a size was cut on 0.06% of MANGOES ticks and 0.25% of NOVA ticks, so they cost nothing we can measure.
-- **It is not instant.** The MANGOES check needs 79 ticks on average after the slide begins, the NOVA check 149.
-- The three test markets are ours. They change one asset inside the kit's exchange (`scripts/markets.py`). Profits come from the kit's 12 demo teams, not from real rivals.
+- **Where it struggles.** If OIL stops reacting to news, the check halves the OIL size and that costs $459 a match. The OIL rule never needed the headline.
+- **A mark we missed.** We wanted false alarms in at most 15% of normal matches. The 200 matches above gave 24.0%, and 2,000 more gave 20.5%. They are short: a size was cut on 0.06% of MANGOES ticks and 0.25% of NOVA ticks. On the normal market the checks cost $16 a match.
+- **It is not instant.** The MANGOES check needs 80 ticks on average after the slide begins, the NOVA check 146.
+- The three test markets are ours. They change one asset inside the kit's exchange (`scripts/markets.py`). The rivals are bots we tested against, not other teams' entries.
 
 ```sh
-python3.9 scripts/bench.py          # the table above, about 30 seconds
+python3.9 scripts/rivals.py         # the first table, about two minutes
+python3.9 scripts/bench.py          # the second table, about 30 seconds
 python3.9 scripts/false_alarms.py   # false alarms over 2,000 normal matches
-python3.9 scripts/tune.py           # the 78 versions tried on practice markets 1 to 60
+python3.9 scripts/tune.py           # the first 78 versions tried on practice markets 1 to 60
+python3.9 scripts/tune_line.py      # the 30 tried for the OIL offer, on the same 60 markets
 python3.9 scripts/make_replay.py    # the data behind the page in site/
 python3.9 -m http.server 8000 --directory site
 ```
@@ -59,7 +76,8 @@ python3.9 -m http.server 8000 --directory site
 - `bot.py`: the rules, the checks, the brake
 - `scripts/run_kit.py`, `recorder.py`, `ledger.py`: play a match in the kit and log every tick. The kit does not tell a bot its fill prices, so the log works them out from the cash that moved
 - `scripts/markets.py`: the three broken test markets
-- `scripts/bench.py`, `false_alarms.py`, `tune.py`, `measure_stories.py`: the measurements
+- `scripts/rivals.py`, `rival_bot.py`: strong rivals in the same match, one of them a different bot
+- `scripts/bench.py`, `false_alarms.py`, `tune.py`, `tune_line.py`, `measure_stories.py`, `measure_fills.py`: the other measurements
 - `site/`: the replay page, plain HTML and JavaScript
 
 Fair play: the bot reads only the current and past quotes, headlines, cash and holdings it is given. It never sees a seed or a future price.

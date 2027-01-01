@@ -5,7 +5,11 @@
   60
  ],
  "versions_tried": 30,
- "picked": null,
+ "picked": {
+  "ALONE": 0.8,
+  "RETHINK": 0.005,
+  "RANK": 1.0
+ },
  "tried": [
   {
    "change": {

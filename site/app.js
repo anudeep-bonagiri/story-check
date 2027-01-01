@@ -62,6 +62,8 @@
       const b = d.bench[k];
       need(b && isNum(b.matches) && [b.on, b.off].every((x) => x && isNum(x.mean_profit) && isNum(x.mean_drawdown_pct)), 'bench.' + k);
     }
+    const r = d.rivals;
+    need(r && [r.now, r.before].every((x) => Array.isArray(x) && x.length === 2 && x.every(isNum)) && isNum(r.matches) && isNum(r.rivals) && isNum(r.alone_cost), 'rivals');
     need(d.false_alarms && isNum(d.false_alarms.rate) && isNum(d.false_alarms.matches), 'false_alarms');
   }
 
@@ -208,11 +210,16 @@
     const lost = d.bench.oil_mute.off.mean_profit - d.bench.oil_mute.on.mean_profit;
     $('fine').textContent = `The last three are test markets we made. The OIL check costs ${whole(lost)} a match when headlines go silent. ` +
       `Over ${d.false_alarms.matches.toLocaleString('en-US')} more normal matches, a check cut a size by mistake in ${(d.false_alarms.rate * 100).toFixed(1)}% of them, for a few ticks each.`;
+    const r = v.d.rivals, span = (x) => `${Math.round(100 * x[0])}% to ${Math.round(100 * x[1])}%`;
+    $('ahead-now').textContent = span(r.now);
+    $('ahead-before').textContent = span(r.before);
+    $('duel').textContent = `${r.matches.toLocaleString('en-US')} fresh matches against ${r.rivals} strong bots, one at a time. A rival who offers one cent more for OIL is served first. ` +
+      `Now the bot works out from its own fills when someone is likely in front, and offers more. With no rival there, that costs ${whole(r.alone_cost)} a match.`;
     $('source').textContent = typeof d.source === 'string' ? 'Source of the match above: ' + d.source + '.' : '';
     const h = $('handle');
     h.setAttribute('aria-valuemin', v.start);
     h.setAttribute('aria-valuemax', v.n);
-    $('results').hidden = false;
+    $('results').hidden = $('rivals').hidden = false;
     $('live').hidden = false;
     $('meter').hidden = false;
   }
@@ -327,7 +334,7 @@
     $('error').textContent = 'The match data did not load, so there is nothing to show. Reload the page to try again.';
     $('error').hidden = false;
     $('wait').hidden = true;
-    for (const id of ['live', 'meter', 'walk', 'after', 'results']) $(id).hidden = true;
+    for (const id of ['live', 'meter', 'walk', 'after', 'results', 'rivals']) $(id).hidden = true;
     $('chart').replaceChildren();
   }
 

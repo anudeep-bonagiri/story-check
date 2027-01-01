@@ -1,0 +1,193 @@
+{
+ "command": "python3.9 scripts/rivals.py",
+ "seeds": {
+  "duel": [
+   61001,
+   61400
+  ],
+  "alone": [
+   62001,
+   62200
+  ],
+  "field": [
+   63001,
+   63100
+  ]
+ },
+ "duel": {
+  "ours at 2 cents": {
+   "before": {
+    "matches": 400,
+    "ours": 5690.28,
+    "rival": 6305.01,
+    "gap": -614.73,
+    "gap_plus_minus": 72.95,
+    "share_ahead": 0.21,
+    "ratio": [
+     0.1215,
+     0.1333
+    ],
+    "mean_drawdown_pct": [
+     0.7,
+     0.686
+    ]
+   },
+   "now": {
+    "matches": 400,
+    "ours": 6068.85,
+    "rival": 5682.98,
+    "gap": 385.87,
+    "gap_plus_minus": 69.57,
+    "share_ahead": 0.7125,
+    "ratio": [
+     0.1289,
+     0.1203
+    ],
+    "mean_drawdown_pct": [
+     0.694,
+     0.708
+    ]
+   }
+  },
+  "ours at 3 cents": {
+   "before": {
+    "matches": 400,
+    "ours": 5692.2,
+    "rival": 6169.95,
+    "gap": -477.75,
+    "gap_plus_minus": 73.11,
+    "share_ahead": 0.2625,
+    "ratio": [
+     0.1215,
+     0.1304
+    ],
+    "mean_drawdown_pct": [
+     0.7,
+     0.693
+    ]
+   },
+   "now": {
+    "matches": 400,
+    "ours": 5934.78,
+    "rival": 5618.67,
+    "gap": 316.1,
+    "gap_plus_minus": 71.41,
+    "share_ahead": 0.675,
+    "ratio": [
+     0.1259,
+     0.1192
+    ],
+    "mean_drawdown_pct": [
+     0.704,
+     0.711
+    ]
+   }
+  },
+  "ours at 4 cents": {
+   "before": {
+    "matches": 400,
+    "ours": 5692.18,
+    "rival": 6035.51,
+    "gap": -343.34,
+    "gap_plus_minus": 73.07,
+    "share_ahead": 0.2925,
+    "ratio": [
+     0.1215,
+     0.1275
+    ],
+    "mean_drawdown_pct": [
+     0.7,
+     0.699
+    ]
+   },
+   "now": {
+    "matches": 400,
+    "ours": 5801.96,
+    "rival": 5597.43,
+    "gap": 204.53,
+    "gap_plus_minus": 72.2,
+    "share_ahead": 0.59,
+    "ratio": [
+     0.123,
+     0.1188
+    ],
+    "mean_drawdown_pct": [
+     0.707,
+     0.713
+    ]
+   }
+  },
+  "another bot at 3 cents": {
+   "before": {
+    "matches": 400,
+    "ours": 5862.35,
+    "rival": 6405.85,
+    "gap": -543.49,
+    "gap_plus_minus": 77.56,
+    "share_ahead": 0.2325,
+    "ratio": [
+     0.1245,
+     0.1359
+    ],
+    "mean_drawdown_pct": [
+     0.698,
+     0.682
+    ]
+   },
+   "now": {
+    "matches": 400,
+    "ours": 6134.61,
+    "rival": 5895.57,
+    "gap": 239.04,
+    "gap_plus_minus": 79.59,
+    "share_ahead": 0.595,
+    "ratio": [
+     0.1301,
+     0.1259
+    ],
+    "mean_drawdown_pct": [
+     0.686,
+     0.693
+    ]
+   }
+  }
+ },
+ "field": {
+  "before": {
+   "ours at 2 cents": 4205.67,
+   "ours at 3 cents": 4506.22,
+   "ours at 4 cents": 5272.04,
+   "another bot at 3 cents": 4808.39,
+   "us": 4189.98,
+   "ours at 1 cent": 4172.58
+  },
+  "now": {
+   "ours at 2 cents": 4175.36,
+   "ours at 3 cents": 4382.43,
+   "ours at 4 cents": 4767.96,
+   "another bot at 3 cents": 4712.28,
+   "us": 4687.9,
+   "ours at 1 cent": 4146.79
+  }
+ },
+ "alone": {
+  "matches": 200,
+  "ours": 6695.74,
+  "rival": 6777.97,
+  "gap": -82.23,
+  "gap_plus_minus": 8.63,
+  "share_ahead": 0.0,
+  "ratio": [
+   0.1426,
+   0.1443
+  ],
+  "mean_drawdown_pct": [
+   0.656,
+   0.652
+  ]
+ },
+ "marks": {
+  "1. ahead of every rival, on average and in at least half the matches": true,
+  "2. alone: at most $200 less than before, mean drop at most 0.05 points larger": true
+ }
+}

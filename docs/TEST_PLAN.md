@@ -57,3 +57,20 @@ Written and committed before the change to the bot was written or run.
 Reported with no mark: six strong bots in one match with no demo teams, the earlier bot against the same rivals, and what the OIL check costs.
 
 **One run** of `python3.9 scripts/rivals.py` and `python3.9 scripts/bench.py`. A miss is reported with its number, and the bot is not changed and rerun on these seeds.
+
+## What came out (one run, 2026-12-31)
+
+`python3.9 scripts/rivals.py` and `python3.9 scripts/bench.py`, bot at commit 59196c7, saved in `docs/rivals.json` and `docs/results.json`. 30 versions were tried on practice markets 1 to 60 first (`docs/tuning_line.json` lists the last 6).
+
+| Mark | Result |
+|---|---|
+| 1. ahead of each of four rivals, on average and in at least half of 400 matches | **Met.** 71%, 68%, 59% and 60% of matches, by $386, $316, $205 and $239 a match (+/- 70 to 80). The earlier bot on the same matches: 21%, 26%, 29% and 23% |
+| 2. at most $200 less with no rival, drop at most 0.05 points larger | **Met.** $82 less ($6,696 against $6,778), drop 0.656% against 0.652% |
+| 3. the live checks still do their job | **Met.** hold: $6,683 on, $6,699 off. MANGOES: $4,932 against $4,487, mean drop 0.67% against 1.00%. NOVA: $4,083 against $3,774, mean drop 0.69% against 0.78% |
+
+No mark was set for these:
+- Six strong bots in one match, no demo teams, 100 matches: ours went from fifth ($4,190) to third ($4,688). The bot that always offers 4 cents made $4,768.
+- The OIL check costs $459 a match when headlines do nothing.
+- A check cut a size in 24.0% of the 200 normal matches, over the 15% the first plan asked for. The rate on 2,000 matches is unchanged at 20.5%, because the checks read prices and not fills.
+
+The tables in the first plan above are the earlier bot, on seeds 1001 to 4100.

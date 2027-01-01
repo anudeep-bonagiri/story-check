@@ -60,6 +60,13 @@ def main():
     out["starter_bot"] = results["starter_bot"]
     with open(os.path.join(ROOT, "docs", "false_alarms.json")) as f:
         out["false_alarms"] = json.load(f)
+    with open(os.path.join(ROOT, "docs", "rivals.json")) as f:
+        rivals = json.load(f)
+    duels = rivals["duel"].values()
+    out["rivals"] = {"matches": sum(d["now"]["matches"] for d in duels), "rivals": len(duels),
+                     "before": [min(d["before"]["share_ahead"] for d in duels), max(d["before"]["share_ahead"] for d in duels)],
+                     "now": [min(d["now"]["share_ahead"] for d in duels), max(d["now"]["share_ahead"] for d in duels)],
+                     "alone_cost": -rivals["alone"]["gap"]}
     os.makedirs(os.path.join(ROOT, "site"), exist_ok=True)
     with open(os.path.join(ROOT, "site", "replay.json"), "w") as f:
         json.dump(out, f, separators=(",", ":"))
