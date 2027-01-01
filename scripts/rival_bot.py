@@ -1,4 +1,4 @@
-"""A rival, not our entry: a small bot written by a separate AI model that had no part in building ours.
+"""A rival, not our entry: a small bot written in a separate session that had no part in building ours.
 On every tick and for every asset it compares buying now, buying patiently, selling now and
 selling patiently by expected dollars, and sends the best one. It quotes OIL three cents inside.
 
