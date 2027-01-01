@@ -2,15 +2,30 @@
 
 A trading bot for QuantHacks that trades each market's story and stops when the story stops being true.
 
-**The file with `trade(state)` is [`bot.py`](bot.py).** Python 3.9 or newer, standard library only, nothing to install.
+![The live page: with its checks on, the bot sells its mangoes by tick 400 and its line goes flat, while the same bot with checks off keeps falling](media/page.png)
+
+Live page: https://anudeepb.tech/hackathon/quanthacks. It plays back one recorded match on a test market we made.
+
+**The file with `trade(state)` is [`bot.py`](bot.py).**
+
+## Run it
+
+Python 3.9 or newer, standard library only, nothing to install and no keys. Tested on Python 3.9.6 and 3.15.2 on macOS.
 
 ```sh
-python3.9 scripts/get_kit.py
-python3.9 -m unittest discover -s tests
-python3.9 scripts/run_kit.py --seed 42 --out run.json
+git clone https://github.com/anudeep-bonagiri/story-check.git && cd story-check
+python3 scripts/get_kit.py
+python3 -m unittest discover -s tests
+python3 scripts/run_kit.py --seed 42 --out run.json
 ```
 
-The first line fetches the event's starter kit into `kit/` (it is not ours to publish). To use your own copy, set `KIT_DIR` to its folder. The last line plays one full match through the kit's own `backtest` command against its 12 demo teams, prints the final value and saves every tick.
+`get_kit.py` fetches the event's starter kit into `kit/` (it is not ours to publish). To use your own copy, set `KIT_DIR` to its folder. `run_kit.py` plays one full match through the kit's own `backtest` command against its 12 demo teams, prints the final value and saves every tick.
+
+To open the page on your own machine, at http://localhost:8000 (it needs no kit):
+
+```sh
+python3 -m http.server 8000 --directory site
+```
 
 You can also run the bot with the kit alone: copy `bot.py` into the kit's `bots/` folder and run `python3 quanthacks.py backtest bots/bot.py`.
 
