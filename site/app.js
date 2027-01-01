@@ -61,7 +61,7 @@
     need(d.bench && typeof d.bench === 'object', 'bench');
     for (const k in NAMES) {
       const b = d.bench[k];
-      need(b && isNum(b.matches) && [b.on, b.off].every((x) => x && isNum(x.mean_profit) && isNum(x.mean_drawdown_pct)), 'bench.' + k);
+      need(b && isNum(b.matches) && [b.on, b.off].every((x) => x && isNum(x.mean_profit) && isNum(x.worst_drawdown_pct)), 'bench.' + k);
     }
     const r = d.rivals;
     need(r && [r.now, r.before].every((x) => Array.isArray(x) && x.length === 2 && x.every(isNum)) && isNum(r.matches) && isNum(r.rivals) && isNum(r.alone_cost), 'rivals');
@@ -197,17 +197,17 @@
     $('market-label').textContent = d.label.split(':')[0];
     $('walk-tick').textContent = v.row.t;
     $('walk-quote').textContent = `${money(bid)} to sell, ${money(ask)} to buy`;
-    $('walk-check').textContent = `${money(read.short)} behind the climb it was promised, ${read.behind} normal swings. Trust ${Math.round(v.row.trust.MANGOES * 100)}%, so hold none.`;
+    $('walk-check').textContent = `${money(read.short)} behind the climb it was promised, ${read.behind} times its normal 40-tick move. Trust ${Math.round(v.row.trust.MANGOES * 100)}%, so hold none.`;
     $('walk-size').textContent = `${v.sell.qty} units, the last it held`;
     $('walk-limit').textContent = `${money(v.sell.price)}, the buyers' price, to be out now`;
     const pct = (x) => x.toFixed(2) + '%';
     const t = $('bench');
     t.replaceChildren();
     const add = (cells, tag) => { const r = t.insertRow(); for (const c of cells) { const e = document.createElement(tag); e.textContent = c; r.append(e); } };
-    add(['Market', 'Matches', 'Profit, off', 'Profit, on', 'Drop, off', 'Drop, on'], 'th');
+    add(['Market', 'Matches', 'Profit, off', 'Profit, on', 'Worst drop, off', 'Worst drop, on'], 'th');
     for (const k in NAMES) {
       const b = d.bench[k];
-      add([NAMES[k], b.matches, whole(b.off.mean_profit), whole(b.on.mean_profit), pct(b.off.mean_drawdown_pct), pct(b.on.mean_drawdown_pct)], 'td');
+      add([NAMES[k], b.matches, whole(b.off.mean_profit), whole(b.on.mean_profit), pct(b.off.worst_drawdown_pct), pct(b.on.worst_drawdown_pct)], 'td');
     }
     const lost = d.bench.oil_mute.off.mean_profit - d.bench.oil_mute.on.mean_profit;
     const cutFor = (a) => Math.round(1000 * d.false_alarms.share_of_ticks_cut[a] / d.false_alarms.by_asset[a]);
